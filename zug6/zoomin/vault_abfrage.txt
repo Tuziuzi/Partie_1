@@ -1,0 +1,145 @@
+# ZI-2031-01 — Vault-Abfragen fuer den Gastgeber (harpoon-vault, Repo Deepstatetech/schiffe)
+# Auszufuehren auf dem Rechner mit out/harpoon.db (Projektwurzel laut skill/harpoon-vault/SKILL.md):
+#   cd "/c/Users/Tuziuzi/Desktop/Spiele/Weltraum - Kopie (2) - Kopie/Claude_TEST/Harpoon_Daten/harpoon-vault"
+#   PY=./.venv/Scripts/python.exe
+# Zweck: Harpoon-Werte (Groessenklasse, DP, Fahrt, Sensoren, Waffen) fuer szenario_ZI-2031-01.json; alles dort 'offen (Vault)'.
+# Ergebnisse als JSON nach out/zi2031/ und zurueck in den Container (zug6/zoomin/vault/). Werte mit '?' (_gm_decides) setzt der Tisch.
+# Bei Nichttreffer zeigt lookup.py Vorschlaege (Exit 1) — Vorschlaege der Spielleitung melden, nicht raten.
+# Hinweis: references/datenmodell.md (Stand des Repos) listet nur die zehn Baende; sind die SITREP-Hefte (sitrep_66/68/69) noch
+# nicht eingelesen, zuerst: $PY scripts/add_sitreps.py --rewrite  und  $PY ingest.py  (SKILL.md »Neu einlesen«).
+
+mkdir -p out/zi2031
+
+## CHINA — Schiffe (chinas_navy)
+#   CHN-DDG-1 — Type 055 [Renhai]
+$PY scripts/lookup.py ship "Type 055" --book chinas_navy --limit 10
+$PY scripts/export.py --class "Type 055" --book chinas_navy --json --out out/zi2031/Type_055.json
+$PY scripts/export.py --class "Type 055" --book chinas_navy --sheet --out out/zi2031/Type_055_blatt.txt
+#   CHN-DDG-2 — Type 052D [Luyang III]
+$PY scripts/lookup.py ship "Type 052D" --book chinas_navy --limit 10
+$PY scripts/export.py --class "Type 052D" --book chinas_navy --json --out out/zi2031/Type_052D.json
+$PY scripts/export.py --class "Type 052D" --book chinas_navy --sheet --out out/zi2031/Type_052D_blatt.txt
+#   CHN-DDG-3: wie oben (Type 052D)
+#   CHN-DDG-4: wie oben (Type 052D)
+#   CHN-FFG-1 — Type 054A [Jiangkai II]
+$PY scripts/lookup.py ship "Type 054A" --book chinas_navy --limit 10
+$PY scripts/export.py --class "Type 054A" --book chinas_navy --json --out out/zi2031/Type_054A.json
+$PY scripts/export.py --class "Type 054A" --book chinas_navy --sheet --out out/zi2031/Type_054A_blatt.txt
+#   CHN-FFG-2: wie oben (Type 054A)
+#   CHN-LHD-1 — Type 075 [Yushen]
+$PY scripts/lookup.py ship "Type 075" --book chinas_navy --limit 10
+$PY scripts/export.py --class "Type 075" --book chinas_navy --json --out out/zi2031/Type_075.json
+$PY scripts/export.py --class "Type 075" --book chinas_navy --sheet --out out/zi2031/Type_075_blatt.txt
+#   CHN-LPD-1 — Type 071 [Yuzhao]
+$PY scripts/lookup.py ship "Type 071" --book chinas_navy --limit 10
+$PY scripts/export.py --class "Type 071" --book chinas_navy --json --out out/zi2031/Type_071.json
+$PY scripts/export.py --class "Type 071" --book chinas_navy --sheet --out out/zi2031/Type_071_blatt.txt
+#   CHN-SS-1 — Type 039B [Yuan]
+$PY scripts/lookup.py ship "Yuan" --book chinas_navy --limit 10
+$PY scripts/export.py --class "Yuan" --book chinas_navy --json --out out/zi2031/Yuan.json
+$PY scripts/export.py --class "Yuan" --book chinas_navy --sheet --out out/zi2031/Yuan_blatt.txt
+#   CHN-SS-2: wie oben (Yuan)
+#   CHN-SS-3: wie oben (Yuan)
+
+## CHINA — Luft
+#   CHN-AIR-J16 — J-16
+$PY scripts/lookup.py aircraft "J-16" --book chinas_navy --limit 10
+$PY scripts/export.py --kind aircraft --designation "J-16" --book chinas_navy --json --out out/zi2031/J-16.json
+$PY scripts/export.py --kind aircraft --designation "J-16" --book chinas_navy --sheet --out out/zi2031/J-16_blatt.txt
+#   CHN-AIR-J10C — J-10C
+$PY scripts/lookup.py aircraft "J-10C" --book chinas_navy --limit 10
+$PY scripts/export.py --kind aircraft --designation "J-10C" --book chinas_navy --json --out out/zi2031/J-10C.json
+$PY scripts/export.py --kind aircraft --designation "J-10C" --book chinas_navy --sheet --out out/zi2031/J-10C_blatt.txt
+#   CHN-AIR-J20 — J-20A
+$PY scripts/lookup.py aircraft "J-20" --book chinas_navy --limit 10
+$PY scripts/export.py --kind aircraft --designation "J-20" --book chinas_navy --json --out out/zi2031/J-20.json
+$PY scripts/export.py --kind aircraft --designation "J-20" --book chinas_navy --sheet --out out/zi2031/J-20_blatt.txt
+#   CHN-UAV-GJ2 — GJ-2 (Wing Loong II)
+$PY scripts/lookup.py aircraft "GJ-2" --book chinas_navy --limit 10
+$PY scripts/export.py --kind aircraft --designation "GJ-2" --book chinas_navy --json --out out/zi2031/GJ-2.json
+$PY scripts/export.py --kind aircraft --designation "GJ-2" --book chinas_navy --sheet --out out/zi2031/GJ-2_blatt.txt
+#   CHN-HEL-Z10 — Z-10
+$PY scripts/lookup.py aircraft "Z-10" --book chinas_navy --limit 10
+$PY scripts/export.py --kind aircraft --designation "Z-10" --book chinas_navy --json --out out/zi2031/Z-10.json
+$PY scripts/export.py --kind aircraft --designation "Z-10" --book chinas_navy --sheet --out out/zi2031/Z-10_blatt.txt
+
+## INDIEN — Schiffe (kein Harpoon-V-Band fuer die heutige Marine; sitrep_66 = Indien 1984)
+#   IND-CV-1 — Vikrant (IAC-1, Indigenous Aircraft Carrier)  [KEIN Band nach Inventar — Treffer erwartet: keiner; Ergebnis melden]
+#   ACHTUNG: Vault-Treffer 'Vikrant' in sitrep_66 ist die ALTE Vikrant (Ex-UK Majestic CV, 1961-1997) — NICHT verwenden
+$PY scripts/lookup.py ship "Vikrant" --limit 10
+#   IND-DDG-1 — Visakhapatnam (Project 15B)  [KEIN Band nach Inventar — Treffer erwartet: keiner; Ergebnis melden]
+$PY scripts/lookup.py ship "Visakhapatnam" --limit 10
+#   IND-FFG-1 — Nilgiri (Project 17A)  [KEIN Band nach Inventar — Treffer erwartet: keiner; Ergebnis melden]
+#   ACHTUNG: Vault-Treffer 'Nilgiri' in sitrep_66 ist die ALTE Nilgiri-Klasse (UK Leander Broad Beam) — NICHT verwenden
+$PY scripts/lookup.py ship "Project 17A" --limit 10
+#   IND-SS-1 — Kalvari (Scorpene, Project 75)  [KEIN Band nach Inventar — Treffer erwartet: keiner; Ergebnis melden]
+$PY scripts/lookup.py ship "Scorpene" --limit 10
+
+## INDIEN — Luft
+#   IND-AIR-MIG29K — MiG-29K
+$PY scripts/lookup.py aircraft "MiG-29K" --book russias_aircraft --limit 10
+$PY scripts/export.py --kind aircraft --designation "MiG-29K" --book russias_aircraft --json --out out/zi2031/MiG-29K.json
+$PY scripts/export.py --kind aircraft --designation "MiG-29K" --book russias_aircraft --sheet --out out/zi2031/MiG-29K_blatt.txt
+
+## TAIWAN — Schiffe (sitrep_68, Taiwan komplett)
+#   TWN-DDG-1 — Kee Lung (ex-US Kidd)
+$PY scripts/lookup.py ship "Ex-US Kidd DDG (Kee Lung)" --book sitrep_68 --limit 10
+$PY scripts/export.py --class "Ex-US Kidd DDG (Kee Lung)" --book sitrep_68 --json --out out/zi2031/Ex-US_Kidd_DDG_Kee_Lung.json
+$PY scripts/export.py --class "Ex-US Kidd DDG (Kee Lung)" --book sitrep_68 --sheet --out out/zi2031/Ex-US_Kidd_DDG_Kee_Lung_blatt.txt
+#   TWN-DDG-2: wie oben (Ex-US Kidd DDG (Kee Lung))
+#   TWN-FFG-1 — Cheng Kung (Kuang Hua I, Perry-Bau)
+$PY scripts/lookup.py ship "Kuang Hua I FFG (Cheng Kung)" --book sitrep_68 --limit 10
+$PY scripts/export.py --class "Kuang Hua I FFG (Cheng Kung)" --book sitrep_68 --json --out out/zi2031/Kuang_Hua_I_FFG_Cheng_Kung.json
+$PY scripts/export.py --class "Kuang Hua I FFG (Cheng Kung)" --book sitrep_68 --sheet --out out/zi2031/Kuang_Hua_I_FFG_Cheng_Kung_blatt.txt
+#   TWN-FFG-2: wie oben (Kuang Hua I FFG (Cheng Kung))
+#   TWN-FF-1 — Kang Ding (La Fayette)
+$PY scripts/lookup.py ship "Kang Ding FF" --book sitrep_68 --limit 10
+$PY scripts/export.py --class "Kang Ding FF" --book sitrep_68 --json --out out/zi2031/Kang_Ding_FF.json
+$PY scripts/export.py --class "Kang Ding FF" --book sitrep_68 --sheet --out out/zi2031/Kang_Ding_FF_blatt.txt
+#   TWN-FF-2: wie oben (Kang Ding FF)
+#   TWN-SS-1 — Hai Kun (Narwhal)
+$PY scripts/lookup.py ship "Hai Kun SS" --book sitrep_68 --limit 10
+$PY scripts/export.py --class "Hai Kun SS" --book sitrep_68 --json --out out/zi2031/Hai_Kun_SS.json
+$PY scripts/export.py --class "Hai Kun SS" --book sitrep_68 --sheet --out out/zi2031/Hai_Kun_SS_blatt.txt
+#   TWN-SS-2 — Hai Lung (Zwaardvis-Bau)
+$PY scripts/lookup.py ship "Netherlands Mod Zwaardvis SS (Hai Lung)" --book sitrep_68 --limit 10
+$PY scripts/export.py --class "Netherlands Mod Zwaardvis SS (Hai Lung)" --book sitrep_68 --json --out out/zi2031/Netherlands_Mod_Zwaardvis_SS_Hai_Lung.json
+$PY scripts/export.py --class "Netherlands Mod Zwaardvis SS (Hai Lung)" --book sitrep_68 --sheet --out out/zi2031/Netherlands_Mod_Zwaardvis_SS_Hai_Lung_blatt.txt
+
+## TAIWAN — Luft
+#   TWN-AIR-F16V — F-16V (F-16A/B Block 20, Kampfwertsteigerung)
+$PY scripts/lookup.py aircraft "F-16A/B Fighting Falcon Block 20" --book sitrep_68 --limit 10
+$PY scripts/export.py --kind aircraft --designation "F-16A/B Fighting Falcon Block 20" --book sitrep_68 --json --out out/zi2031/F-16A-B_Fighting_Falcon_Block_20.json
+$PY scripts/export.py --kind aircraft --designation "F-16A/B Fighting Falcon Block 20" --book sitrep_68 --sheet --out out/zi2031/F-16A-B_Fighting_Falcon_Block_20_blatt.txt
+#   TWN-AIR-M2000 — Mirage 2000-5Ei/Di
+$PY scripts/lookup.py aircraft "Mirage 2000-5Ei/Di" --book sitrep_68 --limit 10
+$PY scripts/export.py --kind aircraft --designation "Mirage 2000-5Ei/Di" --book sitrep_68 --json --out out/zi2031/Mirage_2000-5Ei-Di.json
+$PY scripts/export.py --kind aircraft --designation "Mirage 2000-5Ei/Di" --book sitrep_68 --sheet --out out/zi2031/Mirage_2000-5Ei-Di_blatt.txt
+#   TWN-AIR-FCK1 — F-CK-1C/D Ching-Kuo
+$PY scripts/lookup.py aircraft "F-CK-1A/B Ching-Kuo" --book sitrep_68 --limit 10
+$PY scripts/export.py --kind aircraft --designation "F-CK-1A/B Ching-Kuo" --book sitrep_68 --json --out out/zi2031/F-CK-1A-B_Ching-Kuo.json
+$PY scripts/export.py --kind aircraft --designation "F-CK-1A/B Ching-Kuo" --book sitrep_68 --sheet --out out/zi2031/F-CK-1A-B_Ching-Kuo_blatt.txt
+#   TWN-HEL-AH64 — AH-64E Sky Eagle
+$PY scripts/lookup.py aircraft "AH-64E Sky Eagle" --book sitrep_68 --limit 10
+$PY scripts/export.py --kind aircraft --designation "AH-64E Sky Eagle" --book sitrep_68 --json --out out/zi2031/AH-64E_Sky_Eagle.json
+$PY scripts/export.py --kind aircraft --designation "AH-64E Sky Eagle" --book sitrep_68 --sheet --out out/zi2031/AH-64E_Sky_Eagle_blatt.txt
+
+## Waffen und Sensoren, die fuer die ersten Zuege gebraucht werden (export loest die meisten ueber das Schiff auf)
+$PY scripts/lookup.py system "YJ-18" --book chinas_navy --limit 10
+$PY scripts/lookup.py system "HHQ-9" --book chinas_navy --limit 10
+$PY scripts/lookup.py system "YJ-83" --book chinas_navy --limit 10
+$PY scripts/lookup.py system "Type 346" --book chinas_navy --limit 10
+$PY scripts/lookup.py system "BrahMos (Export)" --book sitrep_69 --limit 10
+$PY scripts/lookup.py system "Hsiung Feng III" --book sitrep_68 --limit 10
+$PY scripts/lookup.py system "Hsiung Feng II Block 2" --book sitrep_68 --limit 10
+$PY scripts/lookup.py system "SM-2" --book americas_navy --limit 10
+$PY scripts/lookup.py system "Mk48 Mod 6AT" --book sitrep_68 --limit 10
+$PY scripts/lookup.py system "SUT Mod 2" --book sitrep_68 --limit 10
+$PY scripts/lookup.py system "Barak" --limit 10
+
+## Kuestenbatterien Taiwan (NICHT im Paket; nur falls der Tisch sie aufnimmt)
+$PY scripts/export.py --kind systems --annex D1a --book sitrep_68 --all --out out/zi2031/twn_d1a.json
+
+## Vorbereitungsblatt aller Taiwan-Schiffe und Abschlusspruefung
+$PY scripts/export.py --kind ships --book sitrep_68 --all --sheet --out out/zi2031/twn_alle_blatt.txt
+$PY scripts/verify_clean.py
