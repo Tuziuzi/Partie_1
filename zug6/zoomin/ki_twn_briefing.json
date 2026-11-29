@@ -50,10 +50,10 @@
       "127 mm Mk45",
       "Phalanx"
      ],
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "sensors": {
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "fire_control": {
      "contacts_held": [],
@@ -90,10 +90,10 @@
      "_bezeichnung_real": [
       "wie TWN-DDG-1"
      ],
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "sensors": {
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "fire_control": {
      "contacts_held": [],
@@ -130,14 +130,13 @@
      "_bezeichnung_real": [
       "SM-1MR",
       "Hsiung Feng II",
-      "Hsiung Feng III",
       "76 mm",
       "Phalanx"
      ],
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "sensors": {
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "fire_control": {
      "contacts_held": [],
@@ -174,10 +173,10 @@
      "_bezeichnung_real": [
       "wie TWN-FFG-1"
      ],
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "sensors": {
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "fire_control": {
      "contacts_held": [],
@@ -213,14 +212,14 @@
     "weapons": {
      "_bezeichnung_real": [
       "Hsiung Feng II",
-      "Sea Chaparral bzw. Nachfolger (Stand offen)",
+      "Sea Chaparral",
       "76 mm",
       "Phalanx"
      ],
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "sensors": {
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "fire_control": {
      "contacts_held": [],
@@ -257,10 +256,10 @@
      "_bezeichnung_real": [
       "wie TWN-FF-1"
      ],
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "sensors": {
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "fire_control": {
      "contacts_held": [],
@@ -295,23 +294,24 @@
     "fire_flooding": [],
     "weapons": {
      "_bezeichnung_real": [
-      "Mk48 Mod 6AT"
+      "Mk48 Mod 6AT",
+      "UGM-84L Harpoon"
      ],
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "sensors": {
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "fire_control": {
      "contacts_held": [],
      "solutions": {}
     },
-    "battery_charge": "offen (Vault)",
+    "battery_charge": "siehe vault/hpn_gamestate_werte.json (gitignoriert)",
     "notes": ""
    },
    {
     "id": "TWN-SS-2",
-    "name": "Hai Lung (Zwaardvis-Bau) (TWN-SS-2)",
+    "name": "Hai Lung (Zwaardvis mod) (TWN-SS-2)",
     "side": "BLUE",
     "type": "SS",
     "size_class": null,
@@ -335,24 +335,23 @@
     "fire_flooding": [],
     "weapons": {
      "_bezeichnung_real": [
-      "SUT Mod 2",
-      "UGM-84L Harpoon (Stand offen)"
+      "SUT"
      ],
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "sensors": {
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "fire_control": {
      "contacts_held": [],
      "solutions": {}
     },
-    "battery_charge": "offen (Vault)",
+    "battery_charge": "siehe vault/hpn_gamestate_werte.json (gitignoriert)",
     "notes": ""
    },
    {
-    "id": "TWN-AIR-F16V",
-    "name": "16 × F-16V (F-16A/B Block 20, Kampfwertsteigerung)",
+    "id": "TWN-AIR-F16B70",
+    "name": "20 × F-16 Block 70",
     "side": "BLUE",
     "type": "AIR",
     "size_class": null,
@@ -362,11 +361,11 @@
     },
     "altitude": null,
     "status": "AM BODEN/AN DECK, BEREIT",
-    "notes": "Mischung proportional QT-3 (140:54:127) [S]"
+    "notes": "Basis [S]"
    },
    {
     "id": "TWN-AIR-M2000",
-    "name": "6 × Mirage 2000-5Ei/Di",
+    "name": "8 × Mirage 2000-5Ei/Di",
     "side": "BLUE",
     "type": "AIR",
     "size_class": null,
@@ -376,11 +375,11 @@
     },
     "altitude": null,
     "status": "AM BODEN/AN DECK, BEREIT",
-    "notes": "wie oben [S]"
+    "notes": ""
    },
    {
     "id": "TWN-AIR-FCK1",
-    "name": "14 × F-CK-1C/D Ching-Kuo",
+    "name": "8 × F-CK-1 Ching-Kuo",
     "side": "BLUE",
     "type": "AIR",
     "size_class": null,
@@ -390,7 +389,7 @@
     },
     "altitude": null,
     "status": "AM BODEN/AN DECK, BEREIT",
-    "notes": "wie oben [S]"
+    "notes": ""
    },
    {
     "id": "TWN-HEL-AH64",
@@ -405,6 +404,20 @@
     "altitude": null,
     "status": "AM BODEN/AN DECK, BEREIT",
     "notes": ""
+   },
+   {
+    "id": "TWN-AEW-E2K",
+    "name": "1 × E-2K Hawkeye",
+    "side": "BLUE",
+    "type": "AIR",
+    "size_class": null,
+    "position_nmi": {
+     "x": 55.59,
+     "y": -58.39
+    },
+    "altitude": null,
+    "status": "AM BODEN/AN DECK, BEREIT",
+    "notes": "Ergaenzung [S] ausserhalb des LW-01-Pakets; Heimatbasis Pingtung liegt ausserhalb der Karte, Basis Hualien [S]"
    },
    {
     "id": "TWN-BDE-1",
@@ -640,6 +653,49 @@
   "vorschlag": "seekrieg_vorsichtig",
   "marke": "[S] Wahl des Excon vor dem ersten Paket; Varianz wird erst mit dem Partieseed gewürfelt (GG-01 §7)"
  },
- "harpoon_werte": "Größenklasse, DP, Fahrt, Sensor- und Waffenwerte der eigenen Einheiten sind noch offen und werden vor Zug 1 nachgetragen (Vault).",
+ "klassen": "Klassen nach Tischentscheidung Z6-ZI-01 (2 Kee Lung, 2 Cheng Kung, 2 Kang Ding, Hai Kun, Hai Lung; 20 F-16 Block 70, 8 Mirage 2000-5, 8 F-CK-1, 8 AH-64E); Frühwarner E-2K und Bordhubschrauber als Ergänzung [S] (Z6-ZI-01 Nr. 2).",
+ "bordhubschrauber": {
+  "TWN-DDG-1": {
+   "klasse": "S-70C(M)",
+   "anzahl": 1,
+   "werteblock": "S-70C(M) Sheng Ying",
+   "marke": "[S] Blatt: Hubschrauber nur auf der Kee Lung (Lesart: Typschiff)"
+  },
+  "TWN-DDG-2": {
+   "klasse": null,
+   "anzahl": 0,
+   "werteblock": null,
+   "marke": "[S] Lesart des Blatts »Kee Lung only«"
+  },
+  "TWN-FFG-1": {
+   "klasse": "S-70C",
+   "anzahl": 1,
+   "werteblock": "S-70C(M) Sheng Ying",
+   "marke": "[S] laut Blatt"
+  },
+  "TWN-FFG-2": {
+   "klasse": "S-70C",
+   "anzahl": 1,
+   "werteblock": "S-70C(M) Sheng Ying",
+   "marke": "[S] laut Blatt"
+  },
+  "TWN-FF-1": {
+   "klasse": "S-70C(M)",
+   "anzahl": 1,
+   "werteblock": "S-70C(M) Sheng Ying",
+   "marke": "[S] laut Blatt"
+  },
+  "TWN-FF-2": {
+   "klasse": "S-70C(M)",
+   "anzahl": 1,
+   "werteblock": "S-70C(M) Sheng Ying",
+   "marke": "[S] laut Blatt"
+  }
+ },
+ "harpoon_werte": {
+  "datei": "vault/ki_twn_briefing_werte.json",
+  "inhalt": "Größenklasse, DP, Fahrt, Sensor- und Waffenwerte, Ladungen (L-Nummern) NUR der eigenen Einheiten; Beilage zum Lagepaket (lokal, gitignoriert — Werte aus gekauften Büchern)",
+  "spielstand_mit_werten": "vault/gg01/zug_1_TWN_sicht.json (Seitensicht aus vault/hpn_gamestate_werte.json)"
+ },
  "ablauf": "Excon: gg01.py paket (mit Seed, Doktrin, Regelauszug) → Subagent gegenwerk-gegner → gg01.py pruefe-befehle. Dieses Briefing ist die Lagegrundlage des ersten Pakets."
 }

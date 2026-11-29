@@ -6,7 +6,8 @@
    "Z6-053 Nr. 3",
    "Z6-060",
    "Z6-063",
-   "Z6-064"
+   "Z6-064",
+   "Z6-ZI-01"
   ],
   "paket": "stand/zug6/aufloesung/krieg/zoomin_anforderungspaket.json",
   "regelorte": {
@@ -17,7 +18,7 @@
    "rueckbuchung": "bodenbruecke-gm referenz/01_rueckbuchung.md §1"
   }
  },
- "quickstart": "SCENARIO: ZI-2031-01 Taiwanstraße — Stufe 1 See-/Luftgefecht, Stufe 2 Landung TW-N\nFORCES:\n  RED (Lager ANGREIFER, kein Beschuss untereinander): CHN 8 Großkampfschiffe, 3 U-Boote, 48 Kampfflugzeuge, 24 Drohnen, 12 Kampfhubschrauber, 10 000 Mann; IND 1 Träger + 2 Geleitschiffe, 1 U-Boot, 16 Trägerflugzeuge, 2 000 Mann\n  BLUE (TWN, KI nach GG-01): 6 Großkampfschiffe, 2 U-Boote, 36 Kampfflugzeuge, 8 AH-64E, 5 000 Mann, 40 KPz, 12 Raketenwerfer\n  REQUESTS: not allowed\nSETUP: siehe startpositionen (Feld dddd, KA-01, 10 nm)\nENVIRONMENT: Sea State [Tisch], Visibility [Tisch], Night (Start 0400 UTC+8), Layer [Tisch, Vorschlag None], Water Depth je Feld (Kampfraum Median 67 m)\nVICTORY: siehe siegbedingungen\nEMCON at start: je Seite im ersten Befehl (Vorgabe ohne Befehl: PASSIVE)",
+ "quickstart": "SCENARIO: ZI-2031-01 Taiwanstraße — Stufe 1 See-/Luftgefecht, Stufe 2 Landung TW-N\nFORCES:\n  RED (Lager ANGREIFER, kein Beschuss untereinander): CHN 1 Type 055, 3 Type 052D, 2 Type 054A, Type 075, Type 071, 2 Type 039A/B, 1 Type 093A; 24 J-16, 16 J-10C, 8 J-20, 12 Wing Loong II, 12 CH-4B, 12 Z-10, 1 KJ-500 [S]; 10 000 Mann; IND Vikrant, Visakhapatnam, Nilgiri, 1 Kalvari; 16 MiG-29K, 2 Ka-31 [S]; 2 000 Mann\n  BLUE (TWN, KI nach GG-01): 2 Kee Lung, 2 Cheng Kung, 2 Kang Ding, Hai Kun, Hai Lung; 20 F-16 Block 70, 8 Mirage 2000-5, 8 F-CK-1, 8 AH-64E, 1 E-2K [S]; 5 000 Mann, 40 KPz, 12 Raketenwerfer\n  Klassen: Tischentscheidung Z6-ZI-01; Werte nur in vault/ (gitignoriert)\n  REQUESTS: not allowed\nSETUP: siehe startpositionen (Feld dddd, KA-01, 10 nm)\nENVIRONMENT: Sea State [Tisch], Visibility [Tisch], Night (Start 0400 UTC+8), Layer [Tisch, Vorschlag None], Water Depth je Feld (Kampfraum Median 67 m)\nVICTORY: siehe siegbedingungen\nEMCON at start: je Seite im ersten Befehl (Vorgabe ohne Befehl: PASSIVE)",
  "auflagen": {
   "alle": "kein Beschuss zwischen IND und CHN (ein Lager); keine Kernwaffen (Z6-060 Nr. 2)",
   "CHN": "Rückzug ab 30 % Verlust (Messung siehe siegbedingungen.rueckzug_chn)",
@@ -497,19 +498,21 @@
      "anzahl": 1,
      "lw01": "grosskampfschiff",
      "herkunft": "VR China, Jiangnan/Dalian; PLAN-Dienst seit 2020",
-     "vault": {
-      "kind": "ship",
-      "query": "Type 055",
-      "book": "chinas_navy"
-     },
+     "werteblock": "Type 055",
+     "beleg": "Z6-ZI-01 Nr. 1",
      "bewaffnung_real": [
       "HHQ-9B (VLS)",
       "YJ-18 (VLS)",
-      "YJ-21 (VLS, Zuordnung offen)",
-      "H/PJ-38 130 mm",
+      "130 mm",
       "HHQ-10",
       "Type 346B Radar"
      ],
+     "bordhubschrauber": {
+      "klasse": "Z-9",
+      "anzahl": 1,
+      "werteblock": "Z-9C/D Dolphin",
+      "marke": "[S] Z6-ZI-01 Nr. 2; Blatt nennt Z-9 (Alternativen Z-18F, Z-20)"
+     },
      "rolle": "Flaggschiff Ueberwasserkampfgruppe (SAG)"
     },
     {
@@ -519,18 +522,21 @@
      "anzahl": 1,
      "lw01": "grosskampfschiff",
      "herkunft": "VR China, Jiangnan/Dalian; seit 2014",
-     "vault": {
-      "kind": "ship",
-      "query": "Type 052D",
-      "book": "chinas_navy"
-     },
+     "werteblock": "Type 052D",
+     "beleg": "Z6-ZI-01 Nr. 1",
      "bewaffnung_real": [
       "HHQ-9B (VLS)",
       "YJ-18 (VLS)",
-      "H/PJ-45 130 mm",
+      "130 mm",
       "HHQ-10",
       "Type 346A Radar"
      ],
+     "bordhubschrauber": {
+      "klasse": "Z-9C",
+      "anzahl": 1,
+      "werteblock": "Z-9C/D Dolphin",
+      "marke": "[S] Blatt nennt Ka-28 oder Z-9C; Z-9C gewaehlt, weil nur dafuer ein Blatt vorliegt"
+     },
      "rolle": "SAG"
     },
     {
@@ -540,14 +546,17 @@
      "anzahl": 1,
      "lw01": "grosskampfschiff",
      "herkunft": "wie CHN-DDG-2",
-     "vault": {
-      "kind": "ship",
-      "query": "Type 052D",
-      "book": "chinas_navy"
-     },
+     "werteblock": "Type 052D",
+     "beleg": "Z6-ZI-01 Nr. 1",
      "bewaffnung_real": [
       "wie CHN-DDG-2"
      ],
+     "bordhubschrauber": {
+      "klasse": "Z-9C",
+      "anzahl": 1,
+      "werteblock": "Z-9C/D Dolphin",
+      "marke": "[S] wie CHN-DDG-2"
+     },
      "rolle": "SAG"
     },
     {
@@ -557,14 +566,17 @@
      "anzahl": 1,
      "lw01": "grosskampfschiff",
      "herkunft": "wie CHN-DDG-2",
-     "vault": {
-      "kind": "ship",
-      "query": "Type 052D",
-      "book": "chinas_navy"
-     },
+     "werteblock": "Type 052D",
+     "beleg": "Z6-ZI-01 Nr. 1",
      "bewaffnung_real": [
       "wie CHN-DDG-2"
      ],
+     "bordhubschrauber": {
+      "klasse": "Z-9C",
+      "anzahl": 1,
+      "werteblock": "Z-9C/D Dolphin",
+      "marke": "[S] wie CHN-DDG-2"
+     },
      "rolle": "Geleit Landungsgruppe"
     },
     {
@@ -574,17 +586,20 @@
      "anzahl": 1,
      "lw01": "grosskampfschiff",
      "herkunft": "VR China, Hudong/Huangpu; seit 2008",
-     "vault": {
-      "kind": "ship",
-      "query": "Type 054A",
-      "book": "chinas_navy"
-     },
+     "werteblock": "Type 054A",
+     "beleg": "Z6-ZI-01 Nr. 1",
      "bewaffnung_real": [
       "HHQ-16 (VLS)",
       "YJ-83",
       "76 mm",
       "Yu-8 (VLS)"
      ],
+     "bordhubschrauber": {
+      "klasse": "Z-9C",
+      "anzahl": 1,
+      "werteblock": "Z-9C/D Dolphin",
+      "marke": "[S] Blatt nennt Z-9C"
+     },
      "rolle": "Geleit Landungsgruppe (U-Jagd)"
     },
     {
@@ -594,14 +609,17 @@
      "anzahl": 1,
      "lw01": "grosskampfschiff",
      "herkunft": "wie CHN-FFG-1",
-     "vault": {
-      "kind": "ship",
-      "query": "Type 054A",
-      "book": "chinas_navy"
-     },
+     "werteblock": "Type 054A",
+     "beleg": "Z6-ZI-01 Nr. 1",
      "bewaffnung_real": [
       "wie CHN-FFG-1"
      ],
+     "bordhubschrauber": {
+      "klasse": "Z-9C",
+      "anzahl": 1,
+      "werteblock": "Z-9C/D Dolphin",
+      "marke": "[S] wie CHN-FFG-1"
+     },
      "rolle": "Geleit Landungsgruppe (U-Jagd)"
     },
     {
@@ -611,16 +629,19 @@
      "anzahl": 1,
      "lw01": "grosskampfschiff",
      "herkunft": "VR China, Hudong-Zhonghua; seit 2021",
-     "vault": {
-      "kind": "ship",
-      "query": "Type 075",
-      "book": "chinas_navy"
-     },
+     "werteblock": "Type 075",
+     "beleg": "Z6-ZI-01 Nr. 1",
      "bewaffnung_real": [
       "HHQ-10",
-      "H/PJ-11 30 mm"
+      "30 mm"
      ],
-     "rolle": "Landungsgruppe; traegt die 12 Kampfhubschrauber",
+     "rolle": "Landungsgruppe; traegt die 12 Kampfhubschrauber Z-10",
+     "bordhubschrauber": {
+      "klasse": "Transporthubschrauber (Z-8/Z-18/Z-20)",
+      "anzahl": null,
+      "werteblock": null,
+      "marke": "OFFEN — Zahl und Werte der Transporthubschrauber nicht im Paket und ohne Blatt (Transportraum, Tisch)"
+     },
      "lesart": "amphibisches Grossschiff als 'grosskampfschiff' gezaehlt (LW-01 kennt keine eigene Klasse) [S]"
     },
     {
@@ -630,16 +651,19 @@
      "anzahl": 1,
      "lw01": "grosskampfschiff",
      "herkunft": "VR China, Hudong-Zhonghua; seit 2007",
-     "vault": {
-      "kind": "ship",
-      "query": "Type 071",
-      "book": "chinas_navy"
-     },
+     "werteblock": "Type 071",
+     "beleg": "Z6-ZI-01 Nr. 1",
      "bewaffnung_real": [
       "76 mm",
-      "AK-630 30 mm"
+      "30 mm"
      ],
      "rolle": "Landungsgruppe",
+     "bordhubschrauber": {
+      "klasse": "Transporthubschrauber (Z-8/Z-18)",
+      "anzahl": null,
+      "werteblock": null,
+      "marke": "OFFEN wie CHN-LHD-1"
+     },
      "lesart": "wie CHN-LHD-1 [S]"
     },
     {
@@ -649,14 +673,12 @@
      "anzahl": 1,
      "lw01": "u_boot",
      "herkunft": "VR China, Wuchang/Jiangnan; AIP",
-     "vault": {
-      "kind": "ship",
-      "query": "Yuan",
-      "book": "chinas_navy"
-     },
+     "werteblock": "Type 039A/039B/039C",
+     "beleg": "Z6-ZI-01 Nr. 1",
+     "ausfuehrung": "039B [S] — Z6-ZI-01 nennt 2x Type 039A/B; Ausfuehrung bestaetigt der Spieler (Formular Z1v2)",
      "bewaffnung_real": [
       "Yu-6 533 mm",
-      "YJ-82 (Rohrstart)"
+      "YJ-82/YJ-18B (Rohrstart)"
      ],
      "rolle": "Vorposten Strasse"
     },
@@ -667,32 +689,28 @@
      "anzahl": 1,
      "lw01": "u_boot",
      "herkunft": "wie CHN-SS-1",
-     "vault": {
-      "kind": "ship",
-      "query": "Yuan",
-      "book": "chinas_navy"
-     },
+     "werteblock": "Type 039A/039B/039C",
+     "beleg": "Z6-ZI-01 Nr. 1",
+     "ausfuehrung": "039B [S] wie CHN-SS-1",
      "bewaffnung_real": [
       "wie CHN-SS-1"
      ],
      "rolle": "Vorposten Strasse"
     },
     {
-     "id": "CHN-SS-3",
-     "typ": "SSP",
-     "klasse": "Type 039B [Yuan]",
+     "id": "CHN-SSN-1",
+     "typ": "SSN",
+     "klasse": "Type 093A [Shang II]",
      "anzahl": 1,
      "lw01": "u_boot",
-     "herkunft": "wie CHN-SS-1",
-     "vault": {
-      "kind": "ship",
-      "query": "Yuan",
-      "book": "chinas_navy"
-     },
+     "herkunft": "VR China, Bohai; Kernantrieb",
+     "werteblock": "Type 093A/09IIIA",
+     "beleg": "Z6-ZI-01 Nr. 1",
      "bewaffnung_real": [
-      "wie CHN-SS-1"
+      "Yu-6/Yu-10 533 mm",
+      "YJ-18B (Rohrstart)"
      ],
-     "rolle": "Vorposten Strasse"
+     "rolle": "Vorposten Strasse / Jagd"
     }
    ],
    "luft": [
@@ -703,58 +721,53 @@
      "anzahl": 24,
      "lw01": "kampfflugzeug",
      "herkunft": "VR China, Shenyang; PLAAF/PLANAF",
-     "vault": {
-      "kind": "aircraft",
-      "query": "J-16",
-      "book": "chinas_navy"
-     },
-     "basis": "Flugplaetze Fujian (Raum Fuzhou)",
-     "vorschlag": "Typenmischung Vorschlag [S]"
+     "werteblock": "J-16",
+     "beleg": "Z6-ZI-01 Nr. 1",
+     "basis": "Flugplaetze Fujian (Raum Fuzhou)"
     },
     {
      "id": "CHN-AIR-J10C",
      "typ": "Jaeger",
      "klasse": "J-10C",
-     "anzahl": 12,
+     "anzahl": 16,
      "lw01": "kampfflugzeug",
      "herkunft": "VR China, Chengdu",
-     "vault": {
-      "kind": "aircraft",
-      "query": "J-10C",
-      "book": "chinas_navy"
-     },
-     "basis": "Flugplaetze Fujian (Raum Fuzhou)",
-     "vorschlag": "Typenmischung Vorschlag [S]"
+     "werteblock": "J-10B/C Menglong",
+     "beleg": "Z6-ZI-01 Nr. 1",
+     "basis": "Flugplaetze Fujian (Raum Fuzhou)"
     },
     {
      "id": "CHN-AIR-J20",
      "typ": "Jaeger (Tarnkappe)",
-     "klasse": "J-20A",
-     "anzahl": 12,
+     "klasse": "J-20",
+     "anzahl": 8,
      "lw01": "kampfflugzeug",
      "herkunft": "VR China, Chengdu",
-     "vault": {
-      "kind": "aircraft",
-      "query": "J-20",
-      "book": "chinas_navy"
-     },
-     "basis": "Flugplaetze Fujian (Raum Fuzhou)",
-     "vorschlag": "Typenmischung Vorschlag [S]"
+     "werteblock": "J-20 Mighty Dragon",
+     "beleg": "Z6-ZI-01 Nr. 1",
+     "basis": "Flugplaetze Fujian (Raum Fuzhou)"
     },
     {
-     "id": "CHN-UAV-GJ2",
+     "id": "CHN-UAV-WL2",
      "typ": "Kampfdrohne MALE",
-     "klasse": "GJ-2 (Wing Loong II)",
-     "anzahl": 24,
+     "klasse": "Wing Loong II",
+     "anzahl": 12,
      "lw01": "kampfdrohne",
      "herkunft": "VR China, AVIC Chengdu",
-     "vault": {
-      "kind": "aircraft",
-      "query": "GJ-2",
-      "book": "chinas_navy"
-     },
-     "basis": "Flugplaetze Fujian (Raum Fuzhou)",
-     "vorschlag": "Typ Vorschlag [S]"
+     "werteblock": "Wing Loong II",
+     "beleg": "Z6-ZI-01 Nr. 1",
+     "basis": "Flugplaetze Fujian (Raum Fuzhou)"
+    },
+    {
+     "id": "CHN-UAV-CH4B",
+     "typ": "Kampfdrohne MALE",
+     "klasse": "CH-4B",
+     "anzahl": 12,
+     "lw01": "kampfdrohne",
+     "herkunft": "VR China, CASC",
+     "werteblock": "CH-4A/B",
+     "beleg": "Z6-ZI-01 Nr. 1",
+     "basis": "Flugplaetze Fujian (Raum Fuzhou)"
     },
     {
      "id": "CHN-HEL-Z10",
@@ -763,13 +776,21 @@
      "anzahl": 12,
      "lw01": "kampfhubschrauber",
      "herkunft": "VR China, Changhe",
-     "vault": {
-      "kind": "aircraft",
-      "query": "Z-10",
-      "book": "chinas_navy"
-     },
-     "basis": "an Bord CHN-LHD-1",
-     "vorschlag": "Typ Vorschlag [S]"
+     "werteblock": "Z-10 Pi Li Huo",
+     "beleg": "Z6-ZI-01 Nr. 1",
+     "basis": "an Bord CHN-LHD-1"
+    },
+    {
+     "id": "CHN-AEW-KJ500",
+     "typ": "Fruehwarnflugzeug",
+     "klasse": "KJ-500",
+     "anzahl": 1,
+     "lw01": null,
+     "herkunft": "VR China, Shaanxi",
+     "werteblock": "KJ-500",
+     "beleg": "Z6-ZI-01 Nr. 2 [S]",
+     "basis": "Flugplaetze Fujian (Raum Fuzhou)",
+     "vorschlag": "Ergaenzung [S] ausserhalb des LW-01-Pakets (nicht in a_Z)"
     }
    ],
    "land": [
@@ -807,18 +828,21 @@
      "anzahl": 1,
      "lw01": "grosskampfschiff",
      "herkunft": "Indien, Cochin Shipyard; Dienst seit 2022",
-     "vault": {
-      "kind": "ship",
-      "query": "Vikrant",
-      "book": null
-     },
+     "werteblock": "Vikrant (IAC-1)",
+     "beleg": "Z6-ZI-01 Nr. 1",
+     "wertequelle": "HAUSWERT nach Z6-ZI-01 Nr. 3 (Vault kennt Indien nur 1984; Interessenkonflikt im Journal vermerkt)",
      "bewaffnung_real": [
       "Barak-8 (MRSAM)",
-      "AK-630 30 mm",
-      "OTO 76 mm"
+      "AK-630 30 mm"
      ],
      "rolle": "Traeger der 16 Kampfflugzeuge",
-     "warnung": "Vault-Treffer 'Vikrant' in sitrep_66 ist die ALTE Vikrant (Ex-UK Majestic CV, 1961-1997) — NICHT verwenden",
+     "bordhubschrauber": {
+      "klasse": "MH-60R",
+      "anzahl": 2,
+      "werteblock": "S-70C(M) Sheng Ying",
+      "marke": "[S] Z6-ZI-01 Nr. 2; Blatt wie S-70C(M) laut Hauswert"
+     },
+     "warnung": "Die Vikrant von 1961 (Ex-UK Majestic, SITREP 66) wird NICHT verwendet",
      "lesart": "Traeger zaehlt als einer der 3 grosskampfschiffe (LW-01 kennt keine Traegerklasse; ein 4. Rumpf ergaebe a_Z see 0,1129 > a 0,1)"
     },
     {
@@ -828,17 +852,23 @@
      "anzahl": 1,
      "lw01": "grosskampfschiff",
      "herkunft": "Indien, Mazagon Dock; seit 2021",
-     "vault": {
-      "kind": "ship",
-      "query": "Visakhapatnam",
-      "book": null
-     },
+     "werteblock": "Visakhapatnam (Project 15B)",
+     "beleg": "Z6-ZI-01 Nr. 1",
+     "wertequelle": "HAUSWERT nach Z6-ZI-01 Nr. 3 (Vault kennt Indien nur 1984; Interessenkonflikt im Journal vermerkt)",
      "bewaffnung_real": [
       "BrahMos (VLS)",
       "Barak-8 (VLS)",
-      "OTO 127 mm",
-      "AK-630"
+      "127 mm (real; Hauswert fuehrt Ersatzgeschuetz)",
+      "AK-630",
+      "RBU-6000",
+      "533-mm-Torpedorohre"
      ],
+     "bordhubschrauber": {
+      "klasse": "MH-60R",
+      "anzahl": 2,
+      "werteblock": "S-70C(M) Sheng Ying",
+      "marke": "[S] Hauswert-Blatt nennt 2 MH-60R/Sea King; MH-60R gewaehlt"
+     },
      "rolle": "Geleit Traegergruppe"
     },
     {
@@ -848,18 +878,22 @@
      "anzahl": 1,
      "lw01": "grosskampfschiff",
      "herkunft": "Indien, Mazagon Dock/GRSE; seit 2025",
-     "vault": {
-      "kind": "ship",
-      "query": "Project 17A",
-      "book": null
-     },
+     "werteblock": "Nilgiri (Project 17A)",
+     "beleg": "Z6-ZI-01 Nr. 1",
+     "wertequelle": "HAUSWERT nach Z6-ZI-01 Nr. 3 (Vault kennt Indien nur 1984; Interessenkonflikt im Journal vermerkt)",
      "bewaffnung_real": [
       "BrahMos (VLS)",
       "Barak-8 (VLS)",
       "76 mm"
      ],
      "rolle": "Geleit Traegergruppe (U-Jagd)",
-     "warnung": "Vault-Treffer 'Nilgiri' in sitrep_66 ist die ALTE Nilgiri-Klasse (UK Leander Broad Beam) — NICHT verwenden"
+     "bordhubschrauber": {
+      "klasse": "MH-60R",
+      "anzahl": 1,
+      "werteblock": "S-70C(M) Sheng Ying",
+      "marke": "[S] laut Hauswert-Blatt"
+     },
+     "warnung": "Die Nilgiri-Klasse von 1972 (Leander, SITREP 66) wird NICHT verwendet"
     },
     {
      "id": "IND-SS-1",
@@ -868,14 +902,12 @@
      "anzahl": 1,
      "lw01": "u_boot",
      "herkunft": "Indien/Frankreich, Mazagon Dock (Naval Group); seit 2017",
-     "vault": {
-      "kind": "ship",
-      "query": "Scorpene",
-      "book": null
-     },
+     "werteblock": "Kalvari (Scorpène)",
+     "beleg": "Z6-ZI-01 Nr. 1",
+     "wertequelle": "HAUSWERT nach Z6-ZI-01 Nr. 3 (Vault kennt Indien nur 1984; Interessenkonflikt im Journal vermerkt)",
      "bewaffnung_real": [
       "SM39 Exocet",
-      "Varunastra/SUT-Nachfolger 533 mm (Bestueckung offen)"
+      "533-mm-Torpedos"
      ],
      "rolle": "Vorposten"
     }
@@ -888,13 +920,21 @@
      "anzahl": 16,
      "lw01": "kampfflugzeug",
      "herkunft": "Russland (MiG), Indian Navy seit 2010",
-     "vault": {
-      "kind": "aircraft",
-      "query": "MiG-29K",
-      "book": "russias_aircraft"
-     },
+     "werteblock": "MiG-29K",
+     "beleg": "Z6-ZI-01 Nr. 1",
+     "basis": "an Deck IND-CV-1"
+    },
+    {
+     "id": "IND-AEW-KA31",
+     "typ": "Fruehwarnhubschrauber",
+     "klasse": "Ka-31",
+     "anzahl": 2,
+     "lw01": null,
+     "herkunft": "Russland (Kamov), Indian Navy",
+     "werteblock": "Ka-31",
+     "beleg": "Z6-ZI-01 Nr. 2 [S]",
      "basis": "an Deck IND-CV-1",
-     "vorschlag": "Typ Vorschlag [S]; Alternative Rafale M (Vault: 'Rafale M', Buch offen) — Indien bestellte 26 Rafale M 2025, Zulauf vor 2031 moeglich, nicht belegt"
+     "vorschlag": "Ergaenzung [S] ausserhalb des LW-01-Pakets (nicht in a_Z)"
     }
    ],
    "land": [
@@ -918,17 +958,20 @@
      "anzahl": 1,
      "lw01": "grosskampfschiff",
      "herkunft": "USA (Ingalls), ROCN seit 2005",
-     "vault": {
-      "kind": "ship",
-      "query": "Ex-US Kidd DDG (Kee Lung)",
-      "book": "sitrep_68"
-     },
+     "werteblock": "Ex-US Kidd",
+     "beleg": "Z6-ZI-01 Nr. 1",
      "bewaffnung_real": [
       "SM-2 Block IIIA",
       "Harpoon",
       "127 mm Mk45",
       "Phalanx"
      ],
+     "bordhubschrauber": {
+      "klasse": "S-70C(M)",
+      "anzahl": 1,
+      "werteblock": "S-70C(M) Sheng Ying",
+      "marke": "[S] Blatt: Hubschrauber nur auf der Kee Lung (Lesart: Typschiff)"
+     },
      "rolle": "Flugabwehrschirm"
     },
     {
@@ -938,14 +981,17 @@
      "anzahl": 1,
      "lw01": "grosskampfschiff",
      "herkunft": "wie TWN-DDG-1",
-     "vault": {
-      "kind": "ship",
-      "query": "Ex-US Kidd DDG (Kee Lung)",
-      "book": "sitrep_68"
-     },
+     "werteblock": "Ex-US Kidd",
+     "beleg": "Z6-ZI-01 Nr. 1",
      "bewaffnung_real": [
       "wie TWN-DDG-1"
      ],
+     "bordhubschrauber": {
+      "klasse": null,
+      "anzahl": 0,
+      "werteblock": null,
+      "marke": "[S] Lesart des Blatts »Kee Lung only«"
+     },
      "rolle": "Flugabwehrschirm"
     },
     {
@@ -955,18 +1001,20 @@
      "anzahl": 1,
      "lw01": "grosskampfschiff",
      "herkunft": "Taiwan, China Shipbuilding Corp.; seit 1993",
-     "vault": {
-      "kind": "ship",
-      "query": "Kuang Hua I FFG (Cheng Kung)",
-      "book": "sitrep_68"
-     },
+     "werteblock": "Kuang Hua I",
+     "beleg": "Z6-ZI-01 Nr. 1",
      "bewaffnung_real": [
       "SM-1MR",
       "Hsiung Feng II",
-      "Hsiung Feng III",
       "76 mm",
       "Phalanx"
      ],
+     "bordhubschrauber": {
+      "klasse": "S-70C",
+      "anzahl": 1,
+      "werteblock": "S-70C(M) Sheng Ying",
+      "marke": "[S] laut Blatt"
+     },
      "rolle": "Seezielkampf"
     },
     {
@@ -976,14 +1024,17 @@
      "anzahl": 1,
      "lw01": "grosskampfschiff",
      "herkunft": "wie TWN-FFG-1",
-     "vault": {
-      "kind": "ship",
-      "query": "Kuang Hua I FFG (Cheng Kung)",
-      "book": "sitrep_68"
-     },
+     "werteblock": "Kuang Hua I",
+     "beleg": "Z6-ZI-01 Nr. 1",
      "bewaffnung_real": [
       "wie TWN-FFG-1"
      ],
+     "bordhubschrauber": {
+      "klasse": "S-70C",
+      "anzahl": 1,
+      "werteblock": "S-70C(M) Sheng Ying",
+      "marke": "[S] laut Blatt"
+     },
      "rolle": "Seezielkampf"
     },
     {
@@ -993,17 +1044,20 @@
      "anzahl": 1,
      "lw01": "grosskampfschiff",
      "herkunft": "Frankreich (DCN), ROCN seit 1996",
-     "vault": {
-      "kind": "ship",
-      "query": "Kang Ding FF",
-      "book": "sitrep_68"
-     },
+     "werteblock": "Kang Ding",
+     "beleg": "Z6-ZI-01 Nr. 1",
      "bewaffnung_real": [
       "Hsiung Feng II",
-      "Sea Chaparral bzw. Nachfolger (Stand offen)",
+      "Sea Chaparral",
       "76 mm",
       "Phalanx"
      ],
+     "bordhubschrauber": {
+      "klasse": "S-70C(M)",
+      "anzahl": 1,
+      "werteblock": "S-70C(M) Sheng Ying",
+      "marke": "[S] laut Blatt"
+     },
      "rolle": "U-Jagd/Seezielkampf"
     },
     {
@@ -1013,14 +1067,17 @@
      "anzahl": 1,
      "lw01": "grosskampfschiff",
      "herkunft": "wie TWN-FF-1",
-     "vault": {
-      "kind": "ship",
-      "query": "Kang Ding FF",
-      "book": "sitrep_68"
-     },
+     "werteblock": "Kang Ding",
+     "beleg": "Z6-ZI-01 Nr. 1",
      "bewaffnung_real": [
       "wie TWN-FF-1"
      ],
+     "bordhubschrauber": {
+      "klasse": "S-70C(M)",
+      "anzahl": 1,
+      "werteblock": "S-70C(M) Sheng Ying",
+      "marke": "[S] laut Blatt"
+     },
      "rolle": "U-Jagd/Seezielkampf"
     },
     {
@@ -1030,80 +1087,63 @@
      "anzahl": 1,
      "lw01": "u_boot",
      "herkunft": "Taiwan, CSBC; Erprobung ab 2025, Dienst bis 2031 angenommen (Guete C)",
-     "vault": {
-      "kind": "ship",
-      "query": "Hai Kun SS",
-      "book": "sitrep_68"
-     },
+     "werteblock": "Hai Kun",
+     "beleg": "Z6-ZI-01 Nr. 1",
      "bewaffnung_real": [
-      "Mk48 Mod 6AT"
+      "Mk48 Mod 6AT",
+      "UGM-84L Harpoon"
      ],
      "rolle": "Sperre Strasse"
     },
     {
      "id": "TWN-SS-2",
      "typ": "SS",
-     "klasse": "Hai Lung (Zwaardvis-Bau)",
+     "klasse": "Hai Lung (Zwaardvis mod)",
      "anzahl": 1,
      "lw01": "u_boot",
      "herkunft": "Niederlande (RDM), ROCN seit 1987",
-     "vault": {
-      "kind": "ship",
-      "query": "Netherlands Mod Zwaardvis SS (Hai Lung)",
-      "book": "sitrep_68"
-     },
+     "werteblock": "Netherlands Mod Zwaardvis",
+     "beleg": "Z6-ZI-01 Nr. 1",
      "bewaffnung_real": [
-      "SUT Mod 2",
-      "UGM-84L Harpoon (Stand offen)"
+      "SUT"
      ],
      "rolle": "Sperre Nord"
     }
    ],
    "luft": [
     {
-     "id": "TWN-AIR-F16V",
+     "id": "TWN-AIR-F16B70",
      "typ": "Mehrzweckkampfflugzeug",
-     "klasse": "F-16V (F-16A/B Block 20, Kampfwertsteigerung)",
-     "anzahl": 16,
+     "klasse": "F-16 Block 70",
+     "anzahl": 20,
      "lw01": "kampfflugzeug",
-     "herkunft": "USA (Lockheed Martin), Kampfwertsteigerung ROCAF",
-     "vault": {
-      "kind": "aircraft",
-      "query": "F-16A/B Fighting Falcon Block 20",
-      "book": "sitrep_68"
-     },
+     "herkunft": "USA (Lockheed Martin), ROCAF",
+     "werteblock": "F-16CM/DM (Block 70)",
+     "beleg": "Z6-ZI-01 Nr. 1",
      "basis": "Hualien",
-     "vorschlag": "Mischung proportional QT-3 (140:54:127) [S]"
+     "vorschlag": "Basis [S]"
     },
     {
      "id": "TWN-AIR-M2000",
      "typ": "Jaeger",
      "klasse": "Mirage 2000-5Ei/Di",
-     "anzahl": 6,
+     "anzahl": 8,
      "lw01": "kampfflugzeug",
      "herkunft": "Frankreich (Dassault), ROCAF seit 1997",
-     "vault": {
-      "kind": "aircraft",
-      "query": "Mirage 2000-5Ei/Di",
-      "book": "sitrep_68"
-     },
-     "basis": "Hsinchu",
-     "vorschlag": "wie oben [S]"
+     "werteblock": "Mirage 2000-5Ei/Di",
+     "beleg": "Z6-ZI-01 Nr. 1",
+     "basis": "Hsinchu"
     },
     {
      "id": "TWN-AIR-FCK1",
      "typ": "Jaeger",
-     "klasse": "F-CK-1C/D Ching-Kuo",
-     "anzahl": 14,
+     "klasse": "F-CK-1 Ching-Kuo",
+     "anzahl": 8,
      "lw01": "kampfflugzeug",
      "herkunft": "Taiwan (AIDC)",
-     "vault": {
-      "kind": "aircraft",
-      "query": "F-CK-1A/B Ching-Kuo",
-      "book": "sitrep_68"
-     },
-     "basis": "Taichung (Ching Chuan Kang)",
-     "vorschlag": "wie oben [S]"
+     "werteblock": "F-CK-1A/B Ching-Kuo",
+     "beleg": "Z6-ZI-01 Nr. 1",
+     "basis": "Taichung (Ching Chuan Kang)"
     },
     {
      "id": "TWN-HEL-AH64",
@@ -1111,13 +1151,22 @@
      "klasse": "AH-64E Sky Eagle",
      "anzahl": 8,
      "lw01": "kampfhubschrauber",
-     "herkunft": "USA (Boeing), ROCA seit 2013 (QT-6)",
-     "vault": {
-      "kind": "aircraft",
-      "query": "AH-64E Sky Eagle",
-      "book": "sitrep_68"
-     },
+     "herkunft": "USA (Boeing), ROCA seit 2013",
+     "werteblock": "AH-64E Sky Eagle",
+     "beleg": "Z6-ZI-01 Nr. 1",
      "basis": "Raum Taoyuan (Heeresflieger)"
+    },
+    {
+     "id": "TWN-AEW-E2K",
+     "typ": "Fruehwarnflugzeug",
+     "klasse": "E-2K Hawkeye",
+     "anzahl": 1,
+     "lw01": null,
+     "herkunft": "USA (Northrop Grumman), ROCAF",
+     "werteblock": "E-2T/K Hawkeye",
+     "beleg": "Z6-ZI-01 Nr. 2 [S]",
+     "basis": "Hualien",
+     "vorschlag": "Ergaenzung [S] ausserhalb des LW-01-Pakets; Heimatbasis Pingtung liegt ausserhalb der Karte, Basis Hualien [S]"
     }
    ],
    "land": [
@@ -1129,19 +1178,18 @@
      "artillerie_raketen": 12,
      "gerät_real": [
       "M1A2T (Zulauf 2024-2026) — Typzuordnung Vorschlag [S]",
-      "RT-2000 Thunderbolt (QT-5)"
+      "RT-2000 Thunderbolt"
      ],
      "herkunft": "Muster: Kuestenverteidigung Nordtaiwan (6. Armeekorps), Guete C"
     }
    ]
   },
   "nicht_im_paket": [
-   "TWN Kuestenflugkoerperbatterien (Hsiung Feng II/III, Harpoon HCDS; Vault sitrep_68 Annex D1a) — LW-01 fuehrt kein Feld; nur durch den Tisch",
-   "TWN bodengebundene Flugabwehr (Tien Kung I-IV) — wie oben",
-   "Feste Sensoren beider Seiten (Kuestenradar, Fruehwarnradar Leshan 'SRP', chinesische Kuestenradare) — keine LW-01-Einheit; Tischfrage",
-   "Bordhubschrauber (z. B. MH-60R, S-70C, Z-9/Ka-28) — LW-01 zaehlt sie nicht; Tischfrage, ob sie als Teil des Schiffs mitfahren",
-   "Transportraum: CHN 10 000 Mann/150 SPz/36 Rohre passen nicht auf Type 075 + Type 071; IND 2 000 Mann ohne eigenes Landungsschiff (Jalashwa waere 4. Rumpf) — Tischfrage (Ro-Ro-Faehren/Type 072A ausserhalb a_Z?)",
-   "Tanker, AEW (KJ-500, E-2T/K, Ka-31), Seeaufklaerer — nicht im Paket"
+   "TWN Kuestenflugkoerperbatterien (Hsiung Feng II/III) — LW-01 fuehrt kein Feld; nur durch den Tisch (Werteblock nennt Saetze, Bodentruppen laufen ueber BD-01)",
+   "TWN bodengebundene Flugabwehr (Tien Kung III) — wie oben",
+   "Feste Sensoren beider Seiten (Kuestenradar, Fruehwarnradar Leshan, chinesische Kuestenradare) — keine LW-01-Einheit; Tischfrage",
+   "Transportraum: CHN 10 000 Mann/150 SPz/36 Rohre passen nicht auf Type 075 + Type 071; IND 2 000 Mann ohne eigenes Landungsschiff — Tischfrage (Werteblock fuehrt ein Blatt Type 072A/B LST; ob LST ausserhalb a_Z mitfahren, entscheidet der Tisch)",
+   "Tanker und Seeaufklaerer — nicht im Paket. (AEW und Bordhubschrauber: Z6-ZI-01 Nr. 2, als [S] ergaenzt)"
   ],
   "paketabgleich": [
    {
@@ -1278,7 +1326,12 @@
     "gleich": true
    }
   ],
-  "harpoon_werte": "offen — der Skill harpoon5-game-master führt keine Klassendaten; Vault-Befehle in vault_abfrage.txt"
+  "harpoon_werte": {
+   "quelle": "vault/zi_2031_01_stats.md (Werteblock aus der harpoon-vault, 29.11.2026; Indien HAUSWERTE nach Z6-ZI-01 Nr. 3)",
+   "auszug": "vault/einheiten_werte.json, vault/hpn_gamestate_werte.json (skripte/zi_vault_werte.py)",
+   "regel": "Buchwerte stehen nur unter vault/ (gitignoriert, gekaufte Bücher); diese Datei nennt Klassen, Stückzahlen, Positionen"
+  },
+  "klassenliste": "Z6-ZI-01 Nr. 1; Frühwarnung/Bordhubschrauber Nr. 2 [S]"
  },
  "startpositionen": {
   "CHN-DDG-1": {
@@ -1351,7 +1404,7 @@
    "status": "OK",
    "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
   },
-  "CHN-SS-3": {
+  "CHN-SSN-1": {
    "x_nm": -39.17,
    "y_nm": 36.11,
    "feld": "1623",
@@ -1379,7 +1432,14 @@
    "status": "AM BODEN/AN DECK, BEREIT",
    "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
   },
-  "CHN-UAV-GJ2": {
+  "CHN-UAV-WL2": {
+   "x_nm": -71.31,
+   "y_nm": 64.45,
+   "feld": "1226",
+   "status": "AM BODEN/AN DECK, BEREIT",
+   "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
+  },
+  "CHN-UAV-CH4B": {
    "x_nm": -71.31,
    "y_nm": 64.45,
    "feld": "1226",
@@ -1390,6 +1450,13 @@
    "x_nm": -39.79,
    "y_nm": 28.11,
    "feld": "1622",
+   "status": "AM BODEN/AN DECK, BEREIT",
+   "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
+  },
+  "CHN-AEW-KJ500": {
+   "x_nm": -71.31,
+   "y_nm": 64.45,
+   "feld": "1226",
    "status": "AM BODEN/AN DECK, BEREIT",
    "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
   },
@@ -1436,6 +1503,13 @@
    "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
   },
   "IND-AIR-MIG29K": {
+   "x_nm": -70.86,
+   "y_nm": -41.87,
+   "feld": "1215",
+   "status": "AM BODEN/AN DECK, BEREIT",
+   "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
+  },
+  "IND-AEW-KA31": {
    "x_nm": -70.86,
    "y_nm": -41.87,
    "feld": "1215",
@@ -1505,7 +1579,7 @@
    "status": "OK",
    "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
   },
-  "TWN-AIR-F16V": {
+  "TWN-AIR-F16B70": {
    "x_nm": 55.59,
    "y_nm": -58.39,
    "feld": "2514",
@@ -1530,6 +1604,13 @@
    "x_nm": 34.59,
    "y_nm": 4.74,
    "feld": "2320",
+   "status": "AM BODEN/AN DECK, BEREIT",
+   "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
+  },
+  "TWN-AEW-E2K": {
+   "x_nm": 55.59,
+   "y_nm": -58.39,
+   "feld": "2514",
    "status": "AM BODEN/AN DECK, BEREIT",
    "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
   },
@@ -1605,7 +1686,7 @@
   }
  ],
  "befehle": {
-  "menschen": "RF-01-Formular je Spieler (zug6/rueckfragen/Befehle_ZI_2031_01_Z1_*.html), Antwortblock ZH01-ANTWORT durch pruefer/befehlspruefer.py (CLAUDE.md §6)",
+  "menschen": "RF-01-Formular je Spieler (zug6/rueckfragen/Befehle_ZI_2031_01_Z1v2_*.html; Z1_* überholt), Antwortblock ZH01-ANTWORT durch pruefer/befehlspruefer.py (CLAUDE.md §6)",
   "ki": "GG-01: gg01.py sicht → paket (Seed, Doktrin) → Subagent gegenwerk-gegner → pruefe-befehle",
   "gleichzeitig": "beide Lager plotten gleichzeitig (SKILL.md §10 Nr. 6)"
  },
@@ -1651,5 +1732,55 @@
   "sperren": "D-1: ZI-2031-01 getrennt von W2-2031-01:<tsk> (Option A); D-2 kill-net nicht auf das Zoom-in; D-3 SotA nicht fuer ZI-2031-01; D-4 Register",
   "vps_differenz": "R-Z6-LEG-<staat> REGELLÜCKE OF-HK-106 — Vorzeichen vor dem Gefecht festzulegen (offen)"
  },
- "geheimhaltung": "Lagebilder asymmetrisch (CLAUDE.md §5); Excon-Stand und karte_gm.html nur Spielleitung"
+ "geheimhaltung": "Lagebilder asymmetrisch (CLAUDE.md §5); Excon-Stand und karte_gm.html nur Spielleitung",
+ "offen_vor_erstem_wurf": [
+  {
+   "nr": 1,
+   "punkt": "Vault Indien",
+   "stand": "BEANTWORTET durch Z6-ZI-01 Nr. 3 (HAUSWERTE)",
+   "rest": "China (Andi) wurde nicht gefragt — Einwand im Formular Z1v2 möglich; Abweichungen der Hauswerte vom realen Gerät (z. B. Geschütz Visakhapatnam) dem Tisch vorlegen"
+  },
+  {
+   "nr": 2,
+   "punkt": "Transportraum",
+   "stand": "OFFEN",
+   "rest": "Werteblock beantwortet die Fassung nicht (kein Truppenfeld für Type 075; Transporthubschrauber ohne Blatt); Blatt Type 072A/B LST liegt vor — Tisch: LST außerhalb a_Z ja/nein, Zahl; Indien ohne Landungsschiff"
+  },
+  {
+   "nr": 3,
+   "punkt": "Nicht im Paket",
+   "stand": "TEILWEISE",
+   "rest": "AEW und Bordhubschrauber durch Z6-ZI-01 Nr. 2 [S] gesetzt; Küstenbatterien, bodengebundene Flugabwehr, feste Radare, Tanker weiter Tischfrage"
+  },
+  {
+   "nr": 4,
+   "punkt": "Umwelt",
+   "stand": "OFFEN",
+   "rest": "Seegang, Sicht, Wind, Regen ohne Regelort (Tisch setzt); Datum/Uhrzeit Vorschlag; Oberflächenduct-Wurf beim Start (Seed vorher im Journal)"
+  },
+  {
+   "nr": 5,
+   "punkt": "Setzungen [S]",
+   "stand": "OFFEN, teils prüfbar",
+   "rest": "Lagerteilung »keine« (Werteblock: indischer Link ohne Verbund mit China — stützt »keine«); v = DP-Verlust/DP-max jetzt rechenbar, Lesart bleibt Tisch; 30-%-Messung, Durchkommen, Startzonen, Grenze TW-N, Doktrin seekrieg_vorsichtig"
+  },
+  {
+   "nr": 6,
+   "punkt": "Stufe 2",
+   "stand": "OFFEN",
+   "rest": "Camberley-SSR und Landkarte TW-N fehlen"
+  },
+  {
+   "nr": 7,
+   "punkt": "Anfangskontakte / vps",
+   "stand": "OFFEN",
+   "rest": "Satellitenkontakte zu t0; Vorzeichen vps-Differenz (OF-HK-106)"
+  },
+  {
+   "nr": 8,
+   "punkt": "Neu aus dem Werteblock",
+   "stand": "OFFEN",
+   "rest": "Type 052D: Blatt führt zwei DP-Reihen (Bau 1–2 / Bau 3), Zuordnung der drei Rümpfe [S]; Ausführung der zwei Yuan-Boote (039A/039B); Kidd-Bordhubschrauber nur auf Kee Lung [S]; Systeme ohne Satz (u. a. Sea Chaparral, Mk141/Harpoon-Annex, SUT Mod 1 der Hai Lung) — Liste in vault/einheiten_werte.json »offen«"
+  }
+ ]
 }

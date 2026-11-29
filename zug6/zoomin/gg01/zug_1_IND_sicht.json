@@ -64,20 +64,19 @@
           "weapons": {
             "_bezeichnung_real": [
               "Barak-8 (MRSAM)",
-              "AK-630 30 mm",
-              "OTO 76 mm"
+              "AK-630 30 mm"
             ],
-            "_werte": "offen (Vault)"
+            "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
           },
           "sensors": {
-            "_werte": "offen (Vault)"
+            "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
           },
           "fire_control": {
             "contacts_held": [],
             "solutions": {}
           },
           "battery_charge": null,
-          "notes": "Traeger zaehlt als einer der 3 grosskampfschiffe (LW-01 kennt keine Traegerklasse; ein 4. Rumpf ergaebe a_Z see 0,1129 > a 0,1); Vault-Treffer 'Vikrant' in sitrep_66 ist die ALTE Vikrant (Ex-UK Majestic CV, 1961-1997) — NICHT verwenden"
+          "notes": "Traeger zaehlt als einer der 3 grosskampfschiffe (LW-01 kennt keine Traegerklasse; ein 4. Rumpf ergaebe a_Z see 0,1129 > a 0,1); Die Vikrant von 1961 (Ex-UK Majestic, SITREP 66) wird NICHT verwendet"
         },
         {
           "id": "IND-DDG-1",
@@ -107,13 +106,15 @@
             "_bezeichnung_real": [
               "BrahMos (VLS)",
               "Barak-8 (VLS)",
-              "OTO 127 mm",
-              "AK-630"
+              "127 mm (real; Hauswert fuehrt Ersatzgeschuetz)",
+              "AK-630",
+              "RBU-6000",
+              "533-mm-Torpedorohre"
             ],
-            "_werte": "offen (Vault)"
+            "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
           },
           "sensors": {
-            "_werte": "offen (Vault)"
+            "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
           },
           "fire_control": {
             "contacts_held": [],
@@ -152,17 +153,17 @@
               "Barak-8 (VLS)",
               "76 mm"
             ],
-            "_werte": "offen (Vault)"
+            "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
           },
           "sensors": {
-            "_werte": "offen (Vault)"
+            "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
           },
           "fire_control": {
             "contacts_held": [],
             "solutions": {}
           },
           "battery_charge": null,
-          "notes": "Vault-Treffer 'Nilgiri' in sitrep_66 ist die ALTE Nilgiri-Klasse (UK Leander Broad Beam) — NICHT verwenden"
+          "notes": "Die Nilgiri-Klasse von 1972 (Leander, SITREP 66) wird NICHT verwendet"
         },
         {
           "id": "IND-SS-1",
@@ -191,18 +192,18 @@
           "weapons": {
             "_bezeichnung_real": [
               "SM39 Exocet",
-              "Varunastra/SUT-Nachfolger 533 mm (Bestueckung offen)"
+              "533-mm-Torpedos"
             ],
-            "_werte": "offen (Vault)"
+            "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
           },
           "sensors": {
-            "_werte": "offen (Vault)"
+            "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
           },
           "fire_control": {
             "contacts_held": [],
             "solutions": {}
           },
-          "battery_charge": "offen (Vault)",
+          "battery_charge": "siehe vault/hpn_gamestate_werte.json (gitignoriert)",
           "notes": ""
         },
         {
@@ -217,7 +218,21 @@
           },
           "altitude": null,
           "status": "AM BODEN/AN DECK, BEREIT",
-          "notes": "Typ Vorschlag [S]; Alternative Rafale M (Vault: 'Rafale M', Buch offen) — Indien bestellte 26 Rafale M 2025, Zulauf vor 2031 moeglich, nicht belegt"
+          "notes": ""
+        },
+        {
+          "id": "IND-AEW-KA31",
+          "name": "2 × Ka-31",
+          "side": "RED",
+          "type": "HELO",
+          "size_class": null,
+          "position_nmi": {
+            "x": -70.86,
+            "y": -41.87
+          },
+          "altitude": null,
+          "status": "AM BODEN/AN DECK, BEREIT",
+          "notes": "Ergaenzung [S] ausserhalb des LW-01-Pakets (nicht in a_Z)"
         },
         {
           "id": "IND-AMPH-1",

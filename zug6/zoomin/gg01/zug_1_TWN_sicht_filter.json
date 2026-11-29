@@ -8,7 +8,7 @@
     "seite": "TWN",
     "lager": "TAIWAN",
     "zug": 1,
-    "sicht_sha256": "1c0cc579b74d47f383b2279e06bd8b9827579ef1895ed28e6f1845a686fdfc86",
+    "sicht_sha256": "b5c3501c5978baa8a6d5e18ba110399af0c9ee43dca33721ff13562d15672d39",
     "regelref": "references/regeln.md §14",
     "sicht": "zug_1_TWN_sicht.json"
   },

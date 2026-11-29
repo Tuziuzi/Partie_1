@@ -144,7 +144,7 @@ POS["CHN-LHD-1"] = xy(lz[0] + 0.02, lz[1])
 POS["CHN-LPD-1"] = xy(lz[0] - 0.02, lz[1])
 for uid, p in zip(["CHN-DDG-4", "CHN-FFG-1", "CHN-FFG-2"], ring(lz, 3, 4, 90)):
     POS[uid] = p
-for uid, p in zip(["CHN-SS-1", "CHN-SS-2", "CHN-SS-3"], ring(cz, 3, 13, 75)):
+for uid, p in zip(["CHN-SS-1", "CHN-SS-2", "CHN-SSN-1"], ring(cz, 3, 13, 75)):
     POS[uid] = p
 iz = ZONEN["IND"]["mitte_ll"]
 POS["IND-CV-1"] = xy(*iz)
@@ -166,7 +166,9 @@ def schiff_unit(e, seite, block):
     sub = e["typ"].startswith("SS")
     return {
         "id": e["id"], "name": f'{e["klasse"]} ({e["id"]})', "side": block.upper(), "seite": seite,
-        "type": e["typ"], "klasse_real": e["klasse"], "harpoon_klasse_vault": e["vault"],
+        "type": e["typ"], "klasse_real": e["klasse"], "werteblock": e["werteblock"], "beleg": e.get("beleg"),
+        "wertequelle": e.get("wertequelle", "Werteblock (Vault) nach Z6-ZI-01"), "bordhubschrauber": e.get("bordhubschrauber"),
+        "ausfuehrung": e.get("ausfuehrung"),
         "size_class": None, "position_nmi": {"x": x, "y": y}, "feld": feld(x, y),
         "course_deg": None, "speed_kts": 0 if False else None,
         "depth": "PERISCOPE" if False else ("SHALLOW (Band nach Befehl)" if sub else "SURFACE"),
@@ -179,7 +181,7 @@ def schiff_unit(e, seite, block):
         "battery_charge": None if not sub else E.OFFEN,
         "lw01": e["lw01"], "herkunft": e["herkunft"], "rolle": e.get("rolle"),
         "notes": "; ".join(x for x in [e.get("lesart"), e.get("warnung")] if x) or "",
-        "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl",
+        "_werte": "size_class, damage_pts, speed_max, sensors, weapons: vault/hpn_gamestate_werte.json (gitignoriert, skripte/zi_vault_werte.py); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl",
     }
 
 
@@ -191,11 +193,11 @@ def luft_unit(e, seite, block):
         host = "CHN-LHD-1" if "CHN-LHD-1" in e["basis"] else "IND-CV-1"
         x, y = POS[host]
     return {"id": e["id"], "name": f'{e["anzahl"]} × {e["klasse"]}', "side": block.upper(), "seite": seite,
-            "type": "AIR" if "hubschrauber" not in e["typ"].lower() else "HELO", "klasse_real": e["klasse"],
-            "anzahl": e["anzahl"], "harpoon_klasse_vault": e["vault"], "size_class": None,
+            "type": "AIR" if "hubschrauber" not in e["typ"].lower() else "HELO", "rolle": e["typ"], "klasse_real": e["klasse"],
+            "anzahl": e["anzahl"], "werteblock": e["werteblock"], "beleg": e.get("beleg"), "size_class": None,
             "position_nmi": {"x": x, "y": y}, "feld": feld(x, y), "altitude": None, "status": "AM BODEN/AN DECK, BEREIT",
             "basis": e["basis"], "lw01": e["lw01"], "herkunft": e["herkunft"], "notes": e.get("vorschlag", ""),
-            "_offen": "ManRtng, Fahrt, Reichweite, Bewaffnung/Ladung aus der Vault; Starts nach Befehl (Luftoperationen)"}
+            "_werte": "Damage Value, ManRtng, Fahrt, Reichweite, Ladungen: vault/hpn_gamestate_werte.json; Starts nach Befehl (Luftoperationen)"}
 
 
 def land_unit(e, seite, block, host_or_ll):
@@ -375,13 +377,28 @@ STATE = {
 
 json.dump(STATE, open(os.path.join(ZI, "hpn_gamestate_ZI-2031-01.json"), "w"), ensure_ascii=False, indent=1)
 
+# ------------------------------------------------------------------ Offene Punkte (Übergabe §6a), Stand nach Z6-ZI-01
+OFFEN_6A = [
+    {"nr": 1, "punkt": "Vault Indien", "stand": "BEANTWORTET durch Z6-ZI-01 Nr. 3 (HAUSWERTE)", "rest": "China (Andi) wurde nicht gefragt — Einwand im Formular Z1v2 möglich; Abweichungen der Hauswerte vom realen Gerät (z. B. Geschütz Visakhapatnam) dem Tisch vorlegen"},
+    {"nr": 2, "punkt": "Transportraum", "stand": "OFFEN", "rest": "Werteblock beantwortet die Fassung nicht (kein Truppenfeld für Type 075; Transporthubschrauber ohne Blatt); Blatt Type 072A/B LST liegt vor — Tisch: LST außerhalb a_Z ja/nein, Zahl; Indien ohne Landungsschiff"},
+    {"nr": 3, "punkt": "Nicht im Paket", "stand": "TEILWEISE", "rest": "AEW und Bordhubschrauber durch Z6-ZI-01 Nr. 2 [S] gesetzt; Küstenbatterien, bodengebundene Flugabwehr, feste Radare, Tanker weiter Tischfrage"},
+    {"nr": 4, "punkt": "Umwelt", "stand": "OFFEN", "rest": "Seegang, Sicht, Wind, Regen ohne Regelort (Tisch setzt); Datum/Uhrzeit Vorschlag; Oberflächenduct-Wurf beim Start (Seed vorher im Journal)"},
+    {"nr": 5, "punkt": "Setzungen [S]", "stand": "OFFEN, teils prüfbar", "rest": "Lagerteilung »keine« (Werteblock: indischer Link ohne Verbund mit China — stützt »keine«); v = DP-Verlust/DP-max jetzt rechenbar, Lesart bleibt Tisch; 30-%-Messung, Durchkommen, Startzonen, Grenze TW-N, Doktrin seekrieg_vorsichtig"},
+    {"nr": 6, "punkt": "Stufe 2", "stand": "OFFEN", "rest": "Camberley-SSR und Landkarte TW-N fehlen"},
+    {"nr": 7, "punkt": "Anfangskontakte / vps", "stand": "OFFEN", "rest": "Satellitenkontakte zu t0; Vorzeichen vps-Differenz (OF-HK-106)"},
+    {"nr": 8, "punkt": "Neu aus dem Werteblock", "stand": "OFFEN", "rest": "Type 052D: Blatt führt zwei DP-Reihen (Bau 1–2 / Bau 3), Zuordnung der drei Rümpfe [S]; Ausführung der zwei Yuan-Boote (039A/039B); Kidd-Bordhubschrauber nur auf Kee Lung [S]; Systeme ohne Satz (u. a. Sea Chaparral, Mk141/Harpoon-Annex, SUT Mod 1 der Hai Lung) — Liste in vault/einheiten_werte.json »offen«"},
+]
+
 # ------------------------------------------------------------------ Szenario
 QUICKSTART = "\n".join([
     "SCENARIO: ZI-2031-01 Taiwanstraße — Stufe 1 See-/Luftgefecht, Stufe 2 Landung TW-N",
     "FORCES:",
-    "  RED (Lager ANGREIFER, kein Beschuss untereinander): CHN 8 Großkampfschiffe, 3 U-Boote, 48 Kampfflugzeuge, 24 Drohnen, 12 Kampfhubschrauber, 10 000 Mann; "
-    "IND 1 Träger + 2 Geleitschiffe, 1 U-Boot, 16 Trägerflugzeuge, 2 000 Mann",
-    "  BLUE (TWN, KI nach GG-01): 6 Großkampfschiffe, 2 U-Boote, 36 Kampfflugzeuge, 8 AH-64E, 5 000 Mann, 40 KPz, 12 Raketenwerfer",
+    "  RED (Lager ANGREIFER, kein Beschuss untereinander): CHN 1 Type 055, 3 Type 052D, 2 Type 054A, Type 075, Type 071, 2 Type 039A/B, 1 Type 093A; "
+    "24 J-16, 16 J-10C, 8 J-20, 12 Wing Loong II, 12 CH-4B, 12 Z-10, 1 KJ-500 [S]; 10 000 Mann; "
+    "IND Vikrant, Visakhapatnam, Nilgiri, 1 Kalvari; 16 MiG-29K, 2 Ka-31 [S]; 2 000 Mann",
+    "  BLUE (TWN, KI nach GG-01): 2 Kee Lung, 2 Cheng Kung, 2 Kang Ding, Hai Kun, Hai Lung; 20 F-16 Block 70, 8 Mirage 2000-5, 8 F-CK-1, 8 AH-64E, 1 E-2K [S]; "
+    "5 000 Mann, 40 KPz, 12 Raketenwerfer",
+    "  Klassen: Tischentscheidung Z6-ZI-01; Werte nur in vault/ (gitignoriert)",
     "  REQUESTS: not allowed",
     "SETUP: siehe startpositionen (Feld dddd, KA-01, 10 nm)",
     "ENVIRONMENT: Sea State [Tisch], Visibility [Tisch], Night (Start 0400 UTC+8), Layer [Tisch, Vorschlag None], Water Depth je Feld (Kampfraum Median "
@@ -393,7 +410,7 @@ QUICKSTART = "\n".join([
 SZENARIO = {
     "gefecht_id": "ZI-2031-01",
     "stand": "t0 — Aufstellung, vor dem ersten Befehl. Kein Wurf (Auftrag 29.11.2026).",
-    "grundlagen": {"journal": ["Z6-053 Nr. 3", "Z6-060", "Z6-063", "Z6-064"],
+    "grundlagen": {"journal": ["Z6-053 Nr. 3", "Z6-060", "Z6-063", "Z6-064", "Z6-ZI-01"],
                    "paket": "stand/zug6/aufloesung/krieg/zoomin_anforderungspaket.json",
                    "regelorte": {"stufe_1": "harpoon5-game-master SKILL.md v2.4 + references/*; advanced-air-operations; weapons-employment-harpoon",
                                  "stufe_2": "camberley-kriegsspiel-game-master (Land nur nach Camberley, harpoon SKILL.md »Sea and air belong to this skill; land means only by Camberley«); land-forces-naval-harpoon für Land gegen See",
@@ -417,7 +434,10 @@ SZENARIO = {
                   "IND": {"see": E.IND, "luft": E.IND_LUFT, "land": E.IND_LAND},
                   "TWN": {"see": E.TWN, "luft": E.TWN_LUFT, "land": E.TWN_LAND},
                   "nicht_im_paket": E.NICHT_IM_PAKET, "paketabgleich": ABGLEICH,
-                  "harpoon_werte": "offen — der Skill harpoon5-game-master führt keine Klassendaten; Vault-Befehle in vault_abfrage.txt"},
+                  "harpoon_werte": {"quelle": "vault/zi_2031_01_stats.md (Werteblock aus der harpoon-vault, 29.11.2026; Indien HAUSWERTE nach Z6-ZI-01 Nr. 3)",
+                                    "auszug": "vault/einheiten_werte.json, vault/hpn_gamestate_werte.json (skripte/zi_vault_werte.py)",
+                                    "regel": "Buchwerte stehen nur unter vault/ (gitignoriert, gekaufte Bücher); diese Datei nennt Klassen, Stückzahlen, Positionen"},
+                  "klassenliste": "Z6-ZI-01 Nr. 1; Frühwarnung/Bordhubschrauber Nr. 2 [S]"},
     "startpositionen": {u["id"]: {"x_nm": u["position_nmi"]["x"], "y_nm": u["position_nmi"]["y"], "feld": u["feld"],
                                   "status": u.get("status"), "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"}
                         for u in RED + BLUE},
@@ -443,7 +463,7 @@ SZENARIO = {
         {"nr": 3, "name": "Übergang", "inhalt": "Ausladen im Ausladeraum; Zählung der angelandeten Kräfte; Camberley-SSR und Karte TW-N"},
         {"nr": 4, "name": "Stufe 2 Landung TW-N", "inhalt": "Camberley; See-/Luftunterstützung weiter nach Harpoon"},
         {"nr": 5, "name": "Rückbuchung", "inhalt": "BD-01, Kriegslage Zug 6 (OF-HK-107 F)"}],
-    "befehle": {"menschen": "RF-01-Formular je Spieler (zug6/rueckfragen/Befehle_ZI_2031_01_Z1_*.html), Antwortblock ZH01-ANTWORT durch pruefer/befehlspruefer.py (CLAUDE.md §6)",
+    "befehle": {"menschen": "RF-01-Formular je Spieler (zug6/rueckfragen/Befehle_ZI_2031_01_Z1v2_*.html; Z1_* überholt), Antwortblock ZH01-ANTWORT durch pruefer/befehlspruefer.py (CLAUDE.md §6)",
                 "ki": "GG-01: gg01.py sicht → paket (Seed, Doktrin) → Subagent gegenwerk-gegner → pruefe-befehle",
                 "gleichzeitig": "beide Lager plotten gleichzeitig (SKILL.md §10 Nr. 6)"},
     "rueckuebersetzung_bd01": {
@@ -454,6 +474,7 @@ SZENARIO = {
         "tsk_zuordnung": {"see": ["grosskampfschiff", "u_boot"], "luft": ["kampfflugzeug", "kampfdrohne"], "heer": ["personal_aktiv", "schuetzenpanzer", "artillerie_rohr", "kampfhubschrauber", "kampfpanzer", "artillerie_raketen"]},
         "sperren": PAKET["D_sperren"], "vps_differenz": "R-Z6-LEG-<staat> REGELLÜCKE OF-HK-106 — Vorzeichen vor dem Gefecht festzulegen (offen)"},
     "geheimhaltung": "Lagebilder asymmetrisch (CLAUDE.md §5); Excon-Stand und karte_gm.html nur Spielleitung",
+    "offen_vor_erstem_wurf": OFFEN_6A,
 }
 json.dump(SZENARIO, open(os.path.join(ZI, "szenario_ZI-2031-01.json"), "w"), ensure_ascii=False, indent=1)
 json.dump(R, open(os.path.join(ZI, "rechnung_aufbau.json"), "w"), ensure_ascii=False, indent=1)

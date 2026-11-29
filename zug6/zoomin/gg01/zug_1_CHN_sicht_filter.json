@@ -8,7 +8,7 @@
     "seite": "CHN",
     "lager": "ANGREIFER",
     "zug": 1,
-    "sicht_sha256": "893e0bbd28cdda9eb541fc71815f1f17e2a0e2938cde9ec35750e0fb240f0358",
+    "sicht_sha256": "206e8ed9e391a3ff7d186cc701857ded0c72adbf26e5d98f3cbdaa5bb8017697",
     "regelref": "references/regeln.md §14",
     "sicht": "zug_1_CHN_sicht.json"
   },

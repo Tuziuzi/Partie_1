@@ -65,15 +65,14 @@
             "_bezeichnung_real": [
               "HHQ-9B (VLS)",
               "YJ-18 (VLS)",
-              "YJ-21 (VLS, Zuordnung offen)",
-              "H/PJ-38 130 mm",
+              "130 mm",
               "HHQ-10",
               "Type 346B Radar"
             ],
-            "_werte": "offen (Vault)"
+            "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
           },
           "sensors": {
-            "_werte": "offen (Vault)"
+            "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
           },
           "fire_control": {
             "contacts_held": [],
@@ -110,14 +109,14 @@
             "_bezeichnung_real": [
               "HHQ-9B (VLS)",
               "YJ-18 (VLS)",
-              "H/PJ-45 130 mm",
+              "130 mm",
               "HHQ-10",
               "Type 346A Radar"
             ],
-            "_werte": "offen (Vault)"
+            "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
           },
           "sensors": {
-            "_werte": "offen (Vault)"
+            "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
           },
           "fire_control": {
             "contacts_held": [],
@@ -154,10 +153,10 @@
             "_bezeichnung_real": [
               "wie CHN-DDG-2"
             ],
-            "_werte": "offen (Vault)"
+            "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
           },
           "sensors": {
-            "_werte": "offen (Vault)"
+            "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
           },
           "fire_control": {
             "contacts_held": [],
@@ -194,10 +193,10 @@
             "_bezeichnung_real": [
               "wie CHN-DDG-2"
             ],
-            "_werte": "offen (Vault)"
+            "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
           },
           "sensors": {
-            "_werte": "offen (Vault)"
+            "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
           },
           "fire_control": {
             "contacts_held": [],
@@ -237,10 +236,10 @@
               "76 mm",
               "Yu-8 (VLS)"
             ],
-            "_werte": "offen (Vault)"
+            "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
           },
           "sensors": {
-            "_werte": "offen (Vault)"
+            "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
           },
           "fire_control": {
             "contacts_held": [],
@@ -277,10 +276,10 @@
             "_bezeichnung_real": [
               "wie CHN-FFG-1"
             ],
-            "_werte": "offen (Vault)"
+            "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
           },
           "sensors": {
-            "_werte": "offen (Vault)"
+            "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
           },
           "fire_control": {
             "contacts_held": [],
@@ -316,12 +315,12 @@
           "weapons": {
             "_bezeichnung_real": [
               "HHQ-10",
-              "H/PJ-11 30 mm"
+              "30 mm"
             ],
-            "_werte": "offen (Vault)"
+            "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
           },
           "sensors": {
-            "_werte": "offen (Vault)"
+            "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
           },
           "fire_control": {
             "contacts_held": [],
@@ -357,12 +356,12 @@
           "weapons": {
             "_bezeichnung_real": [
               "76 mm",
-              "AK-630 30 mm"
+              "30 mm"
             ],
-            "_werte": "offen (Vault)"
+            "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
           },
           "sensors": {
-            "_werte": "offen (Vault)"
+            "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
           },
           "fire_control": {
             "contacts_held": [],
@@ -398,18 +397,18 @@
           "weapons": {
             "_bezeichnung_real": [
               "Yu-6 533 mm",
-              "YJ-82 (Rohrstart)"
+              "YJ-82/YJ-18B (Rohrstart)"
             ],
-            "_werte": "offen (Vault)"
+            "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
           },
           "sensors": {
-            "_werte": "offen (Vault)"
+            "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
           },
           "fire_control": {
             "contacts_held": [],
             "solutions": {}
           },
-          "battery_charge": "offen (Vault)",
+          "battery_charge": "siehe vault/hpn_gamestate_werte.json (gitignoriert)",
           "notes": ""
         },
         {
@@ -440,23 +439,23 @@
             "_bezeichnung_real": [
               "wie CHN-SS-1"
             ],
-            "_werte": "offen (Vault)"
+            "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
           },
           "sensors": {
-            "_werte": "offen (Vault)"
+            "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
           },
           "fire_control": {
             "contacts_held": [],
             "solutions": {}
           },
-          "battery_charge": "offen (Vault)",
+          "battery_charge": "siehe vault/hpn_gamestate_werte.json (gitignoriert)",
           "notes": ""
         },
         {
-          "id": "CHN-SS-3",
-          "name": "Type 039B [Yuan] (CHN-SS-3)",
+          "id": "CHN-SSN-1",
+          "name": "Type 093A [Shang II] (CHN-SSN-1)",
           "side": "RED",
-          "type": "SSP",
+          "type": "SSN",
           "size_class": null,
           "position_nmi": {
             "x": -39.17,
@@ -478,18 +477,19 @@
           "fire_flooding": [],
           "weapons": {
             "_bezeichnung_real": [
-              "wie CHN-SS-1"
+              "Yu-6/Yu-10 533 mm",
+              "YJ-18B (Rohrstart)"
             ],
-            "_werte": "offen (Vault)"
+            "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
           },
           "sensors": {
-            "_werte": "offen (Vault)"
+            "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
           },
           "fire_control": {
             "contacts_held": [],
             "solutions": {}
           },
-          "battery_charge": "offen (Vault)",
+          "battery_charge": "siehe vault/hpn_gamestate_werte.json (gitignoriert)",
           "notes": ""
         },
         {
@@ -504,11 +504,11 @@
           },
           "altitude": null,
           "status": "AM BODEN/AN DECK, BEREIT",
-          "notes": "Typenmischung Vorschlag [S]"
+          "notes": ""
         },
         {
           "id": "CHN-AIR-J10C",
-          "name": "12 × J-10C",
+          "name": "16 × J-10C",
           "side": "RED",
           "type": "AIR",
           "size_class": null,
@@ -518,11 +518,11 @@
           },
           "altitude": null,
           "status": "AM BODEN/AN DECK, BEREIT",
-          "notes": "Typenmischung Vorschlag [S]"
+          "notes": ""
         },
         {
           "id": "CHN-AIR-J20",
-          "name": "12 × J-20A",
+          "name": "8 × J-20",
           "side": "RED",
           "type": "AIR",
           "size_class": null,
@@ -532,11 +532,11 @@
           },
           "altitude": null,
           "status": "AM BODEN/AN DECK, BEREIT",
-          "notes": "Typenmischung Vorschlag [S]"
+          "notes": ""
         },
         {
-          "id": "CHN-UAV-GJ2",
-          "name": "24 × GJ-2 (Wing Loong II)",
+          "id": "CHN-UAV-WL2",
+          "name": "12 × Wing Loong II",
           "side": "RED",
           "type": "AIR",
           "size_class": null,
@@ -546,7 +546,21 @@
           },
           "altitude": null,
           "status": "AM BODEN/AN DECK, BEREIT",
-          "notes": "Typ Vorschlag [S]"
+          "notes": ""
+        },
+        {
+          "id": "CHN-UAV-CH4B",
+          "name": "12 × CH-4B",
+          "side": "RED",
+          "type": "AIR",
+          "size_class": null,
+          "position_nmi": {
+            "x": -71.31,
+            "y": 64.45
+          },
+          "altitude": null,
+          "status": "AM BODEN/AN DECK, BEREIT",
+          "notes": ""
         },
         {
           "id": "CHN-HEL-Z10",
@@ -560,7 +574,21 @@
           },
           "altitude": null,
           "status": "AM BODEN/AN DECK, BEREIT",
-          "notes": "Typ Vorschlag [S]"
+          "notes": ""
+        },
+        {
+          "id": "CHN-AEW-KJ500",
+          "name": "1 × KJ-500",
+          "side": "RED",
+          "type": "AIR",
+          "size_class": null,
+          "position_nmi": {
+            "x": -71.31,
+            "y": 64.45
+          },
+          "altitude": null,
+          "status": "AM BODEN/AN DECK, BEREIT",
+          "notes": "Ergaenzung [S] ausserhalb des LW-01-Pakets (nicht in a_Z)"
         },
         {
           "id": "CHN-BDE-1",

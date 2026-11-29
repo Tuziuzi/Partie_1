@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""ZI-2031-01 — Lagebilder t0 (IND, CHN) und Befehlsformulare Zug 1 (RF-01, werkzeuge/rueckfrage_formular.py).
+"""ZI-2031-01 — Lagebilder t0 (IND, CHN) und Befehlsformulare Zug 1, Fassung v2 nach Z6-ZI-01 (RF-01, werkzeuge/rueckfrage_formular.py).
+
+Fassung v2 (29.11.2026): Klassenliste der Tischentscheidung Z6-ZI-01; die Formulare heißen Befehle_ZI_2031_01_Z1v2_*,
+die Fassung Z1_* bleibt liegen und ist überholt. Harpoon-Werte stehen hier nie — nur ein Verweis auf das lokale Werteblatt
+vault/lagebild_<SEITE>_werte.html (skripte/zi_vault_werte.py).
 
 Felder in Wunschform (CLAUDE.md §6: »Ich möchte …«, »Wir befehlen …«); die Antwort kommt als ZH01-ANTWORT zurück und läuft
 durch pruefer/befehlspruefer.py. Lagebilder tragen nur, was die Seite weiß (CLAUDE.md §5).
@@ -26,9 +30,9 @@ EMCON = ["Radar AUS – nur passiv (schweigen)", "Radar AN – aktiv", "gemischt
 
 def formular(fr, spieler, staat, kurz, schiffe, luft, extra_fragen, kenntnis):
     return {
-        "datei": f"Befehle_ZI_2031_01_Z1_{spieler.upper()}_{staat.upper()}", "titel": "Gefecht Taiwanstraße · erste Befehle",
+        "datei": f"Befehle_ZI_2031_01_Z1v2_{spieler.upper()}_{staat.upper()}", "titel": "Gefecht Taiwanstraße · erste Befehle",
         "fraktion": fr, "staat": staat.lower(), "spieler": spieler, "zug": 6,
-        "leiste": ["Vertraulich", f"Nur {spieler} · {staat}", "Zoom-in ZI-2031-01 · Zug 1"],
+        "leiste": ["Vertraulich", f"Nur {spieler} · {staat}", "Zoom-in ZI-2031-01 · Zug 1 · Fassung 2"],
         "unter": "Schreiben Sie, was Ihr Verband tun soll — als Wunsch oder Befehl (»Ich möchte …«, »Wir befehlen …«). "
                  "Was dabei herauskommt, würfelt die Regel. Leere Felder bedeuten: weiter wie bisher (Halten in der Startzone, Radar aus).",
         "abschnitte": [
@@ -45,9 +49,11 @@ def formular(fr, spieler, staat, kurz, schiffe, luft, extra_fragen, kenntnis):
                     {"id": f"{kurz}_emcon_ausnahme", "typ": "text", "label": "Ausnahmen (optional)",
                      "platzhalter": "»Radar an, sobald wir aus der Luft angegriffen werden«"}]}]},
             {"kopf": "3 · Luftoperationen", "fragen": [
-                {"frage": f"Ihre Luftmittel: {luft}. Alle stehen zu Beginn am Boden bzw. an Deck.", "felder": [
-                    {"id": f"{kurz}_luft", "typ": "langtext", "label": "Starts, Auftrag, Raum, Zahl der Maschinen",
-                     "platzhalter": "»Ich möchte 4 Maschinen als Luftschirm über Feld … und 4 zur Aufklärung Richtung Feld …«"}]}]},
+                {"frage": f"Ihre Luftmittel: {luft}. Alle stehen zu Beginn am Boden bzw. an Deck. Die Bewaffnung wählen Sie als Ladung »L-Nummer« aus Ihrem Werteblatt.", "felder": [
+                    {"id": f"{kurz}_luft", "typ": "langtext", "label": "Starts, Auftrag, Raum, Zahl der Maschinen, Ladung (L-Nummer)",
+                     "platzhalter": "»Ich möchte 4 Maschinen mit Ladung L2 als Luftschirm über Feld … und 4 zur Aufklärung Richtung Feld …«"},
+                    {"id": f"{kurz}_bordhubschrauber", "typ": "langtext", "label": "Bordhubschrauber und Frühwarnung (optional)",
+                     "platzhalter": "»Der Frühwarner soll über Feld … kreisen …«"}]}]},
             {"kopf": "4 · Ziele und Feuer", "fragen": [
                 {"frage": "Zu Beginn liegt keine Ortung des Gegners vor. Sie können Regeln festlegen, wann und worauf gefeuert wird.", "felder": [
                     {"id": f"{kurz}_feuerregel", "typ": "auswahl", "label": "Feuerregel",
@@ -64,31 +70,32 @@ def formular(fr, spieler, staat, kurz, schiffe, luft, extra_fragen, kenntnis):
 GEMEINSAM = [
     "Indien und China kämpfen in einem Lager; Beschuss untereinander ist ausgeschlossen. Keine Kernwaffen.",
     "Die Startpositionen in der Lagekarte sind ein Vorschlag der Spielleitung innerhalb Ihrer Startzone; Ihr erster Befehl darf sie ordnen.",
-    "Harpoon-Spielwerte Ihrer Klassen (Reichweiten, Sensoren) werden vor Zug 1 nachgetragen.",
+    "Die Klassen gelten nach Tischentscheidung Z6-ZI-01. Die Harpoon-Spielwerte Ihrer eigenen Einheiten stehen in Ihrem Werteblatt, das Ihnen lokal zugestellt wird (nicht weitergeben).",
+    "Frühwarnung und Bordhubschrauber sind eine Ergänzung der Spielleitung [S] (Z6-ZI-01 Nr. 2).",
 ]
 CHN = formular("CHN", "Andi", "China", "chn",
-               "1 Type 055, 3 Type 052D, 2 Type 054A, 1 Type 075 (Hubschrauberträger), 1 Type 071 (Docklandungsschiff), 3 U-Boote Type 039B",
-               "24 J-16, 12 J-10C, 12 J-20A, 24 Drohnen GJ-2 (Fujian), 12 Kampfhubschrauber Z-10 (auf dem Type 075)",
+               "1 Type 055, 3 Type 052D, 2 Type 054A, 1 Type 075 (Hubschrauberträger), 1 Type 071 (Docklandungsschiff), 2 U-Boote Type 039A/B, 1 Atom-U-Boot Type 093A",
+               "24 J-16, 16 J-10C, 8 J-20, 12 Wing Loong II und 12 CH-4B (Drohnen, Fujian), 1 Frühwarner KJ-500 (Fujian), 12 Kampfhubschrauber Z-10 (auf dem Type 075), Bordhubschrauber Z-9 auf Type 055/052D/054A",
                [{"frage": "Zwei amphibische Brigaden (10 000 Mann, 150 Schützenpanzer ZBD-05, 36 Rohre). Type 075 und Type 071 fassen nur einen Teil; "
                           "der übrige Transportraum ist eine offene Tischfrage.", "felder": [
                    {"id": "chn_landung_vorbereitung", "typ": "langtext", "label": "Vorbereitung der Landung",
                     "platzhalter": "»Ich möchte, dass die Landungsgruppe hinter der Kampfgruppe bleibt, bis …«"},
                    {"id": "chn_landestrand", "typ": "auswahl", "label": "Bevorzugter Abschnitt in TW-N",
                     "optionen": ["Strand Taoyuan (Guanyin–Dayuan)", "Tamsui-Mündung / Hafen Taipeh", "Hafen Keelung", "noch offen"]},
-                   {"id": "chn_typen", "typ": "auswahl", "label": "Flugzeug- und Drohnentypen (Vorschlag der Spielleitung)",
-                    "optionen": ["Vorschlag übernehmen", "andere Typen (unten)"]},
-                   {"id": "chn_typen_eigene", "typ": "text", "label": "Nur bei anderen Typen", "platzhalter": "»China setzt ein: …«"}]}],
-               GEMEINSAM + ["Auflage: Rückzug ab 30 % Verlust (gemessen nach Gewicht der Einheiten)."])
+                   {"id": "chn_yuan_ausfuehrung", "typ": "auswahl", "label": "Ausführung der zwei Yuan-Boote (Tischentscheidung nennt 039A/B)",
+                    "optionen": ["beide 039B (Vorschlag der Spielleitung)", "ein 039A und ein 039B", "beide 039A"]},
+                   {"id": "chn_hauswerte_anmerkung", "typ": "langtext", "label": "Anmerkung an den Tisch zu den indischen Hauswerten (optional)",
+                    "platzhalter": "»Ich möchte, dass der Tisch … prüft« — Einwände gehen an den Tisch, nicht an Indien"}]}],
+               GEMEINSAM + ["Auflage: Rückzug ab 30 % Verlust (gemessen nach Gewicht der Einheiten).",
+                            "Indiens Schiffe laufen mit Hauswerten der Spielleitung, weil die Harpoon-Datenbank die heutige indische Marine nicht kennt (Tischentscheidung Z6-ZI-01 Nr. 3). Sie wurden dazu nicht gefragt; Ihr Einwand geht an den Tisch."])
 IND = formular("IND", "Jakob", "Indien", "ind",
                "Träger Vikrant, Zerstörer Visakhapatnam-Klasse, Fregatte Nilgiri-Klasse (P-17A), 1 U-Boot Kalvari-Klasse",
-               "16 MiG-29K an Deck der Vikrant",
+               "16 MiG-29K und 2 Frühwarnhubschrauber Ka-31 an Deck der Vikrant, Bordhubschrauber MH-60R auf Vikrant, Visakhapatnam und Nilgiri",
                [{"frage": "Ihr amphibischer Verband (2 000 Mann) hat im Paket kein eigenes Landungsschiff; wie er übersetzt, ist eine offene Tischfrage.", "felder": [
                    {"id": "ind_landung_vorbereitung", "typ": "langtext", "label": "Vorbereitung der Landung",
                     "platzhalter": "»Ich möchte, dass der Träger die Landung Chinas aus der Luft deckt …«"},
                    {"id": "ind_landestrand", "typ": "auswahl", "label": "Bevorzugter Abschnitt in TW-N",
-                    "optionen": ["Strand Taoyuan (Guanyin–Dayuan)", "Tamsui-Mündung / Hafen Taipeh", "Hafen Keelung", "noch offen"]},
-                   {"id": "ind_flugzeugtyp", "typ": "auswahl", "label": "Trägerflugzeug (Vorschlag der Spielleitung)",
-                    "optionen": ["MiG-29K (Vorschlag)", "Rafale M (Zulauf bis 2031 nicht belegt — Tischfrage)"]}]}],
+                    "optionen": ["Strand Taoyuan (Guanyin–Dayuan)", "Tamsui-Mündung / Hafen Taipeh", "Hafen Keelung", "noch offen"]}]}],
                GEMEINSAM)
 
 for b in (CHN, IND):
@@ -98,9 +105,14 @@ for b in (CHN, IND):
 STIL = open(os.path.join(ZI, "karte_IND.html")).read().split("<style>")[1].split("</style>")[0]
 
 
+def bh_text(u):
+    bh = u.get("bordhubschrauber") or {}
+    return f' · an Bord {bh["anzahl"]} {bh["klasse"]}' if bh.get("anzahl") else ""
+
+
 def lagebild(seite, spieler, staat, partner, partner_name, formular_datei, karte):
     eig = [u for u in ST["red"]["units"] if u["seite"] == seite]
-    zeilen = "".join(f'<tr><td>{html.escape((u.get("klasse_real") or u["name"]) + (" × " + str(u["anzahl"]) if u.get("anzahl") else ""))}</td>'
+    zeilen = "".join(f'<tr><td>{html.escape((u.get("klasse_real") or u["name"]) + (" × " + str(u["anzahl"]) if u.get("anzahl") else "") + bh_text(u))}</td>'
                      f'<td class="z">Feld {u["feld"]}</td></tr>' for u in eig)
     pz = SZ["startzonen"][partner]
     eigz = SZ["startzonen"][seite]
@@ -108,8 +120,8 @@ def lagebild(seite, spieler, staat, partner, partner_name, formular_datei, karte
     ez = "".join(f'<li>{html.escape(e["nach"])}: {e["nm"]:g} nm, Peilung {e["peilung_grad"]:03d}°</li>' for e in entf)
     u = SZ["zeit_und_umwelt"]
     auflage = "Rückzug ab 30 % Verlust; keine Kernwaffen." if seite == "CHN" else "Keine Kernwaffen."
-    partner_pak = ("China: 8 große Kampfschiffe, 3 U-Boote, 48 Kampfflugzeuge, 24 Drohnen, 12 Kampfhubschrauber, 10 000 Mann"
-                   if partner == "CHN" else "Indien: Träger mit 2 Geleitschiffen, 1 U-Boot, 16 Trägerflugzeuge, 2 000 Mann")
+    partner_pak = ("China: 8 große Kampfschiffe (Type 055, 3 Type 052D, 2 Type 054A, Type 075, Type 071), 3 U-Boote, 48 Kampfflugzeuge, 24 Drohnen, 12 Kampfhubschrauber, 10 000 Mann"
+                   if partner == "CHN" else "Indien: Träger Vikrant mit Visakhapatnam und Nilgiri, 1 U-Boot Kalvari, 16 MiG-29K, 2 000 Mann")
     return f"""<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lagebild {staat} t0</title><style>{STIL}</style></head><body><div class="rahmen">
 <div class="leiste"><span><b>Vertraulich</b></span><span>Nur {spieler} · {staat}</span><span>ZI-2031-01 · t0</span></div>
@@ -122,11 +134,14 @@ def lagebild(seite, spieler, staat, partner, partner_name, formular_datei, karte
 <li><b>Auflagen:</b> {auflage} Kein Beschuss des Verbündeten.</li></ul></section>
 <section class="karte-box"><h2>Eigene Kräfte · {html.escape(eigz["name"])}</h2><div class="tab"><table>{zeilen}</table></div></section>
 <section class="karte-box"><h2>Entfernungen ab eigener Startzone</h2><ul>{ez}</ul></section>
+<section class="karte-box"><h2>Werte Ihrer Einheiten</h2><p>Die Harpoon-Werte Ihrer eigenen Klassen (Schaden, Fahrt, Sensoren, Waffen, Ladungen L1 …) stehen in Ihrem Werteblatt
+<b>lagebild_{seite}_werte.html</b>, das Sie lokal erhalten. Es bleibt bei Ihnen und kommt nicht ins Repo.</p>
+<p class="hinweis">Klassen nach Tischentscheidung Z6-ZI-01.{" Indiens Schiffe: Hauswerte der Spielleitung (Z6-ZI-01 Nr. 3)." if seite == "IND" else ""}</p></section>
 <section class="karte-box"><h2>Umwelt</h2><ul><li>Straße vor TW-N flach: {SZ["zeit_und_umwelt"]["water_depth_m"]["kampfraum"]["min"]}–{SZ["zeit_und_umwelt"]["water_depth_m"]["kampfraum"]["max"]} m — schlecht für U-Boote, Sonar eingeschränkt.</li>
 <li>Seegang, Sicht und Wind legt der Tisch vor Zug 1 fest.</li></ul></section>
 <section class="karte-box"><h2>Ihre ersten Befehle</h2><p>Bitte füllen Sie das Formular aus und senden Sie den kopierten Block zurück:</p>
 <p><a href="../rueckfragen/{formular_datei}.html">{formular_datei}.html</a> · Lagekarte: <a href="{karte}">{karte}</a></p>
-<p class="hinweis">Felder: Kurs und Formation · Radar an/aus · Luftoperationen · Ziele und Feuer · Landungsvorbereitung. Als Wunsch schreiben; das Ergebnis würfelt die Regel.</p></section>
+<p class="hinweis">Felder: Kurs und Formation · Radar an/aus · Luftoperationen · Ziele und Feuer · Landungsvorbereitung. Als Wunsch schreiben; das Ergebnis würfelt die Regel. Das frühere Formular (ohne »v2«) ist überholt.</p></section>
 <p class="hinweis">SCHWARZE SEE · ZI-2031-01 · erzeugt mit zug6/zoomin/skripte/zi_lagebild_formulare.py</p>
 </div></body></html>"""
 

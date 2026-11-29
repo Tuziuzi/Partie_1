@@ -95,11 +95,16 @@
     "seite": "CHN",
     "type": "DDG",
     "klasse_real": "Type 055 [Renhai]",
-    "harpoon_klasse_vault": {
-     "kind": "ship",
-     "query": "Type 055",
-     "book": "chinas_navy"
+    "werteblock": "Type 055",
+    "beleg": "Z6-ZI-01 Nr. 1",
+    "wertequelle": "Werteblock (Vault) nach Z6-ZI-01",
+    "bordhubschrauber": {
+     "klasse": "Z-9",
+     "anzahl": 1,
+     "werteblock": "Z-9C/D Dolphin",
+     "marke": "[S] Z6-ZI-01 Nr. 2; Blatt nennt Z-9 (Alternativen Z-18F, Z-20)"
     },
+    "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
      "x": -29.98,
@@ -124,15 +129,14 @@
      "_bezeichnung_real": [
       "HHQ-9B (VLS)",
       "YJ-18 (VLS)",
-      "YJ-21 (VLS, Zuordnung offen)",
-      "H/PJ-38 130 mm",
+      "130 mm",
       "HHQ-10",
       "Type 346B Radar"
      ],
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "sensors": {
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "fire_control": {
      "contacts_held": [],
@@ -143,7 +147,7 @@
     "herkunft": "VR China, Jiangnan/Dalian; PLAN-Dienst seit 2020",
     "rolle": "Flaggschiff Ueberwasserkampfgruppe (SAG)",
     "notes": "",
-    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+    "_werte": "size_class, damage_pts, speed_max, sensors, weapons: vault/hpn_gamestate_werte.json (gitignoriert, skripte/zi_vault_werte.py); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
    },
    {
     "id": "CHN-DDG-2",
@@ -152,11 +156,16 @@
     "seite": "CHN",
     "type": "DDG",
     "klasse_real": "Type 052D [Luyang III]",
-    "harpoon_klasse_vault": {
-     "kind": "ship",
-     "query": "Type 052D",
-     "book": "chinas_navy"
+    "werteblock": "Type 052D",
+    "beleg": "Z6-ZI-01 Nr. 1",
+    "wertequelle": "Werteblock (Vault) nach Z6-ZI-01",
+    "bordhubschrauber": {
+     "klasse": "Z-9C",
+     "anzahl": 1,
+     "werteblock": "Z-9C/D Dolphin",
+     "marke": "[S] Blatt nennt Ka-28 oder Z-9C; Z-9C gewaehlt, weil nur dafuer ein Blatt vorliegt"
     },
+    "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
      "x": -26.52,
@@ -181,14 +190,14 @@
      "_bezeichnung_real": [
       "HHQ-9B (VLS)",
       "YJ-18 (VLS)",
-      "H/PJ-45 130 mm",
+      "130 mm",
       "HHQ-10",
       "Type 346A Radar"
      ],
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "sensors": {
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "fire_control": {
      "contacts_held": [],
@@ -199,7 +208,7 @@
     "herkunft": "VR China, Jiangnan/Dalian; seit 2014",
     "rolle": "SAG",
     "notes": "",
-    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+    "_werte": "size_class, damage_pts, speed_max, sensors, weapons: vault/hpn_gamestate_werte.json (gitignoriert, skripte/zi_vault_werte.py); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
    },
    {
     "id": "CHN-DDG-3",
@@ -208,11 +217,16 @@
     "seite": "CHN",
     "type": "DDG",
     "klasse_real": "Type 052D [Luyang III]",
-    "harpoon_klasse_vault": {
-     "kind": "ship",
-     "query": "Type 052D",
-     "book": "chinas_navy"
+    "werteblock": "Type 052D",
+    "beleg": "Z6-ZI-01 Nr. 1",
+    "wertequelle": "Werteblock (Vault) nach Z6-ZI-01",
+    "bordhubschrauber": {
+     "klasse": "Z-9C",
+     "anzahl": 1,
+     "werteblock": "Z-9C/D Dolphin",
+     "marke": "[S] wie CHN-DDG-2"
     },
+    "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
      "x": -33.44,
@@ -237,10 +251,10 @@
      "_bezeichnung_real": [
       "wie CHN-DDG-2"
      ],
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "sensors": {
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "fire_control": {
      "contacts_held": [],
@@ -251,7 +265,7 @@
     "herkunft": "wie CHN-DDG-2",
     "rolle": "SAG",
     "notes": "",
-    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+    "_werte": "size_class, damage_pts, speed_max, sensors, weapons: vault/hpn_gamestate_werte.json (gitignoriert, skripte/zi_vault_werte.py); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
    },
    {
     "id": "CHN-DDG-4",
@@ -260,11 +274,16 @@
     "seite": "CHN",
     "type": "DDG",
     "klasse_real": "Type 052D [Luyang III]",
-    "harpoon_klasse_vault": {
-     "kind": "ship",
-     "query": "Type 052D",
-     "book": "chinas_navy"
+    "werteblock": "Type 052D",
+    "beleg": "Z6-ZI-01 Nr. 1",
+    "wertequelle": "Werteblock (Vault) nach Z6-ZI-01",
+    "bordhubschrauber": {
+     "klasse": "Z-9C",
+     "anzahl": 1,
+     "werteblock": "Z-9C/D Dolphin",
+     "marke": "[S] wie CHN-DDG-2"
     },
+    "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
      "x": -35.79,
@@ -289,10 +308,10 @@
      "_bezeichnung_real": [
       "wie CHN-DDG-2"
      ],
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "sensors": {
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "fire_control": {
      "contacts_held": [],
@@ -303,7 +322,7 @@
     "herkunft": "wie CHN-DDG-2",
     "rolle": "Geleit Landungsgruppe",
     "notes": "",
-    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+    "_werte": "size_class, damage_pts, speed_max, sensors, weapons: vault/hpn_gamestate_werte.json (gitignoriert, skripte/zi_vault_werte.py); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
    },
    {
     "id": "CHN-FFG-1",
@@ -312,11 +331,16 @@
     "seite": "CHN",
     "type": "FFG",
     "klasse_real": "Type 054A [Jiangkai II]",
-    "harpoon_klasse_vault": {
-     "kind": "ship",
-     "query": "Type 054A",
-     "book": "chinas_navy"
+    "werteblock": "Type 054A",
+    "beleg": "Z6-ZI-01 Nr. 1",
+    "wertequelle": "Werteblock (Vault) nach Z6-ZI-01",
+    "bordhubschrauber": {
+     "klasse": "Z-9C",
+     "anzahl": 1,
+     "werteblock": "Z-9C/D Dolphin",
+     "marke": "[S] Blatt nennt Z-9C"
     },
+    "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
      "x": -41.79,
@@ -344,10 +368,10 @@
       "76 mm",
       "Yu-8 (VLS)"
      ],
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "sensors": {
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "fire_control": {
      "contacts_held": [],
@@ -358,7 +382,7 @@
     "herkunft": "VR China, Hudong/Huangpu; seit 2008",
     "rolle": "Geleit Landungsgruppe (U-Jagd)",
     "notes": "",
-    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+    "_werte": "size_class, damage_pts, speed_max, sensors, weapons: vault/hpn_gamestate_werte.json (gitignoriert, skripte/zi_vault_werte.py); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
    },
    {
     "id": "CHN-FFG-2",
@@ -367,11 +391,16 @@
     "seite": "CHN",
     "type": "FFG",
     "klasse_real": "Type 054A [Jiangkai II]",
-    "harpoon_klasse_vault": {
-     "kind": "ship",
-     "query": "Type 054A",
-     "book": "chinas_navy"
+    "werteblock": "Type 054A",
+    "beleg": "Z6-ZI-01 Nr. 1",
+    "wertequelle": "Werteblock (Vault) nach Z6-ZI-01",
+    "bordhubschrauber": {
+     "klasse": "Z-9C",
+     "anzahl": 1,
+     "werteblock": "Z-9C/D Dolphin",
+     "marke": "[S] wie CHN-FFG-1"
     },
+    "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
      "x": -41.79,
@@ -396,10 +425,10 @@
      "_bezeichnung_real": [
       "wie CHN-FFG-1"
      ],
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "sensors": {
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "fire_control": {
      "contacts_held": [],
@@ -410,7 +439,7 @@
     "herkunft": "wie CHN-FFG-1",
     "rolle": "Geleit Landungsgruppe (U-Jagd)",
     "notes": "",
-    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+    "_werte": "size_class, damage_pts, speed_max, sensors, weapons: vault/hpn_gamestate_werte.json (gitignoriert, skripte/zi_vault_werte.py); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
    },
    {
     "id": "CHN-LHD-1",
@@ -419,11 +448,16 @@
     "seite": "CHN",
     "type": "LHD",
     "klasse_real": "Type 075 [Yushen]",
-    "harpoon_klasse_vault": {
-     "kind": "ship",
-     "query": "Type 075",
-     "book": "chinas_navy"
+    "werteblock": "Type 075",
+    "beleg": "Z6-ZI-01 Nr. 1",
+    "wertequelle": "Werteblock (Vault) nach Z6-ZI-01",
+    "bordhubschrauber": {
+     "klasse": "Transporthubschrauber (Z-8/Z-18/Z-20)",
+     "anzahl": null,
+     "werteblock": null,
+     "marke": "OFFEN — Zahl und Werte der Transporthubschrauber nicht im Paket und ohne Blatt (Transportraum, Tisch)"
     },
+    "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
      "x": -39.79,
@@ -447,12 +481,12 @@
     "weapons": {
      "_bezeichnung_real": [
       "HHQ-10",
-      "H/PJ-11 30 mm"
+      "30 mm"
      ],
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "sensors": {
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "fire_control": {
      "contacts_held": [],
@@ -461,9 +495,9 @@
     "battery_charge": null,
     "lw01": "grosskampfschiff",
     "herkunft": "VR China, Hudong-Zhonghua; seit 2021",
-    "rolle": "Landungsgruppe; traegt die 12 Kampfhubschrauber",
+    "rolle": "Landungsgruppe; traegt die 12 Kampfhubschrauber Z-10",
     "notes": "amphibisches Grossschiff als 'grosskampfschiff' gezaehlt (LW-01 kennt keine eigene Klasse) [S]",
-    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+    "_werte": "size_class, damage_pts, speed_max, sensors, weapons: vault/hpn_gamestate_werte.json (gitignoriert, skripte/zi_vault_werte.py); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
    },
    {
     "id": "CHN-LPD-1",
@@ -472,11 +506,16 @@
     "seite": "CHN",
     "type": "LPD",
     "klasse_real": "Type 071 [Yuzhao]",
-    "harpoon_klasse_vault": {
-     "kind": "ship",
-     "query": "Type 071",
-     "book": "chinas_navy"
+    "werteblock": "Type 071",
+    "beleg": "Z6-ZI-01 Nr. 1",
+    "wertequelle": "Werteblock (Vault) nach Z6-ZI-01",
+    "bordhubschrauber": {
+     "klasse": "Transporthubschrauber (Z-8/Z-18)",
+     "anzahl": null,
+     "werteblock": null,
+     "marke": "OFFEN wie CHN-LHD-1"
     },
+    "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
      "x": -39.79,
@@ -500,12 +539,12 @@
     "weapons": {
      "_bezeichnung_real": [
       "76 mm",
-      "AK-630 30 mm"
+      "30 mm"
      ],
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "sensors": {
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "fire_control": {
      "contacts_held": [],
@@ -516,7 +555,7 @@
     "herkunft": "VR China, Hudong-Zhonghua; seit 2007",
     "rolle": "Landungsgruppe",
     "notes": "wie CHN-LHD-1 [S]",
-    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+    "_werte": "size_class, damage_pts, speed_max, sensors, weapons: vault/hpn_gamestate_werte.json (gitignoriert, skripte/zi_vault_werte.py); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
    },
    {
     "id": "CHN-SS-1",
@@ -525,11 +564,11 @@
     "seite": "CHN",
     "type": "SSP",
     "klasse_real": "Type 039B [Yuan]",
-    "harpoon_klasse_vault": {
-     "kind": "ship",
-     "query": "Yuan",
-     "book": "chinas_navy"
-    },
+    "werteblock": "Type 039A/039B/039C",
+    "beleg": "Z6-ZI-01 Nr. 1",
+    "wertequelle": "Werteblock (Vault) nach Z6-ZI-01",
+    "bordhubschrauber": null,
+    "ausfuehrung": "039B [S] — Z6-ZI-01 nennt 2x Type 039A/B; Ausfuehrung bestaetigt der Spieler (Formular Z1v2)",
     "size_class": null,
     "position_nmi": {
      "x": -17.42,
@@ -553,23 +592,23 @@
     "weapons": {
      "_bezeichnung_real": [
       "Yu-6 533 mm",
-      "YJ-82 (Rohrstart)"
+      "YJ-82/YJ-18B (Rohrstart)"
      ],
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "sensors": {
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "fire_control": {
      "contacts_held": [],
      "solutions": {}
     },
-    "battery_charge": "offen (Vault)",
+    "battery_charge": "siehe vault/hpn_gamestate_werte.json (gitignoriert)",
     "lw01": "u_boot",
     "herkunft": "VR China, Wuchang/Jiangnan; AIP",
     "rolle": "Vorposten Strasse",
     "notes": "",
-    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+    "_werte": "size_class, damage_pts, speed_max, sensors, weapons: vault/hpn_gamestate_werte.json (gitignoriert, skripte/zi_vault_werte.py); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
    },
    {
     "id": "CHN-SS-2",
@@ -578,11 +617,11 @@
     "seite": "CHN",
     "type": "SSP",
     "klasse_real": "Type 039B [Yuan]",
-    "harpoon_klasse_vault": {
-     "kind": "ship",
-     "query": "Yuan",
-     "book": "chinas_navy"
-    },
+    "werteblock": "Type 039A/039B/039C",
+    "beleg": "Z6-ZI-01 Nr. 1",
+    "wertequelle": "Werteblock (Vault) nach Z6-ZI-01",
+    "bordhubschrauber": null,
+    "ausfuehrung": "039B [S] wie CHN-SS-1",
     "size_class": null,
     "position_nmi": {
      "x": -33.34,
@@ -607,34 +646,34 @@
      "_bezeichnung_real": [
       "wie CHN-SS-1"
      ],
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "sensors": {
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "fire_control": {
      "contacts_held": [],
      "solutions": {}
     },
-    "battery_charge": "offen (Vault)",
+    "battery_charge": "siehe vault/hpn_gamestate_werte.json (gitignoriert)",
     "lw01": "u_boot",
     "herkunft": "wie CHN-SS-1",
     "rolle": "Vorposten Strasse",
     "notes": "",
-    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+    "_werte": "size_class, damage_pts, speed_max, sensors, weapons: vault/hpn_gamestate_werte.json (gitignoriert, skripte/zi_vault_werte.py); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
    },
    {
-    "id": "CHN-SS-3",
-    "name": "Type 039B [Yuan] (CHN-SS-3)",
+    "id": "CHN-SSN-1",
+    "name": "Type 093A [Shang II] (CHN-SSN-1)",
     "side": "RED",
     "seite": "CHN",
-    "type": "SSP",
-    "klasse_real": "Type 039B [Yuan]",
-    "harpoon_klasse_vault": {
-     "kind": "ship",
-     "query": "Yuan",
-     "book": "chinas_navy"
-    },
+    "type": "SSN",
+    "klasse_real": "Type 093A [Shang II]",
+    "werteblock": "Type 093A/09IIIA",
+    "beleg": "Z6-ZI-01 Nr. 1",
+    "wertequelle": "Werteblock (Vault) nach Z6-ZI-01",
+    "bordhubschrauber": null,
+    "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
      "x": -39.17,
@@ -657,23 +696,24 @@
     "fire_flooding": [],
     "weapons": {
      "_bezeichnung_real": [
-      "wie CHN-SS-1"
+      "Yu-6/Yu-10 533 mm",
+      "YJ-18B (Rohrstart)"
      ],
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "sensors": {
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "fire_control": {
      "contacts_held": [],
      "solutions": {}
     },
-    "battery_charge": "offen (Vault)",
+    "battery_charge": "siehe vault/hpn_gamestate_werte.json (gitignoriert)",
     "lw01": "u_boot",
-    "herkunft": "wie CHN-SS-1",
-    "rolle": "Vorposten Strasse",
+    "herkunft": "VR China, Bohai; Kernantrieb",
+    "rolle": "Vorposten Strasse / Jagd",
     "notes": "",
-    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+    "_werte": "size_class, damage_pts, speed_max, sensors, weapons: vault/hpn_gamestate_werte.json (gitignoriert, skripte/zi_vault_werte.py); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
    },
    {
     "id": "CHN-AIR-J16",
@@ -681,13 +721,11 @@
     "side": "RED",
     "seite": "CHN",
     "type": "AIR",
+    "rolle": "Mehrzweckkampfflugzeug",
     "klasse_real": "J-16",
     "anzahl": 24,
-    "harpoon_klasse_vault": {
-     "kind": "aircraft",
-     "query": "J-16",
-     "book": "chinas_navy"
-    },
+    "werteblock": "J-16",
+    "beleg": "Z6-ZI-01 Nr. 1",
     "size_class": null,
     "position_nmi": {
      "x": -71.31,
@@ -699,22 +737,20 @@
     "basis": "Flugplaetze Fujian (Raum Fuzhou)",
     "lw01": "kampfflugzeug",
     "herkunft": "VR China, Shenyang; PLAAF/PLANAF",
-    "notes": "Typenmischung Vorschlag [S]",
-    "_offen": "ManRtng, Fahrt, Reichweite, Bewaffnung/Ladung aus der Vault; Starts nach Befehl (Luftoperationen)"
+    "notes": "",
+    "_werte": "Damage Value, ManRtng, Fahrt, Reichweite, Ladungen: vault/hpn_gamestate_werte.json; Starts nach Befehl (Luftoperationen)"
    },
    {
     "id": "CHN-AIR-J10C",
-    "name": "12 × J-10C",
+    "name": "16 × J-10C",
     "side": "RED",
     "seite": "CHN",
     "type": "AIR",
+    "rolle": "Jaeger",
     "klasse_real": "J-10C",
-    "anzahl": 12,
-    "harpoon_klasse_vault": {
-     "kind": "aircraft",
-     "query": "J-10C",
-     "book": "chinas_navy"
-    },
+    "anzahl": 16,
+    "werteblock": "J-10B/C Menglong",
+    "beleg": "Z6-ZI-01 Nr. 1",
     "size_class": null,
     "position_nmi": {
      "x": -71.31,
@@ -726,22 +762,20 @@
     "basis": "Flugplaetze Fujian (Raum Fuzhou)",
     "lw01": "kampfflugzeug",
     "herkunft": "VR China, Chengdu",
-    "notes": "Typenmischung Vorschlag [S]",
-    "_offen": "ManRtng, Fahrt, Reichweite, Bewaffnung/Ladung aus der Vault; Starts nach Befehl (Luftoperationen)"
+    "notes": "",
+    "_werte": "Damage Value, ManRtng, Fahrt, Reichweite, Ladungen: vault/hpn_gamestate_werte.json; Starts nach Befehl (Luftoperationen)"
    },
    {
     "id": "CHN-AIR-J20",
-    "name": "12 × J-20A",
+    "name": "8 × J-20",
     "side": "RED",
     "seite": "CHN",
     "type": "AIR",
-    "klasse_real": "J-20A",
-    "anzahl": 12,
-    "harpoon_klasse_vault": {
-     "kind": "aircraft",
-     "query": "J-20",
-     "book": "chinas_navy"
-    },
+    "rolle": "Jaeger (Tarnkappe)",
+    "klasse_real": "J-20",
+    "anzahl": 8,
+    "werteblock": "J-20 Mighty Dragon",
+    "beleg": "Z6-ZI-01 Nr. 1",
     "size_class": null,
     "position_nmi": {
      "x": -71.31,
@@ -753,22 +787,20 @@
     "basis": "Flugplaetze Fujian (Raum Fuzhou)",
     "lw01": "kampfflugzeug",
     "herkunft": "VR China, Chengdu",
-    "notes": "Typenmischung Vorschlag [S]",
-    "_offen": "ManRtng, Fahrt, Reichweite, Bewaffnung/Ladung aus der Vault; Starts nach Befehl (Luftoperationen)"
+    "notes": "",
+    "_werte": "Damage Value, ManRtng, Fahrt, Reichweite, Ladungen: vault/hpn_gamestate_werte.json; Starts nach Befehl (Luftoperationen)"
    },
    {
-    "id": "CHN-UAV-GJ2",
-    "name": "24 × GJ-2 (Wing Loong II)",
+    "id": "CHN-UAV-WL2",
+    "name": "12 × Wing Loong II",
     "side": "RED",
     "seite": "CHN",
     "type": "AIR",
-    "klasse_real": "GJ-2 (Wing Loong II)",
-    "anzahl": 24,
-    "harpoon_klasse_vault": {
-     "kind": "aircraft",
-     "query": "GJ-2",
-     "book": "chinas_navy"
-    },
+    "rolle": "Kampfdrohne MALE",
+    "klasse_real": "Wing Loong II",
+    "anzahl": 12,
+    "werteblock": "Wing Loong II",
+    "beleg": "Z6-ZI-01 Nr. 1",
     "size_class": null,
     "position_nmi": {
      "x": -71.31,
@@ -780,8 +812,33 @@
     "basis": "Flugplaetze Fujian (Raum Fuzhou)",
     "lw01": "kampfdrohne",
     "herkunft": "VR China, AVIC Chengdu",
-    "notes": "Typ Vorschlag [S]",
-    "_offen": "ManRtng, Fahrt, Reichweite, Bewaffnung/Ladung aus der Vault; Starts nach Befehl (Luftoperationen)"
+    "notes": "",
+    "_werte": "Damage Value, ManRtng, Fahrt, Reichweite, Ladungen: vault/hpn_gamestate_werte.json; Starts nach Befehl (Luftoperationen)"
+   },
+   {
+    "id": "CHN-UAV-CH4B",
+    "name": "12 × CH-4B",
+    "side": "RED",
+    "seite": "CHN",
+    "type": "AIR",
+    "rolle": "Kampfdrohne MALE",
+    "klasse_real": "CH-4B",
+    "anzahl": 12,
+    "werteblock": "CH-4A/B",
+    "beleg": "Z6-ZI-01 Nr. 1",
+    "size_class": null,
+    "position_nmi": {
+     "x": -71.31,
+     "y": 64.45
+    },
+    "feld": "1226",
+    "altitude": null,
+    "status": "AM BODEN/AN DECK, BEREIT",
+    "basis": "Flugplaetze Fujian (Raum Fuzhou)",
+    "lw01": "kampfdrohne",
+    "herkunft": "VR China, CASC",
+    "notes": "",
+    "_werte": "Damage Value, ManRtng, Fahrt, Reichweite, Ladungen: vault/hpn_gamestate_werte.json; Starts nach Befehl (Luftoperationen)"
    },
    {
     "id": "CHN-HEL-Z10",
@@ -789,13 +846,11 @@
     "side": "RED",
     "seite": "CHN",
     "type": "HELO",
+    "rolle": "Kampfhubschrauber",
     "klasse_real": "Z-10",
     "anzahl": 12,
-    "harpoon_klasse_vault": {
-     "kind": "aircraft",
-     "query": "Z-10",
-     "book": "chinas_navy"
-    },
+    "werteblock": "Z-10 Pi Li Huo",
+    "beleg": "Z6-ZI-01 Nr. 1",
     "size_class": null,
     "position_nmi": {
      "x": -39.79,
@@ -807,8 +862,33 @@
     "basis": "an Bord CHN-LHD-1",
     "lw01": "kampfhubschrauber",
     "herkunft": "VR China, Changhe",
-    "notes": "Typ Vorschlag [S]",
-    "_offen": "ManRtng, Fahrt, Reichweite, Bewaffnung/Ladung aus der Vault; Starts nach Befehl (Luftoperationen)"
+    "notes": "",
+    "_werte": "Damage Value, ManRtng, Fahrt, Reichweite, Ladungen: vault/hpn_gamestate_werte.json; Starts nach Befehl (Luftoperationen)"
+   },
+   {
+    "id": "CHN-AEW-KJ500",
+    "name": "1 × KJ-500",
+    "side": "RED",
+    "seite": "CHN",
+    "type": "AIR",
+    "rolle": "Fruehwarnflugzeug",
+    "klasse_real": "KJ-500",
+    "anzahl": 1,
+    "werteblock": "KJ-500",
+    "beleg": "Z6-ZI-01 Nr. 2 [S]",
+    "size_class": null,
+    "position_nmi": {
+     "x": -71.31,
+     "y": 64.45
+    },
+    "feld": "1226",
+    "altitude": null,
+    "status": "AM BODEN/AN DECK, BEREIT",
+    "basis": "Flugplaetze Fujian (Raum Fuzhou)",
+    "lw01": null,
+    "herkunft": "VR China, Shaanxi",
+    "notes": "Ergaenzung [S] ausserhalb des LW-01-Pakets (nicht in a_Z)",
+    "_werte": "Damage Value, ManRtng, Fahrt, Reichweite, Ladungen: vault/hpn_gamestate_werte.json; Starts nach Befehl (Luftoperationen)"
    },
    {
     "id": "CHN-BDE-1",
@@ -860,11 +940,16 @@
     "seite": "IND",
     "type": "CV",
     "klasse_real": "Vikrant (IAC-1, Indigenous Aircraft Carrier)",
-    "harpoon_klasse_vault": {
-     "kind": "ship",
-     "query": "Vikrant",
-     "book": null
+    "werteblock": "Vikrant (IAC-1)",
+    "beleg": "Z6-ZI-01 Nr. 1",
+    "wertequelle": "HAUSWERT nach Z6-ZI-01 Nr. 3 (Vault kennt Indien nur 1984; Interessenkonflikt im Journal vermerkt)",
+    "bordhubschrauber": {
+     "klasse": "MH-60R",
+     "anzahl": 2,
+     "werteblock": "S-70C(M) Sheng Ying",
+     "marke": "[S] Z6-ZI-01 Nr. 2; Blatt wie S-70C(M) laut Hauswert"
     },
+    "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
      "x": -70.86,
@@ -888,13 +973,12 @@
     "weapons": {
      "_bezeichnung_real": [
       "Barak-8 (MRSAM)",
-      "AK-630 30 mm",
-      "OTO 76 mm"
+      "AK-630 30 mm"
      ],
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "sensors": {
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "fire_control": {
      "contacts_held": [],
@@ -904,8 +988,8 @@
     "lw01": "grosskampfschiff",
     "herkunft": "Indien, Cochin Shipyard; Dienst seit 2022",
     "rolle": "Traeger der 16 Kampfflugzeuge",
-    "notes": "Traeger zaehlt als einer der 3 grosskampfschiffe (LW-01 kennt keine Traegerklasse; ein 4. Rumpf ergaebe a_Z see 0,1129 > a 0,1); Vault-Treffer 'Vikrant' in sitrep_66 ist die ALTE Vikrant (Ex-UK Majestic CV, 1961-1997) — NICHT verwenden",
-    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+    "notes": "Traeger zaehlt als einer der 3 grosskampfschiffe (LW-01 kennt keine Traegerklasse; ein 4. Rumpf ergaebe a_Z see 0,1129 > a 0,1); Die Vikrant von 1961 (Ex-UK Majestic, SITREP 66) wird NICHT verwendet",
+    "_werte": "size_class, damage_pts, speed_max, sensors, weapons: vault/hpn_gamestate_werte.json (gitignoriert, skripte/zi_vault_werte.py); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
    },
    {
     "id": "IND-DDG-1",
@@ -914,11 +998,16 @@
     "seite": "IND",
     "type": "DDG",
     "klasse_real": "Visakhapatnam (Project 15B)",
-    "harpoon_klasse_vault": {
-     "kind": "ship",
-     "query": "Visakhapatnam",
-     "book": null
+    "werteblock": "Visakhapatnam (Project 15B)",
+    "beleg": "Z6-ZI-01 Nr. 1",
+    "wertequelle": "HAUSWERT nach Z6-ZI-01 Nr. 3 (Vault kennt Indien nur 1984; Interessenkonflikt im Journal vermerkt)",
+    "bordhubschrauber": {
+     "klasse": "MH-60R",
+     "anzahl": 2,
+     "werteblock": "S-70C(M) Sheng Ying",
+     "marke": "[S] Hauswert-Blatt nennt 2 MH-60R/Sea King; MH-60R gewaehlt"
     },
+    "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
      "x": -68.36,
@@ -943,13 +1032,15 @@
      "_bezeichnung_real": [
       "BrahMos (VLS)",
       "Barak-8 (VLS)",
-      "OTO 127 mm",
-      "AK-630"
+      "127 mm (real; Hauswert fuehrt Ersatzgeschuetz)",
+      "AK-630",
+      "RBU-6000",
+      "533-mm-Torpedorohre"
      ],
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "sensors": {
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "fire_control": {
      "contacts_held": [],
@@ -960,7 +1051,7 @@
     "herkunft": "Indien, Mazagon Dock; seit 2021",
     "rolle": "Geleit Traegergruppe",
     "notes": "",
-    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+    "_werte": "size_class, damage_pts, speed_max, sensors, weapons: vault/hpn_gamestate_werte.json (gitignoriert, skripte/zi_vault_werte.py); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
    },
    {
     "id": "IND-FFG-1",
@@ -969,11 +1060,16 @@
     "seite": "IND",
     "type": "FFG",
     "klasse_real": "Nilgiri (Project 17A)",
-    "harpoon_klasse_vault": {
-     "kind": "ship",
-     "query": "Project 17A",
-     "book": null
+    "werteblock": "Nilgiri (Project 17A)",
+    "beleg": "Z6-ZI-01 Nr. 1",
+    "wertequelle": "HAUSWERT nach Z6-ZI-01 Nr. 3 (Vault kennt Indien nur 1984; Interessenkonflikt im Journal vermerkt)",
+    "bordhubschrauber": {
+     "klasse": "MH-60R",
+     "anzahl": 1,
+     "werteblock": "S-70C(M) Sheng Ying",
+     "marke": "[S] laut Hauswert-Blatt"
     },
+    "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
      "x": -73.36,
@@ -1000,10 +1096,10 @@
       "Barak-8 (VLS)",
       "76 mm"
      ],
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "sensors": {
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "fire_control": {
      "contacts_held": [],
@@ -1013,8 +1109,8 @@
     "lw01": "grosskampfschiff",
     "herkunft": "Indien, Mazagon Dock/GRSE; seit 2025",
     "rolle": "Geleit Traegergruppe (U-Jagd)",
-    "notes": "Vault-Treffer 'Nilgiri' in sitrep_66 ist die ALTE Nilgiri-Klasse (UK Leander Broad Beam) — NICHT verwenden",
-    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+    "notes": "Die Nilgiri-Klasse von 1972 (Leander, SITREP 66) wird NICHT verwendet",
+    "_werte": "size_class, damage_pts, speed_max, sensors, weapons: vault/hpn_gamestate_werte.json (gitignoriert, skripte/zi_vault_werte.py); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
    },
    {
     "id": "IND-SS-1",
@@ -1023,11 +1119,11 @@
     "seite": "IND",
     "type": "SS",
     "klasse_real": "Kalvari (Scorpene, Project 75)",
-    "harpoon_klasse_vault": {
-     "kind": "ship",
-     "query": "Scorpene",
-     "book": null
-    },
+    "werteblock": "Kalvari (Scorpène)",
+    "beleg": "Z6-ZI-01 Nr. 1",
+    "wertequelle": "HAUSWERT nach Z6-ZI-01 Nr. 3 (Vault kennt Indien nur 1984; Interessenkonflikt im Journal vermerkt)",
+    "bordhubschrauber": null,
+    "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
      "x": -61.67,
@@ -1051,23 +1147,23 @@
     "weapons": {
      "_bezeichnung_real": [
       "SM39 Exocet",
-      "Varunastra/SUT-Nachfolger 533 mm (Bestueckung offen)"
+      "533-mm-Torpedos"
      ],
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "sensors": {
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "fire_control": {
      "contacts_held": [],
      "solutions": {}
     },
-    "battery_charge": "offen (Vault)",
+    "battery_charge": "siehe vault/hpn_gamestate_werte.json (gitignoriert)",
     "lw01": "u_boot",
     "herkunft": "Indien/Frankreich, Mazagon Dock (Naval Group); seit 2017",
     "rolle": "Vorposten",
     "notes": "",
-    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+    "_werte": "size_class, damage_pts, speed_max, sensors, weapons: vault/hpn_gamestate_werte.json (gitignoriert, skripte/zi_vault_werte.py); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
    },
    {
     "id": "IND-AIR-MIG29K",
@@ -1075,13 +1171,11 @@
     "side": "RED",
     "seite": "IND",
     "type": "AIR",
+    "rolle": "Traegerkampfflugzeug",
     "klasse_real": "MiG-29K",
     "anzahl": 16,
-    "harpoon_klasse_vault": {
-     "kind": "aircraft",
-     "query": "MiG-29K",
-     "book": "russias_aircraft"
-    },
+    "werteblock": "MiG-29K",
+    "beleg": "Z6-ZI-01 Nr. 1",
     "size_class": null,
     "position_nmi": {
      "x": -70.86,
@@ -1093,8 +1187,33 @@
     "basis": "an Deck IND-CV-1",
     "lw01": "kampfflugzeug",
     "herkunft": "Russland (MiG), Indian Navy seit 2010",
-    "notes": "Typ Vorschlag [S]; Alternative Rafale M (Vault: 'Rafale M', Buch offen) — Indien bestellte 26 Rafale M 2025, Zulauf vor 2031 moeglich, nicht belegt",
-    "_offen": "ManRtng, Fahrt, Reichweite, Bewaffnung/Ladung aus der Vault; Starts nach Befehl (Luftoperationen)"
+    "notes": "",
+    "_werte": "Damage Value, ManRtng, Fahrt, Reichweite, Ladungen: vault/hpn_gamestate_werte.json; Starts nach Befehl (Luftoperationen)"
+   },
+   {
+    "id": "IND-AEW-KA31",
+    "name": "2 × Ka-31",
+    "side": "RED",
+    "seite": "IND",
+    "type": "HELO",
+    "rolle": "Fruehwarnhubschrauber",
+    "klasse_real": "Ka-31",
+    "anzahl": 2,
+    "werteblock": "Ka-31",
+    "beleg": "Z6-ZI-01 Nr. 2 [S]",
+    "size_class": null,
+    "position_nmi": {
+     "x": -70.86,
+     "y": -41.87
+    },
+    "feld": "1215",
+    "altitude": null,
+    "status": "AM BODEN/AN DECK, BEREIT",
+    "basis": "an Deck IND-CV-1",
+    "lw01": null,
+    "herkunft": "Russland (Kamov), Indian Navy",
+    "notes": "Ergaenzung [S] ausserhalb des LW-01-Pakets (nicht in a_Z)",
+    "_werte": "Damage Value, ManRtng, Fahrt, Reichweite, Ladungen: vault/hpn_gamestate_werte.json; Starts nach Befehl (Luftoperationen)"
    },
    {
     "id": "IND-AMPH-1",
@@ -1128,11 +1247,16 @@
     "seite": "TWN",
     "type": "DDG",
     "klasse_real": "Kee Lung (ex-US Kidd)",
-    "harpoon_klasse_vault": {
-     "kind": "ship",
-     "query": "Ex-US Kidd DDG (Kee Lung)",
-     "book": "sitrep_68"
+    "werteblock": "Ex-US Kidd",
+    "beleg": "Z6-ZI-01 Nr. 1",
+    "wertequelle": "Werteblock (Vault) nach Z6-ZI-01",
+    "bordhubschrauber": {
+     "klasse": "S-70C(M)",
+     "anzahl": 1,
+     "werteblock": "S-70C(M) Sheng Ying",
+     "marke": "[S] Blatt: Hubschrauber nur auf der Kee Lung (Lesart: Typschiff)"
     },
+    "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
      "x": 71.95,
@@ -1160,10 +1284,10 @@
       "127 mm Mk45",
       "Phalanx"
      ],
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "sensors": {
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "fire_control": {
      "contacts_held": [],
@@ -1174,7 +1298,7 @@
     "herkunft": "USA (Ingalls), ROCN seit 2005",
     "rolle": "Flugabwehrschirm",
     "notes": "",
-    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+    "_werte": "size_class, damage_pts, speed_max, sensors, weapons: vault/hpn_gamestate_werte.json (gitignoriert, skripte/zi_vault_werte.py); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
    },
    {
     "id": "TWN-DDG-2",
@@ -1183,11 +1307,16 @@
     "seite": "TWN",
     "type": "DDG",
     "klasse_real": "Kee Lung (ex-US Kidd)",
-    "harpoon_klasse_vault": {
-     "kind": "ship",
-     "query": "Ex-US Kidd DDG (Kee Lung)",
-     "book": "sitrep_68"
+    "werteblock": "Ex-US Kidd",
+    "beleg": "Z6-ZI-01 Nr. 1",
+    "wertequelle": "Werteblock (Vault) nach Z6-ZI-01",
+    "bordhubschrauber": {
+     "klasse": null,
+     "anzahl": 0,
+     "werteblock": null,
+     "marke": "[S] Lesart des Blatts »Kee Lung only«"
     },
+    "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
      "x": 75.22,
@@ -1212,10 +1341,10 @@
      "_bezeichnung_real": [
       "wie TWN-DDG-1"
      ],
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "sensors": {
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "fire_control": {
      "contacts_held": [],
@@ -1226,7 +1355,7 @@
     "herkunft": "wie TWN-DDG-1",
     "rolle": "Flugabwehrschirm",
     "notes": "",
-    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+    "_werte": "size_class, damage_pts, speed_max, sensors, weapons: vault/hpn_gamestate_werte.json (gitignoriert, skripte/zi_vault_werte.py); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
    },
    {
     "id": "TWN-FFG-1",
@@ -1235,11 +1364,16 @@
     "seite": "TWN",
     "type": "FFG",
     "klasse_real": "Cheng Kung (Kuang Hua I, Perry-Bau)",
-    "harpoon_klasse_vault": {
-     "kind": "ship",
-     "query": "Kuang Hua I FFG (Cheng Kung)",
-     "book": "sitrep_68"
+    "werteblock": "Kuang Hua I",
+    "beleg": "Z6-ZI-01 Nr. 1",
+    "wertequelle": "Werteblock (Vault) nach Z6-ZI-01",
+    "bordhubschrauber": {
+     "klasse": "S-70C",
+     "anzahl": 1,
+     "werteblock": "S-70C(M) Sheng Ying",
+     "marke": "[S] laut Blatt"
     },
+    "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
      "x": 38.16,
@@ -1264,14 +1398,13 @@
      "_bezeichnung_real": [
       "SM-1MR",
       "Hsiung Feng II",
-      "Hsiung Feng III",
       "76 mm",
       "Phalanx"
      ],
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "sensors": {
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "fire_control": {
      "contacts_held": [],
@@ -1282,7 +1415,7 @@
     "herkunft": "Taiwan, China Shipbuilding Corp.; seit 1993",
     "rolle": "Seezielkampf",
     "notes": "",
-    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+    "_werte": "size_class, damage_pts, speed_max, sensors, weapons: vault/hpn_gamestate_werte.json (gitignoriert, skripte/zi_vault_werte.py); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
    },
    {
     "id": "TWN-FFG-2",
@@ -1291,11 +1424,16 @@
     "seite": "TWN",
     "type": "FFG",
     "klasse_real": "Cheng Kung (Kuang Hua I, Perry-Bau)",
-    "harpoon_klasse_vault": {
-     "kind": "ship",
-     "query": "Kuang Hua I FFG (Cheng Kung)",
-     "book": "sitrep_68"
+    "werteblock": "Kuang Hua I",
+    "beleg": "Z6-ZI-01 Nr. 1",
+    "wertequelle": "Werteblock (Vault) nach Z6-ZI-01",
+    "bordhubschrauber": {
+     "klasse": "S-70C",
+     "anzahl": 1,
+     "werteblock": "S-70C(M) Sheng Ying",
+     "marke": "[S] laut Blatt"
     },
+    "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
      "x": 33.8,
@@ -1320,10 +1458,10 @@
      "_bezeichnung_real": [
       "wie TWN-FFG-1"
      ],
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "sensors": {
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "fire_control": {
      "contacts_held": [],
@@ -1334,7 +1472,7 @@
     "herkunft": "wie TWN-FFG-1",
     "rolle": "Seezielkampf",
     "notes": "",
-    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+    "_werte": "size_class, damage_pts, speed_max, sensors, weapons: vault/hpn_gamestate_werte.json (gitignoriert, skripte/zi_vault_werte.py); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
    },
    {
     "id": "TWN-FF-1",
@@ -1343,11 +1481,16 @@
     "seite": "TWN",
     "type": "FF",
     "klasse_real": "Kang Ding (La Fayette)",
-    "harpoon_klasse_vault": {
-     "kind": "ship",
-     "query": "Kang Ding FF",
-     "book": "sitrep_68"
+    "werteblock": "Kang Ding",
+    "beleg": "Z6-ZI-01 Nr. 1",
+    "wertequelle": "Werteblock (Vault) nach Z6-ZI-01",
+    "bordhubschrauber": {
+     "klasse": "S-70C(M)",
+     "anzahl": 1,
+     "werteblock": "S-70C(M) Sheng Ying",
+     "marke": "[S] laut Blatt"
     },
+    "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
      "x": 11.99,
@@ -1371,14 +1514,14 @@
     "weapons": {
      "_bezeichnung_real": [
       "Hsiung Feng II",
-      "Sea Chaparral bzw. Nachfolger (Stand offen)",
+      "Sea Chaparral",
       "76 mm",
       "Phalanx"
      ],
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "sensors": {
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "fire_control": {
      "contacts_held": [],
@@ -1389,7 +1532,7 @@
     "herkunft": "Frankreich (DCN), ROCN seit 1996",
     "rolle": "U-Jagd/Seezielkampf",
     "notes": "",
-    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+    "_werte": "size_class, damage_pts, speed_max, sensors, weapons: vault/hpn_gamestate_werte.json (gitignoriert, skripte/zi_vault_werte.py); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
    },
    {
     "id": "TWN-FF-2",
@@ -1398,11 +1541,16 @@
     "seite": "TWN",
     "type": "FF",
     "klasse_real": "Kang Ding (La Fayette)",
-    "harpoon_klasse_vault": {
-     "kind": "ship",
-     "query": "Kang Ding FF",
-     "book": "sitrep_68"
+    "werteblock": "Kang Ding",
+    "beleg": "Z6-ZI-01 Nr. 1",
+    "wertequelle": "Werteblock (Vault) nach Z6-ZI-01",
+    "bordhubschrauber": {
+     "klasse": "S-70C(M)",
+     "anzahl": 1,
+     "werteblock": "S-70C(M) Sheng Ying",
+     "marke": "[S] laut Blatt"
     },
+    "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
      "x": 9.81,
@@ -1427,10 +1575,10 @@
      "_bezeichnung_real": [
       "wie TWN-FF-1"
      ],
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "sensors": {
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "fire_control": {
      "contacts_held": [],
@@ -1441,7 +1589,7 @@
     "herkunft": "wie TWN-FF-1",
     "rolle": "U-Jagd/Seezielkampf",
     "notes": "",
-    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+    "_werte": "size_class, damage_pts, speed_max, sensors, weapons: vault/hpn_gamestate_werte.json (gitignoriert, skripte/zi_vault_werte.py); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
    },
    {
     "id": "TWN-SS-1",
@@ -1450,11 +1598,11 @@
     "seite": "TWN",
     "type": "SS",
     "klasse_real": "Hai Kun (Narwhal)",
-    "harpoon_klasse_vault": {
-     "kind": "ship",
-     "query": "Hai Kun SS",
-     "book": "sitrep_68"
-    },
+    "werteblock": "Hai Kun",
+    "beleg": "Z6-ZI-01 Nr. 1",
+    "wertequelle": "Werteblock (Vault) nach Z6-ZI-01",
+    "bordhubschrauber": null,
+    "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
      "x": -2.73,
@@ -1477,36 +1625,37 @@
     "fire_flooding": [],
     "weapons": {
      "_bezeichnung_real": [
-      "Mk48 Mod 6AT"
+      "Mk48 Mod 6AT",
+      "UGM-84L Harpoon"
      ],
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "sensors": {
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "fire_control": {
      "contacts_held": [],
      "solutions": {}
     },
-    "battery_charge": "offen (Vault)",
+    "battery_charge": "siehe vault/hpn_gamestate_werte.json (gitignoriert)",
     "lw01": "u_boot",
     "herkunft": "Taiwan, CSBC; Erprobung ab 2025, Dienst bis 2031 angenommen (Guete C)",
     "rolle": "Sperre Strasse",
     "notes": "",
-    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+    "_werte": "size_class, damage_pts, speed_max, sensors, weapons: vault/hpn_gamestate_werte.json (gitignoriert, skripte/zi_vault_werte.py); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
    },
    {
     "id": "TWN-SS-2",
-    "name": "Hai Lung (Zwaardvis-Bau) (TWN-SS-2)",
+    "name": "Hai Lung (Zwaardvis mod) (TWN-SS-2)",
     "side": "BLUE",
     "seite": "TWN",
     "type": "SS",
-    "klasse_real": "Hai Lung (Zwaardvis-Bau)",
-    "harpoon_klasse_vault": {
-     "kind": "ship",
-     "query": "Netherlands Mod Zwaardvis SS (Hai Lung)",
-     "book": "sitrep_68"
-    },
+    "klasse_real": "Hai Lung (Zwaardvis mod)",
+    "werteblock": "Netherlands Mod Zwaardvis",
+    "beleg": "Z6-ZI-01 Nr. 1",
+    "wertequelle": "Werteblock (Vault) nach Z6-ZI-01",
+    "bordhubschrauber": null,
+    "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
      "x": 40.88,
@@ -1529,38 +1678,35 @@
     "fire_flooding": [],
     "weapons": {
      "_bezeichnung_real": [
-      "SUT Mod 2",
-      "UGM-84L Harpoon (Stand offen)"
+      "SUT"
      ],
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "sensors": {
-     "_werte": "offen (Vault)"
+     "_werte": "siehe vault/hpn_gamestate_werte.json (gitignoriert)"
     },
     "fire_control": {
      "contacts_held": [],
      "solutions": {}
     },
-    "battery_charge": "offen (Vault)",
+    "battery_charge": "siehe vault/hpn_gamestate_werte.json (gitignoriert)",
     "lw01": "u_boot",
     "herkunft": "Niederlande (RDM), ROCN seit 1987",
     "rolle": "Sperre Nord",
     "notes": "",
-    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+    "_werte": "size_class, damage_pts, speed_max, sensors, weapons: vault/hpn_gamestate_werte.json (gitignoriert, skripte/zi_vault_werte.py); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
    },
    {
-    "id": "TWN-AIR-F16V",
-    "name": "16 × F-16V (F-16A/B Block 20, Kampfwertsteigerung)",
+    "id": "TWN-AIR-F16B70",
+    "name": "20 × F-16 Block 70",
     "side": "BLUE",
     "seite": "TWN",
     "type": "AIR",
-    "klasse_real": "F-16V (F-16A/B Block 20, Kampfwertsteigerung)",
-    "anzahl": 16,
-    "harpoon_klasse_vault": {
-     "kind": "aircraft",
-     "query": "F-16A/B Fighting Falcon Block 20",
-     "book": "sitrep_68"
-    },
+    "rolle": "Mehrzweckkampfflugzeug",
+    "klasse_real": "F-16 Block 70",
+    "anzahl": 20,
+    "werteblock": "F-16CM/DM (Block 70)",
+    "beleg": "Z6-ZI-01 Nr. 1",
     "size_class": null,
     "position_nmi": {
      "x": 55.59,
@@ -1571,23 +1717,21 @@
     "status": "AM BODEN/AN DECK, BEREIT",
     "basis": "Hualien",
     "lw01": "kampfflugzeug",
-    "herkunft": "USA (Lockheed Martin), Kampfwertsteigerung ROCAF",
-    "notes": "Mischung proportional QT-3 (140:54:127) [S]",
-    "_offen": "ManRtng, Fahrt, Reichweite, Bewaffnung/Ladung aus der Vault; Starts nach Befehl (Luftoperationen)"
+    "herkunft": "USA (Lockheed Martin), ROCAF",
+    "notes": "Basis [S]",
+    "_werte": "Damage Value, ManRtng, Fahrt, Reichweite, Ladungen: vault/hpn_gamestate_werte.json; Starts nach Befehl (Luftoperationen)"
    },
    {
     "id": "TWN-AIR-M2000",
-    "name": "6 × Mirage 2000-5Ei/Di",
+    "name": "8 × Mirage 2000-5Ei/Di",
     "side": "BLUE",
     "seite": "TWN",
     "type": "AIR",
+    "rolle": "Jaeger",
     "klasse_real": "Mirage 2000-5Ei/Di",
-    "anzahl": 6,
-    "harpoon_klasse_vault": {
-     "kind": "aircraft",
-     "query": "Mirage 2000-5Ei/Di",
-     "book": "sitrep_68"
-    },
+    "anzahl": 8,
+    "werteblock": "Mirage 2000-5Ei/Di",
+    "beleg": "Z6-ZI-01 Nr. 1",
     "size_class": null,
     "position_nmi": {
      "x": 18.72,
@@ -1599,22 +1743,20 @@
     "basis": "Hsinchu",
     "lw01": "kampfflugzeug",
     "herkunft": "Frankreich (Dassault), ROCAF seit 1997",
-    "notes": "wie oben [S]",
-    "_offen": "ManRtng, Fahrt, Reichweite, Bewaffnung/Ladung aus der Vault; Starts nach Befehl (Luftoperationen)"
+    "notes": "",
+    "_werte": "Damage Value, ManRtng, Fahrt, Reichweite, Ladungen: vault/hpn_gamestate_werte.json; Starts nach Befehl (Luftoperationen)"
    },
    {
     "id": "TWN-AIR-FCK1",
-    "name": "14 × F-CK-1C/D Ching-Kuo",
+    "name": "8 × F-CK-1 Ching-Kuo",
     "side": "BLUE",
     "seite": "TWN",
     "type": "AIR",
-    "klasse_real": "F-CK-1C/D Ching-Kuo",
-    "anzahl": 14,
-    "harpoon_klasse_vault": {
-     "kind": "aircraft",
-     "query": "F-CK-1A/B Ching-Kuo",
-     "book": "sitrep_68"
-    },
+    "rolle": "Jaeger",
+    "klasse_real": "F-CK-1 Ching-Kuo",
+    "anzahl": 8,
+    "werteblock": "F-CK-1A/B Ching-Kuo",
+    "beleg": "Z6-ZI-01 Nr. 1",
     "size_class": null,
     "position_nmi": {
      "x": 2.61,
@@ -1626,8 +1768,8 @@
     "basis": "Taichung (Ching Chuan Kang)",
     "lw01": "kampfflugzeug",
     "herkunft": "Taiwan (AIDC)",
-    "notes": "wie oben [S]",
-    "_offen": "ManRtng, Fahrt, Reichweite, Bewaffnung/Ladung aus der Vault; Starts nach Befehl (Luftoperationen)"
+    "notes": "",
+    "_werte": "Damage Value, ManRtng, Fahrt, Reichweite, Ladungen: vault/hpn_gamestate_werte.json; Starts nach Befehl (Luftoperationen)"
    },
    {
     "id": "TWN-HEL-AH64",
@@ -1635,13 +1777,11 @@
     "side": "BLUE",
     "seite": "TWN",
     "type": "HELO",
+    "rolle": "Kampfhubschrauber",
     "klasse_real": "AH-64E Sky Eagle",
     "anzahl": 8,
-    "harpoon_klasse_vault": {
-     "kind": "aircraft",
-     "query": "AH-64E Sky Eagle",
-     "book": "sitrep_68"
-    },
+    "werteblock": "AH-64E Sky Eagle",
+    "beleg": "Z6-ZI-01 Nr. 1",
     "size_class": null,
     "position_nmi": {
      "x": 34.59,
@@ -1652,9 +1792,34 @@
     "status": "AM BODEN/AN DECK, BEREIT",
     "basis": "Raum Taoyuan (Heeresflieger)",
     "lw01": "kampfhubschrauber",
-    "herkunft": "USA (Boeing), ROCA seit 2013 (QT-6)",
+    "herkunft": "USA (Boeing), ROCA seit 2013",
     "notes": "",
-    "_offen": "ManRtng, Fahrt, Reichweite, Bewaffnung/Ladung aus der Vault; Starts nach Befehl (Luftoperationen)"
+    "_werte": "Damage Value, ManRtng, Fahrt, Reichweite, Ladungen: vault/hpn_gamestate_werte.json; Starts nach Befehl (Luftoperationen)"
+   },
+   {
+    "id": "TWN-AEW-E2K",
+    "name": "1 × E-2K Hawkeye",
+    "side": "BLUE",
+    "seite": "TWN",
+    "type": "AIR",
+    "rolle": "Fruehwarnflugzeug",
+    "klasse_real": "E-2K Hawkeye",
+    "anzahl": 1,
+    "werteblock": "E-2T/K Hawkeye",
+    "beleg": "Z6-ZI-01 Nr. 2 [S]",
+    "size_class": null,
+    "position_nmi": {
+     "x": 55.59,
+     "y": -58.39
+    },
+    "feld": "2514",
+    "altitude": null,
+    "status": "AM BODEN/AN DECK, BEREIT",
+    "basis": "Hualien",
+    "lw01": null,
+    "herkunft": "USA (Northrop Grumman), ROCAF",
+    "notes": "Ergaenzung [S] ausserhalb des LW-01-Pakets; Heimatbasis Pingtung liegt ausserhalb der Karte, Basis Hualien [S]",
+    "_werte": "Damage Value, ManRtng, Fahrt, Reichweite, Ladungen: vault/hpn_gamestate_werte.json; Starts nach Befehl (Luftoperationen)"
    },
    {
     "id": "TWN-BDE-1",
@@ -1671,7 +1836,7 @@
     "herkunft": "Muster: Kuestenverteidigung Nordtaiwan (6. Armeekorps), Guete C",
     "gerät_real": [
      "M1A2T (Zulauf 2024-2026) — Typzuordnung Vorschlag [S]",
-     "RT-2000 Thunderbolt (QT-5)"
+     "RT-2000 Thunderbolt"
     ],
     "notes": "Stufe 2 (Landung) nach Camberley; in Stufe 1 nur Ziel/Ladung bzw. Küstenfeuer nach land-forces-naval-harpoon",
     "personal": 5000,
@@ -1694,12 +1859,14 @@
    "CHN-LPD-1",
    "CHN-SS-1",
    "CHN-SS-2",
-   "CHN-SS-3",
+   "CHN-SSN-1",
    "CHN-AIR-J16",
    "CHN-AIR-J10C",
    "CHN-AIR-J20",
-   "CHN-UAV-GJ2",
+   "CHN-UAV-WL2",
+   "CHN-UAV-CH4B",
    "CHN-HEL-Z10",
+   "CHN-AEW-KJ500",
    "CHN-BDE-1",
    "CHN-BDE-2",
    "IND-CV-1",
@@ -1707,6 +1874,7 @@
    "IND-FFG-1",
    "IND-SS-1",
    "IND-AIR-MIG29K",
+   "IND-AEW-KA31",
    "IND-AMPH-1",
    "TWN-DDG-1",
    "TWN-DDG-2",
@@ -1716,10 +1884,11 @@
    "TWN-FF-2",
    "TWN-SS-1",
    "TWN-SS-2",
-   "TWN-AIR-F16V",
+   "TWN-AIR-F16B70",
    "TWN-AIR-M2000",
    "TWN-AIR-FCK1",
    "TWN-HEL-AH64",
+   "TWN-AEW-E2K",
    "TWN-BDE-1"
   ],
   "missiles_in_flight": [],

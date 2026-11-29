@@ -8,7 +8,7 @@
     "seite": "IND",
     "lager": "ANGREIFER",
     "zug": 1,
-    "sicht_sha256": "32f0f16d0367e4898b27a9d4640307e77c98541e941a38ec3b37f240123b9a6d",
+    "sicht_sha256": "442051a9b9f980a3846dc5d98ab3661914c6bcc0bc4d7715146b72a5093ea0a2",
     "regelref": "references/regeln.md §14",
     "sicht": "zug_1_IND_sicht.json"
   },

@@ -46,7 +46,11 @@ B = {
                       "erster_befehl": ["Kurs/Fahrt/Formation je Einheit", "EMCON je Einheit (Radar an/aus)", "U-Boote: Tiefe, Sonarmodus",
                                         "Luftoperationen (Start, Auftrag, Raum als Feld dddd)", "Heer: Stellung/Bereitschaft (Wirkung erst in Stufe 2)"]},
     "doktrin": {"vorschlag": "seekrieg_vorsichtig", "marke": "[S] Wahl des Excon vor dem ersten Paket; Varianz wird erst mit dem Partieseed gewürfelt (GG-01 §7)"},
-    "harpoon_werte": "Größenklasse, DP, Fahrt, Sensor- und Waffenwerte der eigenen Einheiten sind noch offen und werden vor Zug 1 nachgetragen (Vault).",
+    "klassen": "Klassen nach Tischentscheidung Z6-ZI-01 (2 Kee Lung, 2 Cheng Kung, 2 Kang Ding, Hai Kun, Hai Lung; 20 F-16 Block 70, 8 Mirage 2000-5, 8 F-CK-1, 8 AH-64E); Frühwarner E-2K und Bordhubschrauber als Ergänzung [S] (Z6-ZI-01 Nr. 2).",
+    "bordhubschrauber": {e["id"]: e.get("bordhubschrauber") for e in SZ["einheiten"]["TWN"]["see"] if e.get("bordhubschrauber")},
+    "harpoon_werte": {"datei": "vault/ki_twn_briefing_werte.json",
+                      "inhalt": "Größenklasse, DP, Fahrt, Sensor- und Waffenwerte, Ladungen (L-Nummern) NUR der eigenen Einheiten; Beilage zum Lagepaket (lokal, gitignoriert — Werte aus gekauften Büchern)",
+                      "spielstand_mit_werten": "vault/gg01/zug_1_TWN_sicht.json (Seitensicht aus vault/hpn_gamestate_werte.json)"},
     "ablauf": "Excon: gg01.py paket (mit Seed, Doktrin, Regelauszug) → Subagent gegenwerk-gegner → gg01.py pruefe-befehle. Dieses Briefing ist die Lagegrundlage des ersten Pakets.",
 }
 open(os.path.join(ZI, "ki_twn_briefing.json"), "w").write(json.dumps(B, ensure_ascii=False, indent=1))
