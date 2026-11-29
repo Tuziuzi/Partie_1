@@ -20,7 +20,8 @@ ZONENFAKTOR = {"LEO": 1, "SSO": 1, "MEO": 2, "GTO": 3, "HEO": 3, "GEO": 4,
                "GEO_GSO": 4, "EML": 5, "MONDORBIT": 6, "MONDOBERFLAECHE": 8}
 # --- launch_c2.md §2 Tabelle 2 ----------------------------------------------
 C2_BASIS = {"USA": 24, "CHN": 12, "EU": 8, "RUS": 5, "JPN": 4, "IND": 3,
-            "REST": 20}   # REST = JPN 4 + 4x2 + 8x1
+            "REST": 20,   # REST = JPN 4 + 4x2 + 8x1
+            "TWN": 0}     # Zug 6, T1: 2 x k(20/150) = 0,27 Slot -> 0; REST behaelt 20 (Z6-058)
 # --- research.md §Techstufen ------------------------------------------------
 L_FREISCHALTUNG = {"L1": 2035, "L2": 2046, "L3": 2058}
 # --- payload_catalog.md §Advantages (26) / §Disadvantages (7) ----------------

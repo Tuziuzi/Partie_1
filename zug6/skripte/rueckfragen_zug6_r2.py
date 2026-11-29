@@ -72,16 +72,46 @@ def zoom_felder(p, a_hilfe, a_vor=""):
     ]
 
 
+IND_WEGE = [
+    "Kein Angriff, solange Indien Demokratie ist — in Zug 6 nur Vorbereitung",
+    "Angriff ohne Mandat schon in Zug 6 — auch wenn sonst niemand angreift",
+    "Angriff ohne Mandat, bedingt: nur in einem Zug, in dem mindestens eine weitere Fraktion eine Kriegsorder gegen "
+    "Taiwan führt (unbedingt oder mit derselben Bedingung) — verfällt nach Zug 8",
+]
+IND_VERBOT = (
+    "<b>Tischentscheidung:</b> Indien ist Demokratie und darf keinen Krieg beginnen. Möglich ist ein Angriff nur nach "
+    "einem Wechsel zur Autokratie (frühestens in einigen Zügen) oder als <b>Angriff der Staatsführung ohne Mandat</b>, "
+    "mit realistischen Folgen. " + KRIEG_ERKL +
+    "<br><br><b>Vorbescheid zu den Folgen eines Angriffs ohne Mandat</b> (gilt so, wie der Tisch ihn vor der Auflösung "
+    "freigibt):<br>"
+    "· <b>Zug 6, sofort:</b> Der Angriff ist öffentlich; alle Staaten erfahren ihn. Er wird als Verbotsbruch gebucht. "
+    "EU und China entscheiden selbst, ob sie reagieren (Sanktionen, Entzug von Unterstützung).<br>"
+    "· <b>Zug 7:</b> ein zusätzlicher Wurf auf eine Protest- und Vertrauenskaskade; mehr Groll in Jugend und Städten; "
+    "Indiens Ansehen sinkt; ein Misstrauensvotum (die Regierung hält mit rund 75 %, sonst Neuwahl in Zug 8).<br>"
+    "· <b>Ab Zug 8, solange der Krieg läuft:</b> Zermürbung der Zustimmung ab dem dritten Kriegszug; bei einer "
+    "Niederlage kehrt sich der Rückhalt um, das Putschrisiko steigt, und die Aushöhlung fällt um 0,10 zurück.<br>"
+    "· <b>Nur wenn der Tisch es freigibt:</b> kein Kriegsbonus in der Zustimmung, kein Schutz vor Putsch durch den "
+    "Krieg, kein Gleichstandsvorteil der Demokratie beim Scoren, solange der Krieg läuft.<br>"
+    "Ob der Angriff gelingt, würfelt die Regel.")
+
 JAKOB = {
-    "datei": "Rueckfragen2_Zug6_JAKOB_INDIEN", "titel": "Rückfragen Indien · Runde 2",
+    "datei": "Rueckfragen3_Zug6_JAKOB_INDIEN", "titel": "Rückfragen Indien · Runde 2, Fassung 2",
     "fraktion": "IND", "staat": "indien", "spieler": "Jakob", "zug": 6,
     "leiste": ["Vertraulich", "Nur Jakob · Indien", "Zug 6 · Jahr 2031"],
     "unter": "Danke für die Antworten. Diese Punkte brauchen noch Ihre Entscheidung als Indien-Spieler. Wo Sie mir "
              "die Wahl überlassen haben, ist mein Vorschlag vorbelegt — ändern Sie ihn, wenn Sie etwas anderes wollen.",
     "abschnitte": [
         {"kopf": "Krieg gegen Taiwan", "fragen": [
-            {"frage": KRIEG_ERKL, "felder": [
-                {"id": "ind_krieg", "typ": "auswahl", "label": "Was möchte Indien in Zug 6?", "optionen": KRIEG_OPTIONEN}]},
+            {"frage": IND_VERBOT, "felder": [
+                {"id": "ind_kriegsweg", "typ": "auswahl", "label": "Was möchte Indien?", "optionen": IND_WEGE},
+                {"id": "ind_kriegsstufe", "typ": "auswahl", "label": "Nur bei Angriff: Kriegsstufe",
+                 "optionen": ["W1 Grenzkrieg", "W2 Regionalkrieg"]},
+                {"id": "ind_vb_annahme", "typ": "ja_nein",
+                 "label": "Nur bei Angriff: Ich habe den Vorbescheid zu den Folgen gelesen und nehme ihn an",
+                 "hilfe": "Ohne »ja« gilt das Verbot weiter, und es gibt keinen Angriff."},
+                {"id": "ind_erklaerung", "typ": "langtext", "label": "Nur bei Angriff: Erklärung Indiens nach außen",
+                 "hilfe": "Wird als Äußerung Indiens weitergegeben, nie als Tatsache.",
+                 "platzhalter": "als Erklärung: »Delhi erklärt …«"}]},
             {"frage": ZOOM_ERKL, "felder": zoom_felder(
                 "ind", "Ihr Blatt nennt 0,1. Höchstens der Wert, den Ihr Blatt zulässt.", "0,1")},
             {"frage": "<b>State of the Art, 11 Punkte (110 t).</b> Ihre Aufteilung geht in ganzen Punkten: 4 Heer, "
@@ -148,8 +178,6 @@ JAKOB = {
         "<b>Trainingslauf</b> entfällt: keine Punkte auf dem Trainingskonto. Ihre Zuteilung bleibt F 3, T 0.",
         "<b>Nukleardoktrin:</b> Der Aufstieg aus Zug 4 war ohne Krieg nicht zulässig und ist nichtig (wie in Zug 2). "
         "Es gilt »Ersteinsatz begrenzt«; Ihr Blatt bestätigt das ohne Kosten.",
-        "<b>Kriegsverbot:</b> Das EU-Kriegsverbot band Indien nur durch einen Setup-Fehler. Indiens Vorlage wird nach "
-        "Kanon berichtigt; Ihr Regime bleibt Demokratie.",
         "<b>UN-Sanktion gegen die EU</b> wird zugelassen und einmal gebucht, ohne Veto und ohne Kosten für Indien.",
         "Ihr Bodenkonto bleibt bei 764,0 t, die Tranche bei 114,6 t.",
     ],
@@ -236,8 +264,9 @@ GASTGEBER = [
     ("Was ich unter T4 entschieden habe (Z6-053)", [
         "<b>Vollaufstellung ERDE-01:</b> nicht mitten in Zug 6, sondern als eigener Schritt zwischen Zug 6 und 7. "
         "Indiens Aushöhlung beginnt deshalb frühestens in Zug 7.",
-        "<b>Kriegsverbot euLike:</b> bindet Indien nicht. Indiens Vorlage wird nach Kanon auf russiaLike berichtigt "
-        "(wie schon die Abhängigkeit in Hausentscheidung 1); das Regime bleibt Demokratie.",
+        "<b>Kriegsverbot:</b> nach deiner Entscheidung vom 25.11. (T5, Z6-057) gilt es für Indien, solange Demokratie. "
+        "Meine frühere Lesart (Vorlage berichtigen, Verbot bindet nicht) ist widerrufen. Für den Angriff ohne Mandat "
+        "liegt dir das Tischformular vor.",
         "<b>Gemeinsames Gefecht:</b> je Angreifer eigene Seite und eigene Kriegsorder, gemeinsames Lager, Taiwan KI. "
         "Kräfteverhältnis R = Angreifer zusammen gegen Taiwan. Liegt R außerhalb 0,35–0,65, ersetzt T2 die Torprüfung "
         "nur für dieses gemeinsame Gefecht. Es findet im ersten Zug statt, in dem jeder Angreifer aus seinem eigenen "
@@ -270,9 +299,66 @@ GASTGEBER = [
 ]
 
 
+TISCH_FORM = {
+    "datei": "Tischfragen2_Zug6_Gastgeber", "titel": "Tischfragen · Folgen eines Angriffs ohne Mandat",
+    "fraktion": "TISCH", "staat": "tisch", "spieler": "Jakob (Gastgeber)", "zug": 6,
+    "leiste": ["Nur Gastgeber", "Jakob als Spielleitung", "Zug 6 · Jahr 2031"],
+    "unter": "Deine Entscheidung T5 verlangt realistische Folgen. Die Regeln haben dafür keinen eigenen Weg — und was "
+             "sie haben, belohnt einen Angriff zunächst sogar: Kriege bringen Zustimmung und senken das Putschrisiko. "
+             "Spürbar wird es nur, wenn du diese Bausteine freigibst. Vorbelegt ist meine Empfehlung.",
+    "abschnitte": [
+        {"kopf": "Lesart des Verbots", "fragen": [
+            {"frage": "Das Verbot steht in der Vorlage euLike: »darf keinen Proxy-Krieg oder richtigen Krieg beginnen«, "
+                      "»solange Demokratie«. Delta V kennt keine Kriegsstufen; ich lese die Grenze ab W1 (Grenzkrieg). "
+                      "Grauzonenoperationen liegen darunter. Verteidigung ist erlaubt. Mitangreifen in einem Krieg, den "
+                      "ein anderer begonnen hat, zählt als Beginnen (deine Entscheidung: »nicht einfach so angreifen«).",
+             "felder": [{"id": "t_lesart", "typ": "ja_nein", "label": "Verbot ab W1, Mitangreifen eingeschlossen",
+                         "vorbelegung": "ja"}]},
+        ]},
+        {"kopf": "Analogien aus vorhandenen Regeln (Zug 7, nach der Vollaufstellung)", "fragen": [
+            {"frage": "<b>Zusätzlicher Kaskadenwurf.</b> Ein weiterer Wurf auf die Protest- und Vertrauenskaskade, wie "
+                      "ihn andere Module für Unruhe-Zuflüsse vorsehen. Bei Indien rund 1,8 % je Wurf ohne, 3,4 % mit "
+                      "Kriegsrückhalt.", "felder": [
+                {"id": "t_kaskade", "typ": "ja_nein", "label": "Freigeben", "vorbelegung": "ja"}]},
+            {"frage": "<b>Groll in Jugend und Städten</b> +0,02 bis +0,05 (Band-Wurf), wie beim Entmachten der Gerichte. "
+                      "Wirkt weiter über Protestpotenzial und Streiks.", "felder": [
+                {"id": "t_groll", "typ": "ja_nein", "label": "Freigeben", "vorbelegung": "ja"}]},
+            {"frage": "<b>Ansehen</b> −0,01 bis −0,04 (Band-Wurf), wie bei einer außenpolitischen Tat.", "felder": [
+                {"id": "t_ansehen", "typ": "ja_nein", "label": "Freigeben", "vorbelegung": "ja"}]},
+            {"frage": "<b>Misstrauensvotum.</b> Abstimmung wie im Parlament: Regierungsanteil 0,54 plus Band ±0,08 "
+                      "gegen 0,5 — die Regierung hält mit rund 75 %. Fällt sie, Neuwahl in Zug 8.", "felder": [
+                {"id": "t_misstrauen", "typ": "ja_nein", "label": "Freigeben", "vorbelegung": "ja"}]},
+        ]},
+        {"kopf": "Optionen, die nur der Tisch setzen kann", "fragen": [
+            {"frage": "<b>Kein Kriegsbonus.</b> Ein Angriff ohne Mandat bringt keine Zustimmung; gerechnet wird mit der "
+                      "schwächsten Kriegsstufe (etwa −1 Pp statt +3,5 Pp). Empfehlung: ja — ein illegaler Krieg spaltet "
+                      "eher, als dass er eint.", "felder": [
+                {"id": "t_kein_rally", "typ": "ja_nein", "label": "Setzen", "vorbelegung": "ja"}]},
+            {"frage": "<b>Kein Putschschutz durch den Krieg.</b> Laufender Krieg senkt das Putschrisiko sonst von 1,3 % "
+                      "auf 0,5 %. Empfehlung: ja — der Schutz passt nicht zu einem Krieg ohne Mandat.", "felder": [
+                {"id": "t_kein_putschschutz", "typ": "ja_nein", "label": "Setzen", "vorbelegung": "ja"}]},
+            {"frage": "<b>Kein Gleichstandsvorteil</b> der Demokratie beim Scoren, solange der Krieg ohne Mandat läuft. "
+                      "Empfehlung: ja.", "felder": [
+                {"id": "t_kein_gleichstand", "typ": "ja_nein", "label": "Setzen", "vorbelegung": "ja"}]},
+            {"frage": "<b>Höherer Regimewechsel-Faktor</b> (×1,1 je Kriegsjahr). Empfehlung: <b>nein</b> — der Wurf "
+                      "kippt Indien in Delta V zur Autokratie. Das ist Indiens erklärtes Ziel und wäre deshalb eine "
+                      "Belohnung, keine Folge.", "felder": [
+                {"id": "t_flip", "typ": "ja_nein", "label": "Setzen", "vorbelegung": "nein"}]},
+            {"frage": "Ohne Regelort bleiben und werden nicht gespielt: Befehlsverweigerung, Gerichtsurteil, "
+                      "Amtsenthebung, Kapitalflucht (ausdrücklich gesperrt), Ratings. Willst du dafür etwas setzen, "
+                      "schreib es hier als Tischentscheidung.", "felder": [
+                {"id": "t_weiteres", "typ": "langtext", "label": "Weitere Tischentscheidung (leer = keine)",
+                 "platzhalter": "»Der Tisch entscheidet: …«"}]},
+        ]},
+    ],
+    "fuss": "SCHWARZE SEE · Zug 6 · Formular RF-01 · Journal Z6-057, Z6-059. Grundlage: Regelprüfung vom 25.11.2026, "
+            "Probeläufe nur mit fremden Seeds.",
+}
+
+
 def main():
     os.makedirs(AUS, exist_ok=True)
-    for b in (JAKOB, ANDI):
+    for b in (JAKOB, ANDI, TISCH_FORM):
         b["abschnitte"] = [{**a, "fragen": a["fragen"]} for a in b["abschnitte"]]
         pfad = RF.schreibe(b, os.path.join(AUS, b["datei"] + ".html"))
         print("geschrieben:", os.path.relpath(pfad, W))

@@ -58,6 +58,7 @@ FRAKTIONEN = {
     "EU": ["eu", "europa", "europäer", "brüssel", "europäische union", "frankreich", "deutschland"],
     "IND": ["indien", "inder", "delhi", "neu-delhi", "new delhi", "modi"],
     "RUS": ["russland", "russen", "moskau", "kreml"],
+    "TWN": ["taiwan", "taiwaner", "taipeh", "taipei"],
     "REST": ["pakistan", "japan", "iran", "israel", "türkei", "nordkorea", "südkorea", "brasilien",
              "saudi-arabien", "araber", "rest der welt"],
 }
