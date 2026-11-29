@@ -1,0 +1,30 @@
+{
+ "_blatt": "TWN-Bestand in LW-01-Klassen (Entwurf GM Zug 6) — VORLAEUFIG, Abnahme durch den Tisch offen (Z6-058)",
+ "_guete": "C: Stueckzahlen aus oeffentlichen Jahresuebersichten ueber Sekundaerquellen (Websuche 29.11.2026, nur Suchauszuege; IISS Military Balance selbst hinter Schranke, Primaerseiten im Container gesperrt). Einsatzfaehigkeit S: analog LW-01-Block EU (Vorlage euLike, Z6-058).",
+ "_quellen": {
+  "QT-1": "IISS Military Balance (aktive Staerke 169 000, Reserve 1,66 Mio) — zitiert u. a. bei TIME 2023, Lowy Asia Power Index (power.lowyinstitute.org), theworlddata.com 2026",
+  "QT-2": "Forces News, 'Taiwan's military firepower explained' (KPz Heer 650 + Marine 100)",
+  "QT-3": "Japan MoD, Defense of Japan 2024, Backdata zuhyo01030303.csv (140 F-16V, 54 Mirage 2000, 127 Ching-kuo)",
+  "QT-4": "Business Insider 2025 nach Pentagon China Military Power Report (4 Zerstoerer, 22 Fregatten); mehrere Uebersichten: 4 U-Boote",
+  "QT-5": "Oryx 'Fortress Taiwan' 2023 (43 RT/LT-2000 Thunderbolt; 305 CM-34 bestellt); GlobalMilitary 2026 (683 SPz, 1 390 gezogene + 295 Sfl-Geschuetze)",
+  "QT-6": "Boeing/ROC 2013: 30 AH-64E bestellt"
+ },
+ "name": "Taiwan (Republik China)",
+ "Q": {"wert": 1.0, "marke": "S", "beleg": "Z6-058 'Q 1,00 [S]' (offen bis Zoom-in)"},
+ "K": {"wert": 1.0, "marke": "S", "beleg": "Z6-053 Nr. 3: K=1"},
+ "bestand": {
+  "personal_aktiv": 169000, "personal_aktiv_einsatzfaehig": 0.65,
+  "kampfpanzer": 750, "kampfpanzer_einsatzfaehig": 0.6,
+  "schuetzenpanzer": 683, "schuetzenpanzer_einsatzfaehig": 0.6,
+  "artillerie_rohr": 1685, "artillerie_rohr_einsatzfaehig": 0.6,
+  "artillerie_raketen": 43, "artillerie_raketen_einsatzfaehig": 0.65,
+  "kampfflugzeug": 321, "kampfflugzeug_einsatzfaehig": 0.58,
+  "kampfhubschrauber": 30, "kampfhubschrauber_einsatzfaehig": 0.55,
+  "grosskampfschiff": 26, "grosskampfschiff_einsatzfaehig": 0.55,
+  "u_boot": 4, "u_boot_einsatzfaehig": 0.55
+ },
+ "_zeilenbelege": {"personal_aktiv": "QT-1 [C]", "kampfpanzer": "QT-2 [C]", "schuetzenpanzer": "QT-5 GlobalMilitary [C]", "artillerie_rohr": "QT-5 1390+295 [C]", "artillerie_raketen": "QT-5 Oryx, ohne HIMARS-Zulauf [C]", "kampfflugzeug": "QT-3 140+54+127 [B/C]", "kampfhubschrauber": "QT-6, ohne AH-1W [C]", "grosskampfschiff": "QT-4 4+22 [C]", "u_boot": "QT-4 [C]", "kampfdrohne": "OFFEN — kein Beleg gefunden, Feld nicht gefuehrt", "einsatzfaehig_*": "[S] analog LW-01 EU"},
+ "projektion": {"erste_inselkette": 1.0, "osteuropa": 0.0, "suedasien": 0.0, "naher_osten": 0.0, "arktis": 0.0},
+ "_projektion_beleg": "[S] Heimatschauplatz = 1,0 (Z6-058: 'P erste_inselkette [S]' offen)",
+ "schluessel": {"deltav": "TWN", "erde01": "taiwan", "pb01": "TWN", "ob01": "TWN"}
+}
