@@ -1,0 +1,266 @@
+{
+  "gegenwerk": {
+    "art": "sicht",
+    "modul": "GG-01",
+    "fassung": "1.5",
+    "spiel": "harpoon",
+    "seite": "IND",
+    "zug": 1,
+    "lager": "ANGREIFER",
+    "verbuendete": [
+      "CHN"
+    ],
+    "gegner": [
+      "TWN"
+    ],
+    "hinweis": "Seitensicht: nur, was diese Seite weiß. Erzeugt von GG-01 aus dem Spielstand des Excon (references/regeln.md §4, §14)."
+  },
+  "lage": {
+    "scenario": "ZI-2031-01 Taiwanstraße",
+    "turn_type": "INTERMEDIATE",
+    "turn_number": 0,
+    "game_time": "0400",
+    "environment": {
+      "sea_state": null,
+      "visibility_pct": null,
+      "time_of_day": "NIGHT",
+      "moon_phase": "QUARTER",
+      "layer_depth": null,
+      "duct": null,
+      "rain": null,
+      "water_depth_m": 67,
+      "wind_speed_kts": null,
+      "wind_dir_deg": null,
+      "biologics": null,
+      "shipping_traffic": null,
+      "_offen": "None = RULES-GAP/Tisch (szenario.umwelt); duct = Wurf beim Start"
+    },
+    "eigene_seite": {
+      "units": [
+        {
+          "id": "IND-CV-1",
+          "name": "Vikrant (IAC-1, Indigenous Aircraft Carrier) (IND-CV-1)",
+          "side": "RED",
+          "type": "CV",
+          "size_class": null,
+          "position_nmi": {
+            "x": -70.86,
+            "y": -41.87
+          },
+          "course_deg": null,
+          "speed_kts": null,
+          "depth": "SURFACE",
+          "altitude": null,
+          "damage_pts_max": null,
+          "damage_pts_current": null,
+          "speed_max_kts": null,
+          "speed_current_max_kts": null,
+          "emcon": "nach erstem Befehl",
+          "radar_on": null,
+          "sonar_mode": null,
+          "status": "OK",
+          "critical_hits": [],
+          "fire_flooding": [],
+          "weapons": {
+            "_bezeichnung_real": [
+              "Barak-8 (MRSAM)",
+              "AK-630 30 mm",
+              "OTO 76 mm"
+            ],
+            "_werte": "offen (Vault)"
+          },
+          "sensors": {
+            "_werte": "offen (Vault)"
+          },
+          "fire_control": {
+            "contacts_held": [],
+            "solutions": {}
+          },
+          "battery_charge": null,
+          "notes": "Traeger zaehlt als einer der 3 grosskampfschiffe (LW-01 kennt keine Traegerklasse; ein 4. Rumpf ergaebe a_Z see 0,1129 > a 0,1); Vault-Treffer 'Vikrant' in sitrep_66 ist die ALTE Vikrant (Ex-UK Majestic CV, 1961-1997) — NICHT verwenden"
+        },
+        {
+          "id": "IND-DDG-1",
+          "name": "Visakhapatnam (Project 15B) (IND-DDG-1)",
+          "side": "RED",
+          "type": "DDG",
+          "size_class": null,
+          "position_nmi": {
+            "x": -68.36,
+            "y": -37.54
+          },
+          "course_deg": null,
+          "speed_kts": null,
+          "depth": "SURFACE",
+          "altitude": null,
+          "damage_pts_max": null,
+          "damage_pts_current": null,
+          "speed_max_kts": null,
+          "speed_current_max_kts": null,
+          "emcon": "nach erstem Befehl",
+          "radar_on": null,
+          "sonar_mode": null,
+          "status": "OK",
+          "critical_hits": [],
+          "fire_flooding": [],
+          "weapons": {
+            "_bezeichnung_real": [
+              "BrahMos (VLS)",
+              "Barak-8 (VLS)",
+              "OTO 127 mm",
+              "AK-630"
+            ],
+            "_werte": "offen (Vault)"
+          },
+          "sensors": {
+            "_werte": "offen (Vault)"
+          },
+          "fire_control": {
+            "contacts_held": [],
+            "solutions": {}
+          },
+          "battery_charge": null,
+          "notes": ""
+        },
+        {
+          "id": "IND-FFG-1",
+          "name": "Nilgiri (Project 17A) (IND-FFG-1)",
+          "side": "RED",
+          "type": "FFG",
+          "size_class": null,
+          "position_nmi": {
+            "x": -73.36,
+            "y": -46.2
+          },
+          "course_deg": null,
+          "speed_kts": null,
+          "depth": "SURFACE",
+          "altitude": null,
+          "damage_pts_max": null,
+          "damage_pts_current": null,
+          "speed_max_kts": null,
+          "speed_current_max_kts": null,
+          "emcon": "nach erstem Befehl",
+          "radar_on": null,
+          "sonar_mode": null,
+          "status": "OK",
+          "critical_hits": [],
+          "fire_flooding": [],
+          "weapons": {
+            "_bezeichnung_real": [
+              "BrahMos (VLS)",
+              "Barak-8 (VLS)",
+              "76 mm"
+            ],
+            "_werte": "offen (Vault)"
+          },
+          "sensors": {
+            "_werte": "offen (Vault)"
+          },
+          "fire_control": {
+            "contacts_held": [],
+            "solutions": {}
+          },
+          "battery_charge": null,
+          "notes": "Vault-Treffer 'Nilgiri' in sitrep_66 ist die ALTE Nilgiri-Klasse (UK Leander Broad Beam) — NICHT verwenden"
+        },
+        {
+          "id": "IND-SS-1",
+          "name": "Kalvari (Scorpene, Project 75) (IND-SS-1)",
+          "side": "RED",
+          "type": "SS",
+          "size_class": null,
+          "position_nmi": {
+            "x": -61.67,
+            "y": -32.68
+          },
+          "course_deg": null,
+          "speed_kts": null,
+          "depth": "SHALLOW (Band nach Befehl)",
+          "altitude": null,
+          "damage_pts_max": null,
+          "damage_pts_current": null,
+          "speed_max_kts": null,
+          "speed_current_max_kts": null,
+          "emcon": "nach erstem Befehl",
+          "radar_on": null,
+          "sonar_mode": null,
+          "status": "OK",
+          "critical_hits": [],
+          "fire_flooding": [],
+          "weapons": {
+            "_bezeichnung_real": [
+              "SM39 Exocet",
+              "Varunastra/SUT-Nachfolger 533 mm (Bestueckung offen)"
+            ],
+            "_werte": "offen (Vault)"
+          },
+          "sensors": {
+            "_werte": "offen (Vault)"
+          },
+          "fire_control": {
+            "contacts_held": [],
+            "solutions": {}
+          },
+          "battery_charge": "offen (Vault)",
+          "notes": ""
+        },
+        {
+          "id": "IND-AIR-MIG29K",
+          "name": "16 × MiG-29K",
+          "side": "RED",
+          "type": "AIR",
+          "size_class": null,
+          "position_nmi": {
+            "x": -70.86,
+            "y": -41.87
+          },
+          "altitude": null,
+          "status": "AM BODEN/AN DECK, BEREIT",
+          "notes": "Typ Vorschlag [S]; Alternative Rafale M (Vault: 'Rafale M', Buch offen) — Indien bestellte 26 Rafale M 2025, Zulauf vor 2031 moeglich, nicht belegt"
+        },
+        {
+          "id": "IND-AMPH-1",
+          "name": "amphibischer Verband",
+          "side": "RED",
+          "type": "LAND",
+          "position_nmi": {
+            "x": -70.86,
+            "y": -41.87
+          },
+          "status": "eingeschifft IND-CV-1 (Transportraum offen)",
+          "notes": "Stufe 2 (Landung) nach Camberley; in Stufe 1 nur Ziel/Ladung bzw. Küstenfeuer nach land-forces-naval-harpoon"
+        }
+      ]
+    },
+    "kontakte": [],
+    "marker": {
+      "missiles_in_flight": [],
+      "torpedoes_in_flight": [],
+      "chaff_clouds": [],
+      "minefields": [],
+      "sonobuoy_fields": []
+    },
+    "ziele": [
+      {
+        "id": "ZIEL-TWN-N",
+        "bezeichnung": "Landungskopf TW-N bilden und halten (Taipeh, Keelung, Taoyuan)",
+        "art": "Landeabschnitt",
+        "position_nmi": {
+          "x": 45.39,
+          "y": 4.79
+        },
+        "bekannt_fuer": [
+          "CHN",
+          "IND"
+        ]
+      }
+    ],
+    "karte": {
+      "quelle": "karte_ka01/seekarte_ZI-2031-01.json"
+    },
+    "anforderungen_zulassung": {
+      "zugelassen": false
+    }
+  }
+}

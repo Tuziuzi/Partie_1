@@ -1,0 +1,645 @@
+{
+ "gegenwerk": {
+  "art": "ki_briefing",
+  "modul": "GG-01",
+  "seite": "TWN",
+  "lager": "TAIWAN",
+  "spiel": "harpoon",
+  "zug": 1,
+  "hinweis": "Isolierte KI-Entscheidung nach GG-01 (regeln.md §1–§3): nur dieses Briefing und das Lagepaket; kein Zugriff auf andere Dateien."
+ },
+ "auftrag": {
+  "absicht": "Nordtaiwan (Taipeh, Keelung, Taoyuan) verteidigen. Eine Landung verhindern oder zerschlagen; die eigenen Kräfte erhalten; die Häfen Keelung und Taipeh offen halten.",
+  "rahmen": "Ihr führt den taiwanischen Verband in der Taiwanstraße und vor Nordtaiwan. Es gibt kein Lager mit anderen Seiten.",
+  "grenzen": "Befehle beschreiben die Handlung, nie das Ergebnis. Ergebnisse würfelt der Excon nach Harpoon V."
+ },
+ "oeffentliche_lage": [
+  "Indien und China haben Taiwan den Krieg erklärt (öffentlicher Akt).",
+  "Über Stärke, Ort und Ziel der gegnerischen Kräfte liegt zu Beginn keine Ortung vor."
+ ],
+ "eigene_kraefte": {
+  "units": [
+   {
+    "id": "TWN-DDG-1",
+    "name": "Kee Lung (ex-US Kidd) (TWN-DDG-1)",
+    "side": "BLUE",
+    "type": "DDG",
+    "size_class": null,
+    "position_nmi": {
+     "x": 71.95,
+     "y": 16.75
+    },
+    "course_deg": null,
+    "speed_kts": null,
+    "depth": "SURFACE",
+    "altitude": null,
+    "damage_pts_max": null,
+    "damage_pts_current": null,
+    "speed_max_kts": null,
+    "speed_current_max_kts": null,
+    "emcon": "nach erstem Befehl",
+    "radar_on": null,
+    "sonar_mode": null,
+    "status": "OK",
+    "critical_hits": [],
+    "fire_flooding": [],
+    "weapons": {
+     "_bezeichnung_real": [
+      "SM-2 Block IIIA",
+      "Harpoon",
+      "127 mm Mk45",
+      "Phalanx"
+     ],
+     "_werte": "offen (Vault)"
+    },
+    "sensors": {
+     "_werte": "offen (Vault)"
+    },
+    "fire_control": {
+     "contacts_held": [],
+     "solutions": {}
+    },
+    "battery_charge": null,
+    "notes": ""
+   },
+   {
+    "id": "TWN-DDG-2",
+    "name": "Kee Lung (ex-US Kidd) (TWN-DDG-2)",
+    "side": "BLUE",
+    "type": "DDG",
+    "size_class": null,
+    "position_nmi": {
+     "x": 75.22,
+     "y": 13.16
+    },
+    "course_deg": null,
+    "speed_kts": null,
+    "depth": "SURFACE",
+    "altitude": null,
+    "damage_pts_max": null,
+    "damage_pts_current": null,
+    "speed_max_kts": null,
+    "speed_current_max_kts": null,
+    "emcon": "nach erstem Befehl",
+    "radar_on": null,
+    "sonar_mode": null,
+    "status": "OK",
+    "critical_hits": [],
+    "fire_flooding": [],
+    "weapons": {
+     "_bezeichnung_real": [
+      "wie TWN-DDG-1"
+     ],
+     "_werte": "offen (Vault)"
+    },
+    "sensors": {
+     "_werte": "offen (Vault)"
+    },
+    "fire_control": {
+     "contacts_held": [],
+     "solutions": {}
+    },
+    "battery_charge": null,
+    "notes": ""
+   },
+   {
+    "id": "TWN-FFG-1",
+    "name": "Cheng Kung (Kuang Hua I, Perry-Bau) (TWN-FFG-1)",
+    "side": "BLUE",
+    "type": "FFG",
+    "size_class": null,
+    "position_nmi": {
+     "x": 38.16,
+     "y": 16.75
+    },
+    "course_deg": null,
+    "speed_kts": null,
+    "depth": "SURFACE",
+    "altitude": null,
+    "damage_pts_max": null,
+    "damage_pts_current": null,
+    "speed_max_kts": null,
+    "speed_current_max_kts": null,
+    "emcon": "nach erstem Befehl",
+    "radar_on": null,
+    "sonar_mode": null,
+    "status": "OK",
+    "critical_hits": [],
+    "fire_flooding": [],
+    "weapons": {
+     "_bezeichnung_real": [
+      "SM-1MR",
+      "Hsiung Feng II",
+      "Hsiung Feng III",
+      "76 mm",
+      "Phalanx"
+     ],
+     "_werte": "offen (Vault)"
+    },
+    "sensors": {
+     "_werte": "offen (Vault)"
+    },
+    "fire_control": {
+     "contacts_held": [],
+     "solutions": {}
+    },
+    "battery_charge": null,
+    "notes": ""
+   },
+   {
+    "id": "TWN-FFG-2",
+    "name": "Cheng Kung (Kuang Hua I, Perry-Bau) (TWN-FFG-2)",
+    "side": "BLUE",
+    "type": "FFG",
+    "size_class": null,
+    "position_nmi": {
+     "x": 33.8,
+     "y": 14.36
+    },
+    "course_deg": null,
+    "speed_kts": null,
+    "depth": "SURFACE",
+    "altitude": null,
+    "damage_pts_max": null,
+    "damage_pts_current": null,
+    "speed_max_kts": null,
+    "speed_current_max_kts": null,
+    "emcon": "nach erstem Befehl",
+    "radar_on": null,
+    "sonar_mode": null,
+    "status": "OK",
+    "critical_hits": [],
+    "fire_flooding": [],
+    "weapons": {
+     "_bezeichnung_real": [
+      "wie TWN-FFG-1"
+     ],
+     "_werte": "offen (Vault)"
+    },
+    "sensors": {
+     "_werte": "offen (Vault)"
+    },
+    "fire_control": {
+     "contacts_held": [],
+     "solutions": {}
+    },
+    "battery_charge": null,
+    "notes": ""
+   },
+   {
+    "id": "TWN-FF-1",
+    "name": "Kang Ding (La Fayette) (TWN-FF-1)",
+    "side": "BLUE",
+    "type": "FF",
+    "size_class": null,
+    "position_nmi": {
+     "x": 11.99,
+     "y": -1.2
+    },
+    "course_deg": null,
+    "speed_kts": null,
+    "depth": "SURFACE",
+    "altitude": null,
+    "damage_pts_max": null,
+    "damage_pts_current": null,
+    "speed_max_kts": null,
+    "speed_current_max_kts": null,
+    "emcon": "nach erstem Befehl",
+    "radar_on": null,
+    "sonar_mode": null,
+    "status": "OK",
+    "critical_hits": [],
+    "fire_flooding": [],
+    "weapons": {
+     "_bezeichnung_real": [
+      "Hsiung Feng II",
+      "Sea Chaparral bzw. Nachfolger (Stand offen)",
+      "76 mm",
+      "Phalanx"
+     ],
+     "_werte": "offen (Vault)"
+    },
+    "sensors": {
+     "_werte": "offen (Vault)"
+    },
+    "fire_control": {
+     "contacts_held": [],
+     "solutions": {}
+    },
+    "battery_charge": null,
+    "notes": ""
+   },
+   {
+    "id": "TWN-FF-2",
+    "name": "Kang Ding (La Fayette) (TWN-FF-2)",
+    "side": "BLUE",
+    "type": "FF",
+    "size_class": null,
+    "position_nmi": {
+     "x": 9.81,
+     "y": -4.79
+    },
+    "course_deg": null,
+    "speed_kts": null,
+    "depth": "SURFACE",
+    "altitude": null,
+    "damage_pts_max": null,
+    "damage_pts_current": null,
+    "speed_max_kts": null,
+    "speed_current_max_kts": null,
+    "emcon": "nach erstem Befehl",
+    "radar_on": null,
+    "sonar_mode": null,
+    "status": "OK",
+    "critical_hits": [],
+    "fire_flooding": [],
+    "weapons": {
+     "_bezeichnung_real": [
+      "wie TWN-FF-1"
+     ],
+     "_werte": "offen (Vault)"
+    },
+    "sensors": {
+     "_werte": "offen (Vault)"
+    },
+    "fire_control": {
+     "contacts_held": [],
+     "solutions": {}
+    },
+    "battery_charge": null,
+    "notes": ""
+   },
+   {
+    "id": "TWN-SS-1",
+    "name": "Hai Kun (Narwhal) (TWN-SS-1)",
+    "side": "BLUE",
+    "type": "SS",
+    "size_class": null,
+    "position_nmi": {
+     "x": -2.73,
+     "y": 5.98
+    },
+    "course_deg": null,
+    "speed_kts": null,
+    "depth": "SHALLOW (Band nach Befehl)",
+    "altitude": null,
+    "damage_pts_max": null,
+    "damage_pts_current": null,
+    "speed_max_kts": null,
+    "speed_current_max_kts": null,
+    "emcon": "nach erstem Befehl",
+    "radar_on": null,
+    "sonar_mode": null,
+    "status": "OK",
+    "critical_hits": [],
+    "fire_flooding": [],
+    "weapons": {
+     "_bezeichnung_real": [
+      "Mk48 Mod 6AT"
+     ],
+     "_werte": "offen (Vault)"
+    },
+    "sensors": {
+     "_werte": "offen (Vault)"
+    },
+    "fire_control": {
+     "contacts_held": [],
+     "solutions": {}
+    },
+    "battery_charge": "offen (Vault)",
+    "notes": ""
+   },
+   {
+    "id": "TWN-SS-2",
+    "name": "Hai Lung (Zwaardvis-Bau) (TWN-SS-2)",
+    "side": "BLUE",
+    "type": "SS",
+    "size_class": null,
+    "position_nmi": {
+     "x": 40.88,
+     "y": 28.71
+    },
+    "course_deg": null,
+    "speed_kts": null,
+    "depth": "SHALLOW (Band nach Befehl)",
+    "altitude": null,
+    "damage_pts_max": null,
+    "damage_pts_current": null,
+    "speed_max_kts": null,
+    "speed_current_max_kts": null,
+    "emcon": "nach erstem Befehl",
+    "radar_on": null,
+    "sonar_mode": null,
+    "status": "OK",
+    "critical_hits": [],
+    "fire_flooding": [],
+    "weapons": {
+     "_bezeichnung_real": [
+      "SUT Mod 2",
+      "UGM-84L Harpoon (Stand offen)"
+     ],
+     "_werte": "offen (Vault)"
+    },
+    "sensors": {
+     "_werte": "offen (Vault)"
+    },
+    "fire_control": {
+     "contacts_held": [],
+     "solutions": {}
+    },
+    "battery_charge": "offen (Vault)",
+    "notes": ""
+   },
+   {
+    "id": "TWN-AIR-F16V",
+    "name": "16 × F-16V (F-16A/B Block 20, Kampfwertsteigerung)",
+    "side": "BLUE",
+    "type": "AIR",
+    "size_class": null,
+    "position_nmi": {
+     "x": 55.59,
+     "y": -58.39
+    },
+    "altitude": null,
+    "status": "AM BODEN/AN DECK, BEREIT",
+    "notes": "Mischung proportional QT-3 (140:54:127) [S]"
+   },
+   {
+    "id": "TWN-AIR-M2000",
+    "name": "6 × Mirage 2000-5Ei/Di",
+    "side": "BLUE",
+    "type": "AIR",
+    "size_class": null,
+    "position_nmi": {
+     "x": 18.72,
+     "y": -10.84
+    },
+    "altitude": null,
+    "status": "AM BODEN/AN DECK, BEREIT",
+    "notes": "wie oben [S]"
+   },
+   {
+    "id": "TWN-AIR-FCK1",
+    "name": "14 × F-CK-1C/D Ching-Kuo",
+    "side": "BLUE",
+    "type": "AIR",
+    "size_class": null,
+    "position_nmi": {
+     "x": 2.61,
+     "y": -50.05
+    },
+    "altitude": null,
+    "status": "AM BODEN/AN DECK, BEREIT",
+    "notes": "wie oben [S]"
+   },
+   {
+    "id": "TWN-HEL-AH64",
+    "name": "8 × AH-64E Sky Eagle",
+    "side": "BLUE",
+    "type": "HELO",
+    "size_class": null,
+    "position_nmi": {
+     "x": 34.59,
+     "y": 4.74
+    },
+    "altitude": null,
+    "status": "AM BODEN/AN DECK, BEREIT",
+    "notes": ""
+   },
+   {
+    "id": "TWN-BDE-1",
+    "name": "Kuestenverteidigungsbrigade",
+    "side": "BLUE",
+    "type": "LAND",
+    "position_nmi": {
+     "x": 38.16,
+     "y": 2.39
+    },
+    "status": "in Stellung Nordtaiwan [S]",
+    "notes": "Stufe 2 (Landung) nach Camberley; in Stufe 1 nur Ziel/Ladung bzw. Küstenfeuer nach land-forces-naval-harpoon"
+   }
+  ]
+ },
+ "eigene_kontakte": [],
+ "eigene_ziele": [
+  {
+   "id": "ZIEL-TWN-VERT",
+   "bezeichnung": "Nordtaiwan verteidigen, Landung verhindern",
+   "art": "Verteidigung",
+   "position_nmi": {
+    "x": 52.57,
+    "y": 2.02
+   },
+   "bekannt_fuer": [
+    "TWN"
+   ]
+  }
+ ],
+ "zeit_und_umwelt": {
+  "spielzeit": "0400 Ortszeit (UTC+8)",
+  "zugart": "INTERMEDIATE",
+  "environment": {
+   "sea_state": null,
+   "visibility_pct": null,
+   "time_of_day": "NIGHT",
+   "moon_phase": "QUARTER",
+   "layer_depth": null,
+   "duct": null,
+   "rain": null,
+   "water_depth_m": 67,
+   "wind_speed_kts": null,
+   "wind_dir_deg": null,
+   "biologics": null,
+   "shipping_traffic": null,
+   "_offen": "None = RULES-GAP/Tisch (szenario.umwelt); duct = Wurf beim Start"
+  },
+  "sonne": {
+   "sonnenaufgang": "0532",
+   "sonnenuntergang": "1816",
+   "nautische_daemmerung_beginn": "0442",
+   "nautische_daemmerung_ende": "1906"
+  },
+  "offen": "Seegang, Sicht, Wind, Schicht setzt der Tisch vor Zug 1; Oberflächenduct wird gegebenenfalls beim Start gewürfelt."
+ },
+ "karte": {
+  "seekarte": "KA-01 Taiwanstraße, Felder 10 × 10 nm, Bezeichnung »Feld dddd« (Spalte West→Ost, Zeile Süd→Nord, SW 1010)",
+  "zentrum_lat_lon": [
+   25.0,
+   120.6
+  ],
+  "orte_oeffentlich": {
+   "KEELUNG": {
+    "name": "Hafen Keelung",
+    "lat": 25.1462479,
+    "lon": 121.7556113,
+    "x_nm": 62.99,
+    "y_nm": 8.75,
+    "feld": "2620",
+    "quelle": "Nominatim »Keelung Port«"
+   },
+   "TAIPEIPORT": {
+    "name": "Hafen Taipeh (Bali, Tamsui-Mündung)",
+    "lat": 25.1533133,
+    "lon": 121.3916497,
+    "x_nm": 43.15,
+    "y_nm": 9.17,
+    "feld": "2420",
+    "quelle": "Nominatim »Port of Taipei«"
+   },
+   "TAMSUI": {
+    "name": "Tamsui",
+    "lat": 25.1813044,
+    "lon": 121.4531477,
+    "x_nm": 46.5,
+    "y_nm": 10.84,
+    "feld": "2421",
+    "quelle": "Nominatim"
+   },
+   "TAOYUAN": {
+    "name": "Taoyuan (Flughafen)",
+    "lat": 25.0793174,
+    "lon": 121.2345977,
+    "x_nm": 34.59,
+    "y_nm": 4.74,
+    "feld": "2320",
+    "quelle": "Nominatim; Luftwaffenteil Taoyuan liegt benachbart [Näherung]"
+   },
+   "GUANYIN": {
+    "name": "Küste Guanyin (Taoyuan)",
+    "lat": 25.036385,
+    "lon": 121.082255,
+    "x_nm": 26.29,
+    "y_nm": 2.18,
+    "feld": "2220",
+    "quelle": "Nominatim (Bezirksmitte)"
+   },
+   "TAIPEI": {
+    "name": "Taipeh",
+    "lat": 25.0338352,
+    "lon": 121.5644995,
+    "x_nm": 52.57,
+    "y_nm": 2.02,
+    "feld": "2520",
+    "quelle": "Nominatim »Taipei 101«"
+   },
+   "LINKOU": {
+    "name": "Linkou-Plateau",
+    "lat": 25.0775308,
+    "lon": 121.3916021,
+    "x_nm": 43.15,
+    "y_nm": 4.64,
+    "feld": "2420",
+    "quelle": "Nominatim"
+   },
+   "FUGUI": {
+    "name": "Kap Fugui",
+    "lat": 25.2960798,
+    "lon": 121.5368819,
+    "x_nm": 51.07,
+    "y_nm": 17.71,
+    "feld": "2521",
+    "quelle": "Nominatim"
+   },
+   "SANTIAGO": {
+    "name": "Kap Santiago (Sandiao)",
+    "lat": 25.0104067,
+    "lon": 122.0023844,
+    "x_nm": 76.44,
+    "y_nm": 0.62,
+    "feld": "2720",
+    "quelle": "Nominatim"
+   },
+   "HSINCHU": {
+    "name": "Flugplatz Hsinchu",
+    "lat": 24.8187239,
+    "lon": 120.9434336,
+    "x_nm": 18.72,
+    "y_nm": -10.84,
+    "feld": "2118",
+    "quelle": "Nominatim"
+   },
+   "TAICHUNG": {
+    "name": "Raum Taichung (Ching Chuan Kang)",
+    "lat": 24.163162,
+    "lon": 120.6478282,
+    "x_nm": 2.61,
+    "y_nm": -50.05,
+    "feld": "2014",
+    "quelle": "Nominatim Stadtmitte [Näherung]"
+   },
+   "HUALIEN": {
+    "name": "Flugplatz Hualien",
+    "lat": 24.02371,
+    "lon": 121.6199192,
+    "x_nm": 55.59,
+    "y_nm": -58.39,
+    "feld": "2514",
+    "quelle": "Nominatim"
+   },
+   "SUAO": {
+    "name": "Su-ao",
+    "lat": 24.5946244,
+    "lon": 121.8426533,
+    "x_nm": 67.74,
+    "y_nm": -24.25,
+    "feld": "2617",
+    "quelle": "Nominatim"
+   },
+   "PINGTAN": {
+    "name": "Pingtan",
+    "lat": 25.5016433,
+    "lon": 119.7863991,
+    "x_nm": -44.35,
+    "y_nm": 30.0,
+    "feld": "1523",
+    "quelle": "Nominatim"
+   },
+   "FUZHOU": {
+    "name": "Raum Fuzhou (Flugplätze Fujian)",
+    "lat": 26.0774954,
+    "lon": 119.2918215,
+    "x_nm": -71.31,
+    "y_nm": 64.45,
+    "feld": "1226",
+    "quelle": "Nominatim Stadtmitte [Näherung]"
+   },
+   "NANGAN": {
+    "name": "Matsu (Nangan, TWN)",
+    "lat": 26.1530833,
+    "lon": 119.9386274,
+    "x_nm": -36.05,
+    "y_nm": 68.97,
+    "feld": "1626",
+    "quelle": "Nominatim"
+   },
+   "MAGONG": {
+    "name": "Penghu (Magong, TWN)",
+    "lat": 23.5663766,
+    "lon": 119.5784885,
+    "x_nm": -55.68,
+    "y_nm": -85.75,
+    "feld": "1411",
+    "quelle": "Nominatim"
+   }
+  }
+ },
+ "anforderungen_zulassung": {
+  "zugelassen": false
+ },
+ "befehlsformat": {
+  "regelort": "harpoon5-game-master references/game-state.md §3; GG-01 Befehlsformat (Zeilen UNIT, FEUERREGEL, SYNCH)",
+  "erster_befehl": [
+   "Kurs/Fahrt/Formation je Einheit",
+   "EMCON je Einheit (Radar an/aus)",
+   "U-Boote: Tiefe, Sonarmodus",
+   "Luftoperationen (Start, Auftrag, Raum als Feld dddd)",
+   "Heer: Stellung/Bereitschaft (Wirkung erst in Stufe 2)"
+  ]
+ },
+ "doktrin": {
+  "vorschlag": "seekrieg_vorsichtig",
+  "marke": "[S] Wahl des Excon vor dem ersten Paket; Varianz wird erst mit dem Partieseed gewürfelt (GG-01 §7)"
+ },
+ "harpoon_werte": "Größenklasse, DP, Fahrt, Sensor- und Waffenwerte der eigenen Einheiten sind noch offen und werden vor Zug 1 nachgetragen (Vault).",
+ "ablauf": "Excon: gg01.py paket (mit Seed, Doktrin, Regelauszug) → Subagent gegenwerk-gegner → gg01.py pruefe-befehle. Dieses Briefing ist die Lagegrundlage des ersten Pakets."
+}

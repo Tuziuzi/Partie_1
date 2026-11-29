@@ -1,6 +1,6 @@
 {
  "_blatt": "Spielstand des Excon ZI-2031-01 — NUR SPIELLEITUNG. Format harpoon5-game-master:references/game-state.md §1/§2, Zusatzfelder §5 (GG-01). Keine Würfe bis zum ersten Befehl.",
- "scenario": "ZI-2031-01 Taiwanstraße / Landung TW-N",
+ "scenario": "ZI-2031-01 Taiwanstraße",
  "turn_type": "INTERMEDIATE",
  "turn_number": 0,
  "game_time": "0400",
@@ -1667,7 +1667,7 @@
      "y": 2.39
     },
     "feld": "2320",
-    "status": "in Stellung TW-N [S]",
+    "status": "in Stellung Nordtaiwan [S]",
     "herkunft": "Muster: Kuestenverteidigung Nordtaiwan (6. Armeekorps), Guete C",
     "gerät_real": [
      "M1A2T (Zulauf 2024-2026) — Typzuordnung Vorschlag [S]",

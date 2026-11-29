@@ -1,0 +1,3 @@
+SCENARIO: ZI-2031-01
+FORCES:
+  REQUESTS: not allowed

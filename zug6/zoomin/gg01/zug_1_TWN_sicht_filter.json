@@ -1,0 +1,21 @@
+{
+  "_hinweis": "Filterliste der Seite für KA-01 karte seite (references/regeln.md §14): nur für den Excon; wahre Kennungen des Vollblatts mit dem Stand, den die Seite kennt.",
+  "gegenwerk": {
+    "art": "filterliste",
+    "modul": "GG-01",
+    "fassung": "1.5",
+    "spiel": "harpoon",
+    "seite": "TWN",
+    "lager": "TAIWAN",
+    "zug": 1,
+    "sicht_sha256": "1c0cc579b74d47f383b2279e06bd8b9827579ef1895ed28e6f1845a686fdfc86",
+    "regelref": "references/regeln.md §14",
+    "sicht": "zug_1_TWN_sicht.json"
+  },
+  "bekannt": [],
+  "vermutet": [],
+  "veraltet": [],
+  "eigen": [],
+  "stand": {},
+  "gelaende_unbekannt": []
+}

@@ -1,0 +1,621 @@
+{
+  "gegenwerk": {
+    "art": "sicht",
+    "modul": "GG-01",
+    "fassung": "1.5",
+    "spiel": "harpoon",
+    "seite": "CHN",
+    "zug": 1,
+    "lager": "ANGREIFER",
+    "verbuendete": [
+      "IND"
+    ],
+    "gegner": [
+      "TWN"
+    ],
+    "hinweis": "Seitensicht: nur, was diese Seite weiß. Erzeugt von GG-01 aus dem Spielstand des Excon (references/regeln.md §4, §14)."
+  },
+  "lage": {
+    "scenario": "ZI-2031-01 Taiwanstraße",
+    "turn_type": "INTERMEDIATE",
+    "turn_number": 0,
+    "game_time": "0400",
+    "environment": {
+      "sea_state": null,
+      "visibility_pct": null,
+      "time_of_day": "NIGHT",
+      "moon_phase": "QUARTER",
+      "layer_depth": null,
+      "duct": null,
+      "rain": null,
+      "water_depth_m": 67,
+      "wind_speed_kts": null,
+      "wind_dir_deg": null,
+      "biologics": null,
+      "shipping_traffic": null,
+      "_offen": "None = RULES-GAP/Tisch (szenario.umwelt); duct = Wurf beim Start"
+    },
+    "eigene_seite": {
+      "units": [
+        {
+          "id": "CHN-DDG-1",
+          "name": "Type 055 [Renhai] (CHN-DDG-1)",
+          "side": "RED",
+          "type": "DDG",
+          "size_class": null,
+          "position_nmi": {
+            "x": -29.98,
+            "y": 26.92
+          },
+          "course_deg": null,
+          "speed_kts": null,
+          "depth": "SURFACE",
+          "altitude": null,
+          "damage_pts_max": null,
+          "damage_pts_current": null,
+          "speed_max_kts": null,
+          "speed_current_max_kts": null,
+          "emcon": "nach erstem Befehl",
+          "radar_on": null,
+          "sonar_mode": null,
+          "status": "OK",
+          "critical_hits": [],
+          "fire_flooding": [],
+          "weapons": {
+            "_bezeichnung_real": [
+              "HHQ-9B (VLS)",
+              "YJ-18 (VLS)",
+              "YJ-21 (VLS, Zuordnung offen)",
+              "H/PJ-38 130 mm",
+              "HHQ-10",
+              "Type 346B Radar"
+            ],
+            "_werte": "offen (Vault)"
+          },
+          "sensors": {
+            "_werte": "offen (Vault)"
+          },
+          "fire_control": {
+            "contacts_held": [],
+            "solutions": {}
+          },
+          "battery_charge": null,
+          "notes": ""
+        },
+        {
+          "id": "CHN-DDG-2",
+          "name": "Type 052D [Luyang III] (CHN-DDG-2)",
+          "side": "RED",
+          "type": "DDG",
+          "size_class": null,
+          "position_nmi": {
+            "x": -26.52,
+            "y": 28.92
+          },
+          "course_deg": null,
+          "speed_kts": null,
+          "depth": "SURFACE",
+          "altitude": null,
+          "damage_pts_max": null,
+          "damage_pts_current": null,
+          "speed_max_kts": null,
+          "speed_current_max_kts": null,
+          "emcon": "nach erstem Befehl",
+          "radar_on": null,
+          "sonar_mode": null,
+          "status": "OK",
+          "critical_hits": [],
+          "fire_flooding": [],
+          "weapons": {
+            "_bezeichnung_real": [
+              "HHQ-9B (VLS)",
+              "YJ-18 (VLS)",
+              "H/PJ-45 130 mm",
+              "HHQ-10",
+              "Type 346A Radar"
+            ],
+            "_werte": "offen (Vault)"
+          },
+          "sensors": {
+            "_werte": "offen (Vault)"
+          },
+          "fire_control": {
+            "contacts_held": [],
+            "solutions": {}
+          },
+          "battery_charge": null,
+          "notes": ""
+        },
+        {
+          "id": "CHN-DDG-3",
+          "name": "Type 052D [Luyang III] (CHN-DDG-3)",
+          "side": "RED",
+          "type": "DDG",
+          "size_class": null,
+          "position_nmi": {
+            "x": -33.44,
+            "y": 24.92
+          },
+          "course_deg": null,
+          "speed_kts": null,
+          "depth": "SURFACE",
+          "altitude": null,
+          "damage_pts_max": null,
+          "damage_pts_current": null,
+          "speed_max_kts": null,
+          "speed_current_max_kts": null,
+          "emcon": "nach erstem Befehl",
+          "radar_on": null,
+          "sonar_mode": null,
+          "status": "OK",
+          "critical_hits": [],
+          "fire_flooding": [],
+          "weapons": {
+            "_bezeichnung_real": [
+              "wie CHN-DDG-2"
+            ],
+            "_werte": "offen (Vault)"
+          },
+          "sensors": {
+            "_werte": "offen (Vault)"
+          },
+          "fire_control": {
+            "contacts_held": [],
+            "solutions": {}
+          },
+          "battery_charge": null,
+          "notes": ""
+        },
+        {
+          "id": "CHN-DDG-4",
+          "name": "Type 052D [Luyang III] (CHN-DDG-4)",
+          "side": "RED",
+          "type": "DDG",
+          "size_class": null,
+          "position_nmi": {
+            "x": -35.79,
+            "y": 26.92
+          },
+          "course_deg": null,
+          "speed_kts": null,
+          "depth": "SURFACE",
+          "altitude": null,
+          "damage_pts_max": null,
+          "damage_pts_current": null,
+          "speed_max_kts": null,
+          "speed_current_max_kts": null,
+          "emcon": "nach erstem Befehl",
+          "radar_on": null,
+          "sonar_mode": null,
+          "status": "OK",
+          "critical_hits": [],
+          "fire_flooding": [],
+          "weapons": {
+            "_bezeichnung_real": [
+              "wie CHN-DDG-2"
+            ],
+            "_werte": "offen (Vault)"
+          },
+          "sensors": {
+            "_werte": "offen (Vault)"
+          },
+          "fire_control": {
+            "contacts_held": [],
+            "solutions": {}
+          },
+          "battery_charge": null,
+          "notes": ""
+        },
+        {
+          "id": "CHN-FFG-1",
+          "name": "Type 054A [Jiangkai II] (CHN-FFG-1)",
+          "side": "RED",
+          "type": "FFG",
+          "size_class": null,
+          "position_nmi": {
+            "x": -41.79,
+            "y": 23.46
+          },
+          "course_deg": null,
+          "speed_kts": null,
+          "depth": "SURFACE",
+          "altitude": null,
+          "damage_pts_max": null,
+          "damage_pts_current": null,
+          "speed_max_kts": null,
+          "speed_current_max_kts": null,
+          "emcon": "nach erstem Befehl",
+          "radar_on": null,
+          "sonar_mode": null,
+          "status": "OK",
+          "critical_hits": [],
+          "fire_flooding": [],
+          "weapons": {
+            "_bezeichnung_real": [
+              "HHQ-16 (VLS)",
+              "YJ-83",
+              "76 mm",
+              "Yu-8 (VLS)"
+            ],
+            "_werte": "offen (Vault)"
+          },
+          "sensors": {
+            "_werte": "offen (Vault)"
+          },
+          "fire_control": {
+            "contacts_held": [],
+            "solutions": {}
+          },
+          "battery_charge": null,
+          "notes": ""
+        },
+        {
+          "id": "CHN-FFG-2",
+          "name": "Type 054A [Jiangkai II] (CHN-FFG-2)",
+          "side": "RED",
+          "type": "FFG",
+          "size_class": null,
+          "position_nmi": {
+            "x": -41.79,
+            "y": 30.38
+          },
+          "course_deg": null,
+          "speed_kts": null,
+          "depth": "SURFACE",
+          "altitude": null,
+          "damage_pts_max": null,
+          "damage_pts_current": null,
+          "speed_max_kts": null,
+          "speed_current_max_kts": null,
+          "emcon": "nach erstem Befehl",
+          "radar_on": null,
+          "sonar_mode": null,
+          "status": "OK",
+          "critical_hits": [],
+          "fire_flooding": [],
+          "weapons": {
+            "_bezeichnung_real": [
+              "wie CHN-FFG-1"
+            ],
+            "_werte": "offen (Vault)"
+          },
+          "sensors": {
+            "_werte": "offen (Vault)"
+          },
+          "fire_control": {
+            "contacts_held": [],
+            "solutions": {}
+          },
+          "battery_charge": null,
+          "notes": ""
+        },
+        {
+          "id": "CHN-LHD-1",
+          "name": "Type 075 [Yushen] (CHN-LHD-1)",
+          "side": "RED",
+          "type": "LHD",
+          "size_class": null,
+          "position_nmi": {
+            "x": -39.79,
+            "y": 28.11
+          },
+          "course_deg": null,
+          "speed_kts": null,
+          "depth": "SURFACE",
+          "altitude": null,
+          "damage_pts_max": null,
+          "damage_pts_current": null,
+          "speed_max_kts": null,
+          "speed_current_max_kts": null,
+          "emcon": "nach erstem Befehl",
+          "radar_on": null,
+          "sonar_mode": null,
+          "status": "OK",
+          "critical_hits": [],
+          "fire_flooding": [],
+          "weapons": {
+            "_bezeichnung_real": [
+              "HHQ-10",
+              "H/PJ-11 30 mm"
+            ],
+            "_werte": "offen (Vault)"
+          },
+          "sensors": {
+            "_werte": "offen (Vault)"
+          },
+          "fire_control": {
+            "contacts_held": [],
+            "solutions": {}
+          },
+          "battery_charge": null,
+          "notes": "amphibisches Grossschiff als 'grosskampfschiff' gezaehlt (LW-01 kennt keine eigene Klasse) [S]"
+        },
+        {
+          "id": "CHN-LPD-1",
+          "name": "Type 071 [Yuzhao] (CHN-LPD-1)",
+          "side": "RED",
+          "type": "LPD",
+          "size_class": null,
+          "position_nmi": {
+            "x": -39.79,
+            "y": 25.72
+          },
+          "course_deg": null,
+          "speed_kts": null,
+          "depth": "SURFACE",
+          "altitude": null,
+          "damage_pts_max": null,
+          "damage_pts_current": null,
+          "speed_max_kts": null,
+          "speed_current_max_kts": null,
+          "emcon": "nach erstem Befehl",
+          "radar_on": null,
+          "sonar_mode": null,
+          "status": "OK",
+          "critical_hits": [],
+          "fire_flooding": [],
+          "weapons": {
+            "_bezeichnung_real": [
+              "76 mm",
+              "AK-630 30 mm"
+            ],
+            "_werte": "offen (Vault)"
+          },
+          "sensors": {
+            "_werte": "offen (Vault)"
+          },
+          "fire_control": {
+            "contacts_held": [],
+            "solutions": {}
+          },
+          "battery_charge": null,
+          "notes": "wie CHN-LHD-1 [S]"
+        },
+        {
+          "id": "CHN-SS-1",
+          "name": "Type 039B [Yuan] (CHN-SS-1)",
+          "side": "RED",
+          "type": "SSP",
+          "size_class": null,
+          "position_nmi": {
+            "x": -17.42,
+            "y": 30.28
+          },
+          "course_deg": null,
+          "speed_kts": null,
+          "depth": "SHALLOW (Band nach Befehl)",
+          "altitude": null,
+          "damage_pts_max": null,
+          "damage_pts_current": null,
+          "speed_max_kts": null,
+          "speed_current_max_kts": null,
+          "emcon": "nach erstem Befehl",
+          "radar_on": null,
+          "sonar_mode": null,
+          "status": "OK",
+          "critical_hits": [],
+          "fire_flooding": [],
+          "weapons": {
+            "_bezeichnung_real": [
+              "Yu-6 533 mm",
+              "YJ-82 (Rohrstart)"
+            ],
+            "_werte": "offen (Vault)"
+          },
+          "sensors": {
+            "_werte": "offen (Vault)"
+          },
+          "fire_control": {
+            "contacts_held": [],
+            "solutions": {}
+          },
+          "battery_charge": "offen (Vault)",
+          "notes": ""
+        },
+        {
+          "id": "CHN-SS-2",
+          "name": "Type 039B [Yuan] (CHN-SS-2)",
+          "side": "RED",
+          "type": "SSP",
+          "size_class": null,
+          "position_nmi": {
+            "x": -33.34,
+            "y": 14.36
+          },
+          "course_deg": null,
+          "speed_kts": null,
+          "depth": "SHALLOW (Band nach Befehl)",
+          "altitude": null,
+          "damage_pts_max": null,
+          "damage_pts_current": null,
+          "speed_max_kts": null,
+          "speed_current_max_kts": null,
+          "emcon": "nach erstem Befehl",
+          "radar_on": null,
+          "sonar_mode": null,
+          "status": "OK",
+          "critical_hits": [],
+          "fire_flooding": [],
+          "weapons": {
+            "_bezeichnung_real": [
+              "wie CHN-SS-1"
+            ],
+            "_werte": "offen (Vault)"
+          },
+          "sensors": {
+            "_werte": "offen (Vault)"
+          },
+          "fire_control": {
+            "contacts_held": [],
+            "solutions": {}
+          },
+          "battery_charge": "offen (Vault)",
+          "notes": ""
+        },
+        {
+          "id": "CHN-SS-3",
+          "name": "Type 039B [Yuan] (CHN-SS-3)",
+          "side": "RED",
+          "type": "SSP",
+          "size_class": null,
+          "position_nmi": {
+            "x": -39.17,
+            "y": 36.11
+          },
+          "course_deg": null,
+          "speed_kts": null,
+          "depth": "SHALLOW (Band nach Befehl)",
+          "altitude": null,
+          "damage_pts_max": null,
+          "damage_pts_current": null,
+          "speed_max_kts": null,
+          "speed_current_max_kts": null,
+          "emcon": "nach erstem Befehl",
+          "radar_on": null,
+          "sonar_mode": null,
+          "status": "OK",
+          "critical_hits": [],
+          "fire_flooding": [],
+          "weapons": {
+            "_bezeichnung_real": [
+              "wie CHN-SS-1"
+            ],
+            "_werte": "offen (Vault)"
+          },
+          "sensors": {
+            "_werte": "offen (Vault)"
+          },
+          "fire_control": {
+            "contacts_held": [],
+            "solutions": {}
+          },
+          "battery_charge": "offen (Vault)",
+          "notes": ""
+        },
+        {
+          "id": "CHN-AIR-J16",
+          "name": "24 × J-16",
+          "side": "RED",
+          "type": "AIR",
+          "size_class": null,
+          "position_nmi": {
+            "x": -71.31,
+            "y": 64.45
+          },
+          "altitude": null,
+          "status": "AM BODEN/AN DECK, BEREIT",
+          "notes": "Typenmischung Vorschlag [S]"
+        },
+        {
+          "id": "CHN-AIR-J10C",
+          "name": "12 × J-10C",
+          "side": "RED",
+          "type": "AIR",
+          "size_class": null,
+          "position_nmi": {
+            "x": -71.31,
+            "y": 64.45
+          },
+          "altitude": null,
+          "status": "AM BODEN/AN DECK, BEREIT",
+          "notes": "Typenmischung Vorschlag [S]"
+        },
+        {
+          "id": "CHN-AIR-J20",
+          "name": "12 × J-20A",
+          "side": "RED",
+          "type": "AIR",
+          "size_class": null,
+          "position_nmi": {
+            "x": -71.31,
+            "y": 64.45
+          },
+          "altitude": null,
+          "status": "AM BODEN/AN DECK, BEREIT",
+          "notes": "Typenmischung Vorschlag [S]"
+        },
+        {
+          "id": "CHN-UAV-GJ2",
+          "name": "24 × GJ-2 (Wing Loong II)",
+          "side": "RED",
+          "type": "AIR",
+          "size_class": null,
+          "position_nmi": {
+            "x": -71.31,
+            "y": 64.45
+          },
+          "altitude": null,
+          "status": "AM BODEN/AN DECK, BEREIT",
+          "notes": "Typ Vorschlag [S]"
+        },
+        {
+          "id": "CHN-HEL-Z10",
+          "name": "12 × Z-10",
+          "side": "RED",
+          "type": "HELO",
+          "size_class": null,
+          "position_nmi": {
+            "x": -39.79,
+            "y": 28.11
+          },
+          "altitude": null,
+          "status": "AM BODEN/AN DECK, BEREIT",
+          "notes": "Typ Vorschlag [S]"
+        },
+        {
+          "id": "CHN-BDE-1",
+          "name": "amphibische kombinierte Brigade",
+          "side": "RED",
+          "type": "LAND",
+          "position_nmi": {
+            "x": -39.79,
+            "y": 28.11
+          },
+          "status": "eingeschifft CHN-LHD-1 (Transportraum offen)",
+          "notes": "Stufe 2 (Landung) nach Camberley; in Stufe 1 nur Ziel/Ladung bzw. Küstenfeuer nach land-forces-naval-harpoon"
+        },
+        {
+          "id": "CHN-BDE-2",
+          "name": "amphibische kombinierte Brigade",
+          "side": "RED",
+          "type": "LAND",
+          "position_nmi": {
+            "x": -39.79,
+            "y": 25.72
+          },
+          "status": "eingeschifft CHN-LPD-1 (Transportraum offen)",
+          "notes": "Stufe 2 (Landung) nach Camberley; in Stufe 1 nur Ziel/Ladung bzw. Küstenfeuer nach land-forces-naval-harpoon"
+        }
+      ]
+    },
+    "kontakte": [],
+    "marker": {
+      "missiles_in_flight": [],
+      "torpedoes_in_flight": [],
+      "chaff_clouds": [],
+      "minefields": [],
+      "sonobuoy_fields": []
+    },
+    "ziele": [
+      {
+        "id": "ZIEL-TWN-N",
+        "bezeichnung": "Landungskopf TW-N bilden und halten (Taipeh, Keelung, Taoyuan)",
+        "art": "Landeabschnitt",
+        "position_nmi": {
+          "x": 45.39,
+          "y": 4.79
+        },
+        "bekannt_fuer": [
+          "CHN",
+          "IND"
+        ]
+      }
+    ],
+    "karte": {
+      "quelle": "karte_ka01/seekarte_ZI-2031-01.json"
+    },
+    "anforderungen_zulassung": {
+      "zugelassen": false
+    }
+  }
+}

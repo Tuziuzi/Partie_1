@@ -204,7 +204,7 @@ def land_unit(e, seite, block, host_or_ll):
         lage = f"eingeschifft {host_or_ll} (Transportraum offen)"
     else:
         x, y = xy(*host_or_ll)
-        lage = "in Stellung TW-N [S]"
+        lage = "in Stellung Nordtaiwan [S]"
     u = {"id": e["id"], "name": e["typ"], "side": block.upper(), "seite": seite, "type": "LAND",
          "position_nmi": {"x": x, "y": y}, "feld": feld(x, y), "status": lage, "herkunft": e["herkunft"],
          "gerät_real": e["gerät_real"], "notes": "Stufe 2 (Landung) nach Camberley; in Stufe 1 nur Ziel/Ladung bzw. Küstenfeuer nach land-forces-naval-harpoon"}
@@ -362,7 +362,7 @@ UMWELT_STATE = {"sea_state": None, "visibility_pct": None, "time_of_day": "NIGHT
 
 STATE = {
     "_blatt": "Spielstand des Excon ZI-2031-01 — NUR SPIELLEITUNG. Format harpoon5-game-master:references/game-state.md §1/§2, Zusatzfelder §5 (GG-01). Keine Würfe bis zum ersten Befehl.",
-    "scenario": "ZI-2031-01 Taiwanstraße / Landung TW-N", "turn_type": "INTERMEDIATE", "turn_number": 0,
+    "scenario": "ZI-2031-01 Taiwanstraße", "turn_type": "INTERMEDIATE", "turn_number": 0,
     "game_time": START_LOKAL, "environment": UMWELT_STATE,
     "seiten": SEITEN, "lager": LAGER, "ziele": ZIELE,
     "red": {"units": RED, "contacts": [], "anforderungen": []},

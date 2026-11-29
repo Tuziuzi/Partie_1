@@ -1,0 +1,109 @@
+{
+  "gegenwerk": {
+    "art": "sicht_protokoll",
+    "modul": "GG-01",
+    "fassung": "1.5",
+    "spiel": "harpoon",
+    "seite": "CHN",
+    "zug": 1,
+    "regelref": "references/regeln.md §4, §14",
+    "spielstand_sha256": "b0a8c8113ae3cfd4f4a67bb27346158a11c9c53fb9c27ecb51c8cd4f96b5fb6c",
+    "sitrep": null,
+    "kette": null,
+    "wissen": null,
+    "kontext": {
+      "lager": "ANGREIFER",
+      "verbuendete": [
+        "IND"
+      ],
+      "gegner": [
+        "TWN"
+      ],
+      "einheiten_geteilt": false
+    },
+    "sicht_sha256": "893e0bbd28cdda9eb541fc71815f1f17e2a0e2938cde9ec35750e0fb240f0358",
+    "gestrichen": {
+      "andere_seite_im_block": 6,
+      "excon_lagewissen": 2,
+      "fremde_einheiten_ungesichtet": 19,
+      "fremde_seite": 1,
+      "gm_liste": 3,
+      "nicht_in_allowlist": 150,
+      "unbekannte_ziele": 1
+    },
+    "gestrichen_summe": 182,
+    "warnungen": [],
+    "sperrliste": [
+      "14 × F-CK-1C/D Ching-Kuo",
+      "16 × F-16V (F-16A/B Block 20, Kampfwertsteigerung)",
+      "16 × MiG-29K",
+      "6 × Mirage 2000-5Ei/Di",
+      "8 × AH-64E Sky Eagle",
+      "Cheng Kung (Kuang Hua I, Perry-Bau) (TWN-FFG-1)",
+      "Cheng Kung (Kuang Hua I, Perry-Bau) (TWN-FFG-2)",
+      "Hai Kun (Narwhal) (TWN-SS-1)",
+      "Hai Lung (Zwaardvis-Bau) (TWN-SS-2)",
+      "IND-AIR-MIG29K",
+      "IND-AMPH-1",
+      "IND-CV-1",
+      "IND-DDG-1",
+      "IND-FFG-1",
+      "IND-SS-1",
+      "Kalvari (Scorpene, Project 75) (IND-SS-1)",
+      "Kang Ding (La Fayette) (TWN-FF-1)",
+      "Kang Ding (La Fayette) (TWN-FF-2)",
+      "Kee Lung (ex-US Kidd) (TWN-DDG-1)",
+      "Kee Lung (ex-US Kidd) (TWN-DDG-2)",
+      "Kuestenverteidigungsbrigade",
+      "Nilgiri (Project 17A) (IND-FFG-1)",
+      "TWN-AIR-F16V",
+      "TWN-AIR-FCK1",
+      "TWN-AIR-M2000",
+      "TWN-BDE-1",
+      "TWN-DDG-1",
+      "TWN-DDG-2",
+      "TWN-FF-1",
+      "TWN-FF-2",
+      "TWN-FFG-1",
+      "TWN-FFG-2",
+      "TWN-HEL-AH64",
+      "TWN-SS-1",
+      "TWN-SS-2",
+      "Vikrant (IAC-1, Indigenous Aircraft Carrier) (IND-CV-1)",
+      "Visakhapatnam (Project 15B) (IND-DDG-1)",
+      "ZIEL-TWN-VERT",
+      "amphibischer Verband"
+    ],
+    "struktur_sperre": [],
+    "filterliste": {
+      "_hinweis": "Filterliste der Seite für KA-01 karte seite (references/regeln.md §14): nur für den Excon; wahre Kennungen des Vollblatts mit dem Stand, den die Seite kennt.",
+      "gegenwerk": {
+        "art": "filterliste",
+        "modul": "GG-01",
+        "fassung": "1.5",
+        "spiel": "harpoon",
+        "seite": "CHN",
+        "lager": "ANGREIFER",
+        "zug": 1,
+        "sicht_sha256": "893e0bbd28cdda9eb541fc71815f1f17e2a0e2938cde9ec35750e0fb240f0358",
+        "regelref": "references/regeln.md §14",
+        "sicht": "zug_1_CHN_sicht.json"
+      },
+      "bekannt": [],
+      "vermutet": [],
+      "veraltet": [],
+      "eigen": [],
+      "stand": {},
+      "gelaende_unbekannt": []
+    },
+    "hinweis": "Nur für den Excon. Die Zählung nennt verdeckte Mengen und gehört nicht in den Chat (work/offene_fragen.md OF-GG-03).",
+    "alle_bauten": false,
+    "open_info": null,
+    "allgemeinwoerter": [],
+    "kennung_praefix": {},
+    "ssr": {
+      "datei": "quickstart.txt",
+      "sha256": "87331165c55081e1171fce95c7d9615c6a53dded2069ee536e45a259694b564c"
+    }
+  }
+}
