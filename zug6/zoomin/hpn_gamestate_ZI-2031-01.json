@@ -1,9 +1,9 @@
 {
- "_blatt": "Spielstand des Excon ZI-2031-01 — NUR SPIELLEITUNG. Format harpoon5-game-master:references/game-state.md §1/§2, Zusatzfelder §5 (GG-01). Keine Würfe bis zum ersten Befehl. — Stand nach Harpoon-Zug 1 (0430), wertefrei; Werte und Wurfprotokoll nur in vault/.",
+ "_blatt": "Spielstand des Excon ZI-2031-01 — NUR SPIELLEITUNG. Format harpoon5-game-master:references/game-state.md §1/§2, Zusatzfelder §5 (GG-01). Keine Würfe bis zum ersten Befehl. — Stand nach Harpoon-Zug 4 (0439), wertefrei; Werte und Wurfprotokoll nur in vault/.",
  "scenario": "ZI-2031-01 Taiwanstraße",
- "turn_type": "TACTICAL (ab 0430, Kontakt in der Ortungsphase Zug 1 — SKILL.md §3.1 Nr. 3, §3.3)",
- "turn_number": 1,
- "game_time": "0430",
+ "turn_type": "TACTICAL (3-min-Züge seit 0430)",
+ "turn_number": 4,
+ "game_time": "0439",
  "environment": {
   "sea_state": 3,
   "visibility_pct": 80,
@@ -108,12 +108,12 @@
     "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
-     "x": -31.83,
-     "y": 19.65
+     "x": -32.39,
+     "y": 17.08
     },
     "feld": "1621",
-    "course_deg": 194,
-    "speed_kts": 15,
+    "course_deg": 192,
+    "speed_kts": 18,
     "depth": "SURFACE",
     "altitude": null,
     "damage_pts_max": null,
@@ -169,12 +169,12 @@
     "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
-     "x": -28.37,
-     "y": 21.65
+     "x": -28.93,
+     "y": 19.08
     },
-    "feld": "1722",
-    "course_deg": 194,
-    "speed_kts": 15,
+    "feld": "1721",
+    "course_deg": 192,
+    "speed_kts": 18,
     "depth": "SURFACE",
     "altitude": null,
     "damage_pts_max": null,
@@ -230,12 +230,12 @@
     "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
-     "x": -35.29,
-     "y": 17.65
+     "x": -35.85,
+     "y": 15.08
     },
     "feld": "1621",
-    "course_deg": 194,
-    "speed_kts": 15,
+    "course_deg": 192,
+    "speed_kts": 18,
     "depth": "SURFACE",
     "altitude": null,
     "damage_pts_max": null,
@@ -287,12 +287,12 @@
     "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
-     "x": -37.64,
-     "y": 19.65
+     "x": -38.2,
+     "y": 17.08
     },
     "feld": "1621",
-    "course_deg": 194,
-    "speed_kts": 15,
+    "course_deg": 192,
+    "speed_kts": 18,
     "depth": "SURFACE",
     "altitude": null,
     "damage_pts_max": null,
@@ -344,12 +344,12 @@
     "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
-     "x": -43.64,
-     "y": 16.19
+     "x": -44.2,
+     "y": 13.62
     },
     "feld": "1521",
-    "course_deg": 194,
-    "speed_kts": 15,
+    "course_deg": 192,
+    "speed_kts": 18,
     "depth": "SURFACE",
     "altitude": null,
     "damage_pts_max": null,
@@ -404,12 +404,12 @@
     "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
-     "x": -43.64,
-     "y": 23.11
+     "x": -44.2,
+     "y": 20.54
     },
     "feld": "1522",
-    "course_deg": 194,
-    "speed_kts": 15,
+    "course_deg": 192,
+    "speed_kts": 18,
     "depth": "SURFACE",
     "altitude": null,
     "damage_pts_max": null,
@@ -461,12 +461,12 @@
     "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
-     "x": -41.64,
-     "y": 20.84
+     "x": -42.2,
+     "y": 18.27
     },
-    "feld": "1522",
-    "course_deg": 194,
-    "speed_kts": 15,
+    "feld": "1521",
+    "course_deg": 192,
+    "speed_kts": 18,
     "depth": "SURFACE",
     "altitude": null,
     "damage_pts_max": null,
@@ -519,12 +519,12 @@
     "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
-     "x": -41.64,
-     "y": 18.45
+     "x": -42.2,
+     "y": 15.88
     },
     "feld": "1521",
-    "course_deg": 194,
-    "speed_kts": 15,
+    "course_deg": 192,
+    "speed_kts": 18,
     "depth": "SURFACE",
     "altitude": null,
     "damage_pts_max": null,
@@ -572,8 +572,8 @@
     "ausfuehrung": "039B [S] — Z6-ZI-01 nennt 2x Type 039A/B; Ausfuehrung bestaetigt der Spieler (Formular Z1v2)",
     "size_class": null,
     "position_nmi": {
-     "x": -15.1,
-     "y": 29.34
+     "x": -14.41,
+     "y": 29.07
     },
     "feld": "1822",
     "course_deg": 112,
@@ -625,8 +625,8 @@
     "ausfuehrung": "039B [S] wie CHN-SS-1",
     "size_class": null,
     "position_nmi": {
-     "x": -30.86,
-     "y": 14.06
+     "x": -30.11,
+     "y": 13.97
     },
     "feld": "1621",
     "course_deg": 97,
@@ -677,8 +677,8 @@
     "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
-     "x": -36.83,
-     "y": 35.24
+     "x": -36.14,
+     "y": 34.97
     },
     "feld": "1623",
     "course_deg": 110,
@@ -734,7 +734,7 @@
     },
     "feld": "1226",
     "altitude": null,
-    "status": "AM BODEN, Bewaffnen seit 0400 (Zahl und Ladung im Befehl offen)",
+    "status": "AM BODEN: 12 bewaffnen Ladung L9 (4 GB-6) für den Flugplatzschlag, startbereit 0500 [Kriterium Z6-ZI-07 (d)]; 12 ohne Auftrag",
     "basis": "Flugplaetze Fujian (Raum Fuzhou)",
     "lw01": "kampfflugzeug",
     "herkunft": "VR China, Shenyang; PLAAF/PLANAF",
@@ -759,7 +759,7 @@
     },
     "feld": "1226",
     "altitude": null,
-    "status": "AM BODEN, Bewaffnen seit 0400 (Zahl und Ladung im Befehl offen)",
+    "status": "AM BODEN, ohne Auftrag",
     "basis": "Flugplaetze Fujian (Raum Fuzhou)",
     "lw01": "kampfflugzeug",
     "herkunft": "VR China, Chengdu",
@@ -784,7 +784,7 @@
     },
     "feld": "1226",
     "altitude": null,
-    "status": "AM BODEN, Bewaffnen seit 0400 (Zahl und Ladung im Befehl offen)",
+    "status": "AM BODEN, ohne Auftrag",
     "basis": "Flugplaetze Fujian (Raum Fuzhou)",
     "lw01": "kampfflugzeug",
     "herkunft": "VR China, Chengdu",
@@ -809,7 +809,7 @@
     },
     "feld": "1226",
     "altitude": null,
-    "status": "AM BODEN, Bewaffnen seit 0400 (Zahl und Ladung im Befehl offen)",
+    "status": "AM BODEN, ohne Auftrag",
     "basis": "Flugplaetze Fujian (Raum Fuzhou)",
     "lw01": "kampfdrohne",
     "herkunft": "VR China, AVIC Chengdu",
@@ -834,7 +834,7 @@
     },
     "feld": "1226",
     "altitude": null,
-    "status": "AM BODEN, Bewaffnen seit 0400 (Zahl und Ladung im Befehl offen)",
+    "status": "AM BODEN, ohne Auftrag",
     "basis": "Flugplaetze Fujian (Raum Fuzhou)",
     "lw01": "kampfdrohne",
     "herkunft": "VR China, CASC",
@@ -854,10 +854,10 @@
     "beleg": "Z6-ZI-01 Nr. 1",
     "size_class": null,
     "position_nmi": {
-     "x": -41.64,
-     "y": 20.84
+     "x": -42.2,
+     "y": 18.27
     },
-    "feld": "1522",
+    "feld": "1521",
     "altitude": null,
     "status": "AM BODEN/AN DECK, BEREIT",
     "basis": "an Bord CHN-LHD-1",
@@ -884,7 +884,7 @@
     },
     "feld": "1226",
     "altitude": null,
-    "status": "AM BODEN, Start frühestens 0440 (Aufklärung)",
+    "status": "AM BODEN, Start 0440 (Alarmzeit), Radar an ab Start, Station Feld 1423",
     "basis": "Flugplaetze Fujian (Raum Fuzhou)",
     "lw01": null,
     "herkunft": "VR China, Shaanxi",
@@ -898,8 +898,8 @@
     "seite": "CHN",
     "type": "LAND",
     "position_nmi": {
-     "x": -41.64,
-     "y": 20.84
+     "x": -42.2,
+     "y": 18.27
     },
     "feld": "1522",
     "status": "eingeschifft CHN-LHD-1 und CHN-LST-GRP (Z6-ZI-02 a)",
@@ -920,8 +920,8 @@
     "seite": "CHN",
     "type": "LAND",
     "position_nmi": {
-     "x": -41.64,
-     "y": 18.45
+     "x": -42.2,
+     "y": 15.88
     },
     "feld": "1521",
     "status": "eingeschifft CHN-LPD-1 und CHN-LST-GRP (Z6-ZI-02 a)",
@@ -953,8 +953,8 @@
     "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
-     "x": -64.83,
-     "y": -33.27
+     "x": -63.03,
+     "y": -30.69
     },
     "feld": "1316",
     "course_deg": 35,
@@ -1011,8 +1011,8 @@
     "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
-     "x": -62.33,
-     "y": -28.94
+     "x": -60.53,
+     "y": -26.36
     },
     "feld": "1317",
     "course_deg": 35,
@@ -1073,8 +1073,8 @@
     "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
-     "x": -67.33,
-     "y": -37.6
+     "x": -65.53,
+     "y": -35.02
     },
     "feld": "1316",
     "course_deg": 35,
@@ -1127,12 +1127,12 @@
     "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
-     "x": -61.67,
-     "y": -32.68
+     "x": -60.73,
+     "y": -33.35
     },
     "feld": "1316",
-    "course_deg": null,
-    "speed_kts": 3,
+    "course_deg": 107,
+    "speed_kts": 8,
     "depth": "SHALLOW",
     "altitude": null,
     "damage_pts_max": null,
@@ -1179,17 +1179,18 @@
     "beleg": "Z6-ZI-01 Nr. 1",
     "size_class": null,
     "position_nmi": {
-     "x": -64.83,
-     "y": -33.27
+     "x": -63.03,
+     "y": -30.69
     },
     "feld": "1316",
     "altitude": null,
-    "status": "AN DECK: 8 bewaffnet (leichte Luft-Luft-Ladung) startbereit ab 0430 für Aufklärung, 8 bereit ohne Auftrag",
+    "status": "12 AM BODEN/AN DECK, 4 IN DER LUFT",
     "basis": "an Deck IND-CV-1",
     "lw01": "kampfflugzeug",
     "herkunft": "Russland (MiG), Indian Navy seit 2010",
     "notes": "",
-    "_werte": "Damage Value, ManRtng, Fahrt, Reichweite, Ladungen: vault/hpn_gamestate_werte.json; Starts nach Befehl (Luftoperationen)"
+    "_werte": "Damage Value, ManRtng, Fahrt, Reichweite, Ladungen: vault/hpn_gamestate_werte.json; Starts nach Befehl (Luftoperationen)",
+    "in_der_luft": 4
    },
    {
     "id": "IND-AEW-KA31",
@@ -1204,17 +1205,18 @@
     "beleg": "Z6-ZI-01 Nr. 2 [S]",
     "size_class": null,
     "position_nmi": {
-     "x": -64.83,
-     "y": -33.27
+     "x": -63.03,
+     "y": -30.69
     },
     "feld": "1316",
     "altitude": null,
-    "status": "AM BODEN/AN DECK, BEREIT",
+    "status": "1 AM BODEN/AN DECK, 1 IN DER LUFT",
     "basis": "an Deck IND-CV-1",
     "lw01": null,
     "herkunft": "Russland (Kamov), Indian Navy",
     "notes": "Ergaenzung [S] ausserhalb des LW-01-Pakets (nicht in a_Z)",
-    "_werte": "Damage Value, ManRtng, Fahrt, Reichweite, Ladungen: vault/hpn_gamestate_werte.json; Starts nach Befehl (Luftoperationen)"
+    "_werte": "Damage Value, ManRtng, Fahrt, Reichweite, Ladungen: vault/hpn_gamestate_werte.json; Starts nach Befehl (Luftoperationen)",
+    "in_der_luft": 1
    },
    {
     "id": "IND-AMPH-1",
@@ -1223,8 +1225,8 @@
     "seite": "IND",
     "type": "LAND",
     "position_nmi": {
-     "x": -44.14,
-     "y": 21.84
+     "x": -44.7,
+     "y": 19.27
     },
     "feld": "1522",
     "status": "eingeschifft auf CHN-LST-GRP (8 Schiffe, Z6-ZI-02 a)",
@@ -1237,31 +1239,109 @@
    },
    {
     "id": "CHN-LST-GRP",
-    "name": "40 × Type 072A/B [Yuting II] (Landungsschiffe, Z6-ZI-02 a)",
+    "name": "15 × Type 072A/B [Yuting II] (Landungsschiffe, Klassenbestand; Z6-ZI-06)",
     "side": "RED",
     "seite": "CHN",
     "type": "LST",
-    "anzahl": 40,
+    "anzahl": 15,
     "klasse_real": "Type 072A/072B [Yuting II]",
-    "beleg": "Z6-ZI-02 (a) »China erhaelt zusaetzliche Type-072-LST nach Bedarf«",
+    "beleg": "Z6-ZI-06: 15 Type 072 (Klassenbestand) statt 40 aus Z6-ZI-04 Nr. 2",
     "position_nmi": {
-     "x": -44.14,
-     "y": 21.84
+     "x": -44.7,
+     "y": 19.27
     },
-    "feld": "1522",
-    "course_deg": 194,
-    "speed_kts": 15,
+    "feld": "1521",
+    "course_deg": 192,
+    "speed_kts": 18,
     "depth": "SURFACE",
     "emcon": "PASSIVE (Hauptschiffe Landungsgruppe)",
     "radar_on": false,
     "status": "OK",
     "ladung": {
-     "CHN": 8000,
+     "CHN": 1750,
      "IND": 2000
     },
     "lw01": "grosskampfschiff",
-    "notes": "Z6-ZI-02 (a): Zahl nach Bedarf (12 000 Mann abzüglich Type 075/071, 250 Mann je LST, Güte C); übersteigt den Klassenbestand → Tischfrage (Journal Z6-ZI-04 Nr. 2). Werte: vault/hpn_gamestate_werte.json",
+    "notes": "Berichtigt nach Z6-ZI-06: 15 Type 072A/B (Klassenbestand); 8 tragen Indiens 2 000 Mann. Werte: vault/.",
     "_werte": "vault/hpn_gamestate_werte.json"
+   },
+   {
+    "id": "CHN-RORO-GRP",
+    "name": "7 × zivile Ro-Ro-Fähre (requiriert, Z6-ZI-06) [S]",
+    "side": "RED",
+    "seite": "CHN",
+    "type": "AK",
+    "anzahl": 7,
+    "klasse_real": "zivile Ro-Ro-Fähre (requiriert)",
+    "beleg": "Z6-ZI-06 »zivile Ro-Ro-Faehren als langsame, ungepanzerte Transporter fuer den Rest« [S]",
+    "position_nmi": {
+     "x": -47.2,
+     "y": 19.77
+    },
+    "feld": "1521",
+    "course_deg": 192,
+    "speed_kts": 18,
+    "depth": "SURFACE",
+    "emcon": "PASSIVE (Hauptschiffe Landungsgruppe)",
+    "radar_on": false,
+    "status": "OK",
+    "ladung": {
+     "CHN": 6250
+    },
+    "lw01": "grosskampfschiff",
+    "_werte": "vault/hpn_gamestate_werte.json"
+   },
+   {
+    "id": "IND-AIR-MIG29K-ABF",
+    "name": "4 × MiG-29K (Abfangkurs Feld 2220, Feuer nur Selbstverteidigung, Radar aus, Führung über Link II)",
+    "side": "RED",
+    "seite": "IND",
+    "type": "AIR",
+    "anzahl": 4,
+    "gruppe_von": "IND-AIR-MIG29K",
+    "position_nmi": {
+     "x": -11.93,
+     "y": -10.73
+    },
+    "feld": "1818",
+    "kurs_deg": 67,
+    "altitude": "MEDIUM",
+    "radar_on": false,
+    "status": "IN DER LUFT",
+    "auftrag": "Abfangkurs Feld 2220, Feuer nur Selbstverteidigung, Radar aus, Führung über Link II",
+    "start": "0430",
+    "ziel_nmi": {
+     "x": 25,
+     "y": 5
+    },
+    "_werte": "vault/hpn_gamestate_werte.json",
+    "am_ziel": false
+   },
+   {
+    "id": "IND-AEW-KA31-1",
+    "name": "1 × Ka-31 (Aufklärung 5 nm vor dem Verband, kreisend, Radar an)",
+    "side": "RED",
+    "seite": "IND",
+    "type": "HELO",
+    "anzahl": 1,
+    "gruppe_von": "IND-AEW-KA31",
+    "position_nmi": {
+     "x": -60.16,
+     "y": -26.6
+    },
+    "feld": "1317",
+    "kurs_deg": 35,
+    "altitude": "LOW",
+    "radar_on": true,
+    "status": "IN DER LUFT",
+    "auftrag": "Aufklärung 5 nm vor dem Verband, kreisend, Radar an",
+    "start": "0432",
+    "ziel_nmi": {
+     "x": -64.83,
+     "y": -33.27
+    },
+    "_werte": "vault/hpn_gamestate_werte.json",
+    "am_ziel": true
    }
   ],
   "contacts": [
@@ -1269,21 +1349,22 @@
     "kontakt": "#1",
     "seite": "CHN",
     "gm_ref": "TWN-AIR-F16-CAP1",
-    "zug": 1,
-    "zeit": "0430",
+    "zug": 4,
+    "zeit": "0439",
     "sensor": "Radar",
-    "peilung_deg": 93,
-    "entfernung_nmi": 77.0,
+    "peilung_deg": 85,
+    "entfernung_nmi": 87.7,
     "bezug": "CHN-DDG-1",
-    "feld": "2421",
+    "feld": "2522",
     "position_nmi": {
-     "x": 45,
-     "y": 15
+     "x": 55,
+     "y": 25
     },
     "fc_loesung": "NA",
-    "track_turns": 0,
+    "track_turns": 3,
     "kurs_deg": null,
     "fahrt_kts": null,
+    "ortsfest": true,
     "klassifikation": "LUFT",
     "hoehe": "MEDIUM",
     "anzahl_geschaetzt": "Einzel- oder Rottenziel",
@@ -1295,17 +1376,19 @@
      "CHN-FFG-1",
      "CHN-FFG-2"
     ],
-    "bericht": "Radarkontakt Luft, Höhe MEDIUM (3D-Radar), Einzel- oder Rottenziel, Feld 2421, unidentifiziert (keine Kennung, Kurs/Fahrt erst nach Track)"
+    "erstkontakt": "0430",
+    "emitter": [],
+    "bericht": "Radarkontakt Luft, Höhe MEDIUM, Einzel- oder Rottenziel, Feld 2522, ortsfest (kreisend), unidentifiziert (keine Kennung)"
    },
    {
     "kontakt": "#2",
     "seite": "CHN",
     "gm_ref": "TWN-AIR-F16-CAP2",
-    "zug": 1,
-    "zeit": "0430",
+    "zug": 4,
+    "zeit": "0439",
     "sensor": "Radar",
-    "peilung_deg": 104,
-    "entfernung_nmi": 58.7,
+    "peilung_deg": 102,
+    "entfernung_nmi": 58.6,
     "bezug": "CHN-DDG-1",
     "feld": "2220",
     "position_nmi": {
@@ -1313,9 +1396,10 @@
      "y": 5
     },
     "fc_loesung": "NA",
-    "track_turns": 0,
+    "track_turns": 3,
     "kurs_deg": null,
     "fahrt_kts": null,
+    "ortsfest": true,
     "klassifikation": "LUFT",
     "hoehe": "MEDIUM",
     "anzahl_geschaetzt": "Einzel- oder Rottenziel",
@@ -1327,27 +1411,30 @@
      "CHN-FFG-1",
      "CHN-FFG-2"
     ],
-    "bericht": "Radarkontakt Luft, Höhe MEDIUM (3D-Radar), Einzel- oder Rottenziel, Feld 2220, unidentifiziert (keine Kennung, Kurs/Fahrt erst nach Track)"
+    "erstkontakt": "0430",
+    "emitter": [],
+    "bericht": "Radarkontakt Luft, Höhe MEDIUM, Einzel- oder Rottenziel, Feld 2220, ortsfest (kreisend), unidentifiziert (keine Kennung)"
    },
    {
     "kontakt": "#3",
     "seite": "CHN",
     "gm_ref": "TWN-AIR-M2K-CAP",
-    "zug": 1,
-    "zeit": "0430",
+    "zug": 4,
+    "zeit": "0439",
     "sensor": "Radar",
-    "peilung_deg": 111,
-    "entfernung_nmi": 55.4,
+    "peilung_deg": 131,
+    "entfernung_nmi": 49.3,
     "bezug": "CHN-DDG-1",
-    "feld": "2220",
+    "feld": "2018",
     "position_nmi": {
-     "x": 20.0,
-     "y": 0.0
+     "x": 5,
+     "y": -15
     },
     "fc_loesung": "NA",
-    "track_turns": 0,
+    "track_turns": 3,
     "kurs_deg": null,
     "fahrt_kts": null,
+    "ortsfest": true,
     "klassifikation": "LUFT",
     "hoehe": "MEDIUM",
     "anzahl_geschaetzt": "Einzel- oder Rottenziel",
@@ -1359,17 +1446,159 @@
      "CHN-FFG-1",
      "CHN-FFG-2"
     ],
-    "bericht": "Radarkontakt Luft, Höhe MEDIUM (3D-Radar), Einzel- oder Rottenziel, Feld 2220, unidentifiziert (keine Kennung, Kurs/Fahrt erst nach Track)"
+    "erstkontakt": "0430",
+    "emitter": [],
+    "bericht": "Radarkontakt Luft, Höhe MEDIUM, Einzel- oder Rottenziel, Feld 2018, ortsfest (kreisend), unidentifiziert (keine Kennung)"
+   },
+   {
+    "kontakt": "#4",
+    "seite": "CHN",
+    "gm_ref": "IND-AIR-MIG29K-ABF",
+    "zug": 4,
+    "zeit": "0439",
+    "sensor": "Radar",
+    "peilung_deg": 144,
+    "entfernung_nmi": 34.5,
+    "bezug": "CHN-DDG-1",
+    "feld": "1818",
+    "position_nmi": {
+     "x": -11.9,
+     "y": -10.7
+    },
+    "fc_loesung": "NA",
+    "track_turns": 2,
+    "kurs_deg": 67,
+    "fahrt_kts": 450,
+    "ortsfest": false,
+    "klassifikation": "LUFT",
+    "hoehe": "MEDIUM",
+    "anzahl_geschaetzt": "Gruppe (3 oder mehr Luftfahrzeuge, Signatur vergrößert)",
+    "erfasst_von": [
+     "CHN-DDG-1",
+     "CHN-DDG-2",
+     "CHN-DDG-3",
+     "CHN-DDG-4",
+     "CHN-FFG-1",
+     "CHN-FFG-2"
+    ],
+    "erstkontakt": "0433",
+    "emitter": [],
+    "bericht": "Radarkontakt Luft, Höhe MEDIUM, Gruppe (3 oder mehr Luftfahrzeuge, Signatur vergrößert), Feld 1818, Kurs 067°, rund 450 kn, unidentifiziert (keine Kennung)"
+   },
+   {
+    "kontakt": "#5",
+    "seite": "CHN",
+    "gm_ref": "IND-AEW-KA31-1",
+    "zug": 4,
+    "zeit": "0439",
+    "sensor": "Radar",
+    "peilung_deg": 212,
+    "entfernung_nmi": 51.8,
+    "bezug": "CHN-DDG-1",
+    "feld": "1317",
+    "position_nmi": {
+     "x": -60.2,
+     "y": -26.6
+    },
+    "fc_loesung": "NA",
+    "track_turns": 1,
+    "kurs_deg": 35,
+    "fahrt_kts": 50,
+    "ortsfest": false,
+    "klassifikation": "LUFT",
+    "hoehe": "LOW",
+    "anzahl_geschaetzt": "Einzel- oder Rottenziel",
+    "erfasst_von": [
+     "CHN-DDG-1",
+     "CHN-DDG-2",
+     "CHN-DDG-3",
+     "CHN-DDG-4",
+     "CHN-FFG-1",
+     "CHN-FFG-2"
+    ],
+    "erstkontakt": "0436",
+    "emitter": [],
+    "bericht": "Radarkontakt Luft, Höhe LOW, Einzel- oder Rottenziel, Feld 1317, Kurs 035°, rund 50 kn, unidentifiziert (keine Kennung)"
+   },
+   {
+    "kontakt": "#6",
+    "seite": "CHN",
+    "gm_ref": "TWN-AIR-F16-ALARM",
+    "zug": 4,
+    "zeit": "0439",
+    "sensor": "Radar",
+    "peilung_deg": 128,
+    "entfernung_nmi": 104.8,
+    "bezug": "CHN-DDG-1",
+    "feld": "2515",
+    "position_nmi": {
+     "x": 50.3,
+     "y": -47.4
+    },
+    "fc_loesung": "NA",
+    "track_turns": 0,
+    "kurs_deg": null,
+    "fahrt_kts": null,
+    "ortsfest": false,
+    "klassifikation": "LUFT",
+    "hoehe": "MEDIUM",
+    "anzahl_geschaetzt": "Gruppe (3 oder mehr Luftfahrzeuge, Signatur vergrößert)",
+    "erfasst_von": [
+     "CHN-DDG-1",
+     "CHN-DDG-2",
+     "CHN-DDG-3",
+     "CHN-DDG-4",
+     "CHN-FFG-1",
+     "CHN-FFG-2"
+    ],
+    "erstkontakt": "0439",
+    "emitter": [],
+    "bericht": "Radarkontakt Luft, Höhe MEDIUM, Gruppe (3 oder mehr Luftfahrzeuge, Signatur vergrößert), Feld 2515, Kurs/Fahrt erst nach Track, unidentifiziert (keine Kennung)"
+   },
+   {
+    "kontakt": "#7",
+    "seite": "CHN",
+    "gm_ref": "TWN-AIR-M2K-ALARM",
+    "zug": 4,
+    "zeit": "0439",
+    "sensor": "Radar",
+    "peilung_deg": 115,
+    "entfernung_nmi": 52.3,
+    "bezug": "CHN-DDG-1",
+    "feld": "2119",
+    "position_nmi": {
+     "x": 15,
+     "y": -5
+    },
+    "fc_loesung": "NA",
+    "track_turns": 0,
+    "kurs_deg": null,
+    "fahrt_kts": null,
+    "ortsfest": false,
+    "klassifikation": "LUFT",
+    "hoehe": "MEDIUM",
+    "anzahl_geschaetzt": "Einzel- oder Rottenziel",
+    "erfasst_von": [
+     "CHN-DDG-1",
+     "CHN-DDG-2",
+     "CHN-DDG-3",
+     "CHN-DDG-4",
+     "CHN-FFG-1",
+     "CHN-FFG-2"
+    ],
+    "erstkontakt": "0439",
+    "emitter": [],
+    "bericht": "Radarkontakt Luft, Höhe MEDIUM, Einzel- oder Rottenziel, Feld 2119, Kurs/Fahrt erst nach Track, unidentifiziert (keine Kennung)"
    },
    {
     "kontakt": "#1",
     "seite": "IND",
     "gm_ref": "TWN-AIR-F16-CAP2",
-    "zug": 1,
-    "zeit": "0430",
+    "zug": 4,
+    "zeit": "0439",
     "sensor": "Radar",
-    "peilung_deg": 69,
-    "entfernung_nmi": 93.7,
+    "peilung_deg": 70,
+    "entfernung_nmi": 91.1,
     "bezug": "IND-DDG-1",
     "feld": "2220",
     "position_nmi": {
@@ -1377,43 +1606,288 @@
      "y": 5
     },
     "fc_loesung": "NA",
-    "track_turns": 0,
+    "track_turns": 3,
     "kurs_deg": null,
     "fahrt_kts": null,
+    "ortsfest": true,
     "klassifikation": "LUFT",
     "hoehe": "MEDIUM",
     "anzahl_geschaetzt": "Einzel- oder Rottenziel",
     "erfasst_von": [
      "IND-DDG-1"
     ],
-    "bericht": "Radarkontakt Luft, Höhe MEDIUM (3D-Radar), Einzel- oder Rottenziel, Feld 2220, unidentifiziert (keine Kennung, Kurs/Fahrt erst nach Track)"
+    "erstkontakt": "0430",
+    "emitter": [],
+    "bericht": "Radarkontakt Luft, Höhe MEDIUM, Einzel- oder Rottenziel, Feld 2220, ortsfest (kreisend), unidentifiziert (keine Kennung)"
    },
    {
     "kontakt": "#2",
     "seite": "IND",
     "gm_ref": "TWN-AIR-M2K-CAP",
-    "zug": 1,
-    "zeit": "0430",
+    "zug": 4,
+    "zeit": "0439",
     "sensor": "Radar",
-    "peilung_deg": 71,
-    "entfernung_nmi": 87.3,
+    "peilung_deg": 80,
+    "entfernung_nmi": 66.5,
     "bezug": "IND-DDG-1",
-    "feld": "2220",
+    "feld": "2018",
     "position_nmi": {
-     "x": 20.0,
-     "y": 0.0
+     "x": 5,
+     "y": -15
+    },
+    "fc_loesung": "NA",
+    "track_turns": 3,
+    "kurs_deg": null,
+    "fahrt_kts": null,
+    "ortsfest": true,
+    "klassifikation": "LUFT",
+    "hoehe": "MEDIUM",
+    "anzahl_geschaetzt": "Einzel- oder Rottenziel",
+    "erfasst_von": [
+     "IND-DDG-1",
+     "IND-FFG-1"
+    ],
+    "erstkontakt": "0430",
+    "emitter": [],
+    "bericht": "Radarkontakt Luft, Höhe MEDIUM, Einzel- oder Rottenziel, Feld 2018, ortsfest (kreisend), unidentifiziert (keine Kennung)"
+   },
+   {
+    "kontakt": "#3",
+    "seite": "IND",
+    "gm_ref": "TWN-TK3-A",
+    "zug": 4,
+    "zeit": "0439",
+    "sensor": "ES",
+    "peilungen": [
+     {
+      "von": "IND-AIR-MIG29K-ABF",
+      "peilung_deg": 74,
+      "genauigkeit_deg": 15.0
+     }
+    ],
+    "emitter": [
+     "Chang Shan"
+    ],
+    "kreuzpeilung": false,
+    "feld": null,
+    "position_nmi": null,
+    "fehlerradius_nmi": null,
+    "fc_loesung": "NA",
+    "track_turns": 1,
+    "klassifikation": "LAND",
+    "peilung_deg": 74,
+    "bezug": "IND-AIR-MIG29K-ABF",
+    "erstkontakt": "0436",
+    "bericht": "Radarsender Chang Shan; Peilungen: 074° ±15° von IND-AIR-MIG29K-ABF (Feld 1818); keine Kreuzpeilung (Winkelabstand ≤ Summe der Genauigkeiten), Entfernung unbekannt"
+   },
+   {
+    "kontakt": "#4",
+    "seite": "IND",
+    "gm_ref": "TWN-AIR-F16-ALARM",
+    "zug": 4,
+    "zeit": "0439",
+    "sensor": "Radar",
+    "peilung_deg": 101,
+    "entfernung_nmi": 112.8,
+    "bezug": "IND-DDG-1",
+    "feld": "2515",
+    "position_nmi": {
+     "x": 50.3,
+     "y": -47.4
     },
     "fc_loesung": "NA",
     "track_turns": 0,
     "kurs_deg": null,
     "fahrt_kts": null,
+    "ortsfest": false,
+    "klassifikation": "LUFT",
+    "hoehe": "MEDIUM",
+    "anzahl_geschaetzt": "Gruppe (3 oder mehr Luftfahrzeuge, Signatur vergrößert)",
+    "erfasst_von": [
+     "IND-DDG-1",
+     "IND-FFG-1"
+    ],
+    "erstkontakt": "0439",
+    "emitter": [],
+    "bericht": "Radarkontakt Luft, Höhe MEDIUM, Gruppe (3 oder mehr Luftfahrzeuge, Signatur vergrößert), Feld 2515, Kurs/Fahrt erst nach Track, unidentifiziert (keine Kennung)"
+   },
+   {
+    "kontakt": "#5",
+    "seite": "IND",
+    "gm_ref": "TWN-AIR-M2K-ALARM",
+    "zug": 4,
+    "zeit": "0439",
+    "sensor": "Radar",
+    "peilung_deg": 74,
+    "entfernung_nmi": 78.5,
+    "bezug": "IND-DDG-1",
+    "feld": "2119",
+    "position_nmi": {
+     "x": 15,
+     "y": -5
+    },
+    "fc_loesung": "NA",
+    "track_turns": 0,
+    "kurs_deg": null,
+    "fahrt_kts": null,
+    "ortsfest": false,
     "klassifikation": "LUFT",
     "hoehe": "MEDIUM",
     "anzahl_geschaetzt": "Einzel- oder Rottenziel",
     "erfasst_von": [
-     "IND-DDG-1"
+     "IND-DDG-1",
+     "IND-FFG-1"
     ],
-    "bericht": "Radarkontakt Luft, Höhe MEDIUM (3D-Radar), Einzel- oder Rottenziel, Feld 2220, unidentifiziert (keine Kennung, Kurs/Fahrt erst nach Track)"
+    "erstkontakt": "0439",
+    "emitter": [],
+    "bericht": "Radarkontakt Luft, Höhe MEDIUM, Einzel- oder Rottenziel, Feld 2119, Kurs/Fahrt erst nach Track, unidentifiziert (keine Kennung)"
+   },
+   {
+    "kontakt": "#6",
+    "seite": "IND",
+    "gm_ref": "TWN-DDG-1",
+    "zug": 4,
+    "zeit": "0439",
+    "sensor": "ES",
+    "peilungen": [
+     {
+      "von": "IND-AIR-MIG29K-ABF",
+      "peilung_deg": 72,
+      "genauigkeit_deg": 15.0
+     }
+    ],
+    "emitter": [
+     "SPS-48E",
+     "SPS-49(v)5"
+    ],
+    "kreuzpeilung": false,
+    "feld": null,
+    "position_nmi": null,
+    "fehlerradius_nmi": null,
+    "fc_loesung": "NA",
+    "track_turns": 0,
+    "klassifikation": "OBERFLAECHE",
+    "peilung_deg": 72,
+    "bezug": "IND-AIR-MIG29K-ABF",
+    "erstkontakt": "0439",
+    "bericht": "Radarsender SPS-48E, SPS-49(v)5; Peilungen: 072° ±15° von IND-AIR-MIG29K-ABF (Feld 1818); keine Kreuzpeilung (Winkelabstand ≤ Summe der Genauigkeiten), Entfernung unbekannt"
+   },
+   {
+    "kontakt": "#7",
+    "seite": "IND",
+    "gm_ref": "TWN-DDG-2",
+    "zug": 4,
+    "zeit": "0439",
+    "sensor": "ES",
+    "peilungen": [
+     {
+      "von": "IND-AIR-MIG29K-ABF",
+      "peilung_deg": 75,
+      "genauigkeit_deg": 15.0
+     }
+    ],
+    "emitter": [
+     "SPS-48E",
+     "SPS-49(v)5"
+    ],
+    "kreuzpeilung": false,
+    "feld": null,
+    "position_nmi": null,
+    "fehlerradius_nmi": null,
+    "fc_loesung": "NA",
+    "track_turns": 0,
+    "klassifikation": "OBERFLAECHE",
+    "peilung_deg": 75,
+    "bezug": "IND-AIR-MIG29K-ABF",
+    "erstkontakt": "0439",
+    "bericht": "Radarsender SPS-48E, SPS-49(v)5; Peilungen: 075° ±15° von IND-AIR-MIG29K-ABF (Feld 1818); keine Kreuzpeilung (Winkelabstand ≤ Summe der Genauigkeiten), Entfernung unbekannt"
+   },
+   {
+    "kontakt": "#8",
+    "seite": "IND",
+    "gm_ref": "TWN-TK3-B",
+    "zug": 4,
+    "zeit": "0439",
+    "sensor": "ES",
+    "peilungen": [
+     {
+      "von": "IND-AIR-MIG29K-ABF",
+      "peilung_deg": 79,
+      "genauigkeit_deg": 15.0
+     }
+    ],
+    "emitter": [
+     "Chang Shan"
+    ],
+    "kreuzpeilung": false,
+    "feld": null,
+    "position_nmi": null,
+    "fehlerradius_nmi": null,
+    "fc_loesung": "NA",
+    "track_turns": 0,
+    "klassifikation": "LAND",
+    "peilung_deg": 79,
+    "bezug": "IND-AIR-MIG29K-ABF",
+    "erstkontakt": "0439",
+    "bericht": "Radarsender Chang Shan; Peilungen: 079° ±15° von IND-AIR-MIG29K-ABF (Feld 1818); keine Kreuzpeilung (Winkelabstand ≤ Summe der Genauigkeiten), Entfernung unbekannt"
+   },
+   {
+    "kontakt": "#9",
+    "seite": "IND",
+    "gm_ref": "TWN-TK3-C",
+    "zug": 4,
+    "zeit": "0439",
+    "sensor": "ES",
+    "peilungen": [
+     {
+      "von": "IND-AIR-MIG29K-ABF",
+      "peilung_deg": 75,
+      "genauigkeit_deg": 15.0
+     }
+    ],
+    "emitter": [
+     "Chang Shan"
+    ],
+    "kreuzpeilung": false,
+    "feld": null,
+    "position_nmi": null,
+    "fehlerradius_nmi": null,
+    "fc_loesung": "NA",
+    "track_turns": 0,
+    "klassifikation": "LAND",
+    "peilung_deg": 75,
+    "bezug": "IND-AIR-MIG29K-ABF",
+    "erstkontakt": "0439",
+    "bericht": "Radarsender Chang Shan; Peilungen: 075° ±15° von IND-AIR-MIG29K-ABF (Feld 1818); keine Kreuzpeilung (Winkelabstand ≤ Summe der Genauigkeiten), Entfernung unbekannt"
+   },
+   {
+    "kontakt": "#10",
+    "seite": "IND",
+    "gm_ref": "TWN-TK3-D",
+    "zug": 4,
+    "zeit": "0439",
+    "sensor": "ES",
+    "peilungen": [
+     {
+      "von": "IND-AIR-MIG29K-ABF",
+      "peilung_deg": 72,
+      "genauigkeit_deg": 15.0
+     }
+    ],
+    "emitter": [
+     "Chang Shan"
+    ],
+    "kreuzpeilung": false,
+    "feld": null,
+    "position_nmi": null,
+    "fehlerradius_nmi": null,
+    "fc_loesung": "NA",
+    "track_turns": 0,
+    "klassifikation": "LAND",
+    "peilung_deg": 72,
+    "bezug": "IND-AIR-MIG29K-ABF",
+    "erstkontakt": "0439",
+    "bericht": "Radarsender Chang Shan; Peilungen: 072° ±15° von IND-AIR-MIG29K-ABF (Feld 1818); keine Kreuzpeilung (Winkelabstand ≤ Summe der Genauigkeiten), Entfernung unbekannt"
    }
   ],
   "anforderungen": []
@@ -1439,20 +1913,20 @@
     "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
-     "x": 66.31,
-     "y": 14.7
+     "x": 65,
+     "y": 15
     },
     "feld": "2621",
-    "course_deg": 250,
-    "speed_kts": 12,
+    "course_deg": 284,
+    "speed_kts": 10,
     "depth": "SURFACE",
     "altitude": null,
     "damage_pts_max": null,
     "damage_pts_current": null,
     "speed_max_kts": null,
     "speed_current_max_kts": null,
-    "emcon": "PASSIVE (ESM an, Link empfangen)",
-    "radar_on": false,
+    "emcon": "AKTIV (Suchradare an, stehender Befehl Luftangriff)",
+    "radar_on": true,
     "sonar_mode": "passiv",
     "status": "OK",
     "critical_hits": [],
@@ -1499,20 +1973,20 @@
     "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
-     "x": 69.58,
-     "y": 11.11
+     "x": 68.11,
+     "y": 11.44
     },
     "feld": "2621",
-    "course_deg": 250,
-    "speed_kts": 12,
+    "course_deg": 282,
+    "speed_kts": 10,
     "depth": "SURFACE",
     "altitude": null,
     "damage_pts_max": null,
     "damage_pts_current": null,
     "speed_max_kts": null,
     "speed_current_max_kts": null,
-    "emcon": "PASSIVE (ESM an, Link empfangen)",
-    "radar_on": false,
+    "emcon": "AKTIV (Suchradare an, stehender Befehl Luftangriff)",
+    "radar_on": true,
     "sonar_mode": "passiv",
     "status": "OK",
     "critical_hits": [],
@@ -1556,12 +2030,12 @@
     "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
-     "x": 41.7,
-     "y": 13.21
+     "x": 42.58,
+     "y": 14.02
     },
     "feld": "2421",
-    "course_deg": 135,
-    "speed_kts": 10,
+    "course_deg": 48,
+    "speed_kts": 8,
     "depth": "SURFACE",
     "altitude": null,
     "damage_pts_max": null,
@@ -1616,12 +2090,12 @@
     "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
-     "x": 37.34,
-     "y": 10.82
+     "x": 38.36,
+     "y": 11.45
     },
     "feld": "2321",
-    "course_deg": 135,
-    "speed_kts": 10,
+    "course_deg": 58,
+    "speed_kts": 8,
     "depth": "SURFACE",
     "altitude": null,
     "damage_pts_max": null,
@@ -1673,12 +2147,12 @@
     "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
-     "x": 18.13,
-     "y": 3.1
+     "x": 19.24,
+     "y": 3.55
     },
     "feld": "2120",
-    "course_deg": 55,
-    "speed_kts": 15,
+    "course_deg": 67,
+    "speed_kts": 8,
     "depth": "SURFACE",
     "altitude": null,
     "damage_pts_max": null,
@@ -1733,12 +2207,12 @@
     "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
-     "x": 15.95,
-     "y": -0.49
+     "x": 16.95,
+     "y": 0.17
     },
-    "feld": "2119",
-    "course_deg": 55,
-    "speed_kts": 15,
+    "feld": "2120",
+    "course_deg": 57,
+    "speed_kts": 8,
     "depth": "SURFACE",
     "altitude": null,
     "damage_pts_max": null,
@@ -1786,10 +2260,10 @@
     "size_class": null,
     "position_nmi": {
      "x": -1.32,
-     "y": 7.39
+     "y": 7.99
     },
     "feld": "1920",
-    "course_deg": 45,
+    "course_deg": 0,
     "speed_kts": 4,
     "depth": "SHALLOW",
     "altitude": null,
@@ -1838,11 +2312,11 @@
     "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
-     "x": 42.88,
-     "y": 28.71
+     "x": 43.18,
+     "y": 28.2
     },
     "feld": "2422",
-    "course_deg": 90,
+    "course_deg": 150,
     "speed_kts": 4,
     "depth": "SHALLOW",
     "altitude": null,
@@ -1894,13 +2368,13 @@
     },
     "feld": "2514",
     "altitude": null,
-    "status": "16 AM BODEN (Alarm/Bereitschaft), 4 IN DER LUFT",
+    "status": "12 AM BODEN/AN DECK, 8 IN DER LUFT",
     "basis": "Hualien",
     "lw01": "kampfflugzeug",
     "herkunft": "USA (Lockheed Martin), ROCAF",
     "notes": "Basis [S]",
     "_werte": "Damage Value, ManRtng, Fahrt, Reichweite, Ladungen: vault/hpn_gamestate_werte.json; Starts nach Befehl (Luftoperationen)",
-    "in_der_luft": 4
+    "in_der_luft": 8
    },
    {
     "id": "TWN-AIR-M2000",
@@ -1920,13 +2394,13 @@
     },
     "feld": "2118",
     "altitude": null,
-    "status": "6 AM BODEN (Alarm/Bereitschaft), 2 IN DER LUFT",
+    "status": "4 AM BODEN/AN DECK, 4 IN DER LUFT",
     "basis": "Hsinchu",
     "lw01": "kampfflugzeug",
     "herkunft": "Frankreich (Dassault), ROCAF seit 1997",
     "notes": "",
     "_werte": "Damage Value, ManRtng, Fahrt, Reichweite, Ladungen: vault/hpn_gamestate_werte.json; Starts nach Befehl (Luftoperationen)",
-    "in_der_luft": 2
+    "in_der_luft": 4
    },
    {
     "id": "TWN-AIR-FCK1",
@@ -1996,7 +2470,7 @@
     },
     "feld": "2514",
     "altitude": null,
-    "status": "AM BODEN/AN DECK, BEREIT",
+    "status": "AM BODEN Hualien, Start 0440 (Alarmzeit Medium 40 min), Befehl 1",
     "basis": "Hualien",
     "lw01": null,
     "herkunft": "USA (Northrop Grumman), ROCAF",
@@ -2034,20 +2508,21 @@
     "anzahl": 2,
     "gruppe_von": "TWN-AIR-F16B70",
     "position_nmi": {
-     "x": 45,
-     "y": 15
+     "x": 55,
+     "y": 25
     },
-    "feld": "2421",
-    "kurs_deg": 352,
+    "feld": "2522",
+    "kurs_deg": 45,
     "altitude": "MEDIUM",
     "radar_on": false,
     "status": "IN DER LUFT",
     "auftrag": "CAP Rotte 1 über Feld 2421",
     "start": "0420",
     "ziel_nmi": {
-     "x": 45,
-     "y": 15
-    }
+     "x": 55,
+     "y": 25
+    },
+    "am_ziel": true
    },
    {
     "id": "TWN-AIR-F16-CAP2",
@@ -2071,7 +2546,8 @@
     "ziel_nmi": {
      "x": 25,
      "y": 5
-    }
+    },
+    "am_ziel": true
    },
    {
     "id": "TWN-AIR-M2K-CAP",
@@ -2082,20 +2558,21 @@
     "anzahl": 2,
     "gruppe_von": "TWN-AIR-M2000",
     "position_nmi": {
-     "x": 20.0,
-     "y": 0.0
+     "x": 5,
+     "y": -15
     },
-    "feld": "2220",
-    "kurs_deg": 7,
+    "feld": "2018",
+    "kurs_deg": 225,
     "altitude": "MEDIUM",
     "radar_on": false,
     "status": "IN DER LUFT",
     "auftrag": "QRA-CAP über Feld 2119/2220",
     "start": "0420",
     "ziel_nmi": {
-     "x": 20.0,
-     "y": 0.0
-    }
+     "x": 5,
+     "y": -15
+    },
+    "am_ziel": true
    },
    {
     "id": "TWN-HEL-S70-DDG1",
@@ -2119,7 +2596,8 @@
     "ziel_nmi": {
      "x": 65,
      "y": 25
-    }
+    },
+    "am_ziel": true
    },
    {
     "id": "TWN-HEL-S70-FFG1",
@@ -2143,7 +2621,8 @@
     "ziel_nmi": {
      "x": 35,
      "y": 15
-    }
+    },
+    "am_ziel": true
    },
    {
     "id": "TWN-HEL-S70-FF1",
@@ -2167,7 +2646,212 @@
     "ziel_nmi": {
      "x": 15,
      "y": 5
-    }
+    },
+    "am_ziel": true
+   },
+   {
+    "id": "TWN-TK3-A",
+    "name": "Tien Kung III Batterie Linkou",
+    "side": "BLUE",
+    "seite": "TWN",
+    "type": "LAND-SAM",
+    "klasse_real": "Tien Kung III",
+    "beleg": "Z6-ZI-02 (b), Vorschlag KI Zug 1 Befehle 12/13 von der Spielleitung bestätigt (Z6-ZI-03)",
+    "position_nmi": {
+     "x": 43.15,
+     "y": 4.64
+    },
+    "feld": "2420",
+    "emcon": "AKTIV (Radar an, stehender Befehl Luftangriff)",
+    "radar_on": true,
+    "status": "OK",
+    "unterstellt": "TWN-BDE-1",
+    "_werte": "vault/hpn_gamestate_werte.json"
+   },
+   {
+    "id": "TWN-TK3-B",
+    "name": "Tien Kung III Batterie Taipeh",
+    "side": "BLUE",
+    "seite": "TWN",
+    "type": "LAND-SAM",
+    "klasse_real": "Tien Kung III",
+    "beleg": "Z6-ZI-02 (b), Vorschlag KI Zug 1 Befehle 12/13 von der Spielleitung bestätigt (Z6-ZI-03)",
+    "position_nmi": {
+     "x": 52.57,
+     "y": 2.02
+    },
+    "feld": "2520",
+    "emcon": "AKTIV (Radar an, stehender Befehl Luftangriff)",
+    "radar_on": true,
+    "status": "OK",
+    "unterstellt": "TWN-BDE-1",
+    "_werte": "vault/hpn_gamestate_werte.json"
+   },
+   {
+    "id": "TWN-TK3-C",
+    "name": "Tien Kung III Batterie Keelung",
+    "side": "BLUE",
+    "seite": "TWN",
+    "type": "LAND-SAM",
+    "klasse_real": "Tien Kung III",
+    "beleg": "Z6-ZI-02 (b), Vorschlag KI Zug 1 Befehle 12/13 von der Spielleitung bestätigt (Z6-ZI-03)",
+    "position_nmi": {
+     "x": 62.99,
+     "y": 8.75
+    },
+    "feld": "2620",
+    "emcon": "AKTIV (Radar an, stehender Befehl Luftangriff)",
+    "radar_on": true,
+    "status": "OK",
+    "unterstellt": "TWN-BDE-1",
+    "_werte": "vault/hpn_gamestate_werte.json"
+   },
+   {
+    "id": "TWN-TK3-D",
+    "name": "Tien Kung III Batterie Flughafen Taoyuan",
+    "side": "BLUE",
+    "seite": "TWN",
+    "type": "LAND-SAM",
+    "klasse_real": "Tien Kung III",
+    "beleg": "Z6-ZI-02 (b), Vorschlag KI Zug 1 Befehle 12/13 von der Spielleitung bestätigt (Z6-ZI-03)",
+    "position_nmi": {
+     "x": 34.59,
+     "y": 4.74
+    },
+    "feld": "2320",
+    "emcon": "AKTIV (Radar an, stehender Befehl Luftangriff)",
+    "radar_on": true,
+    "status": "OK",
+    "unterstellt": "TWN-BDE-1",
+    "_werte": "vault/hpn_gamestate_werte.json"
+   },
+   {
+    "id": "TWN-HF-A",
+    "name": "Hsiung Feng II Bunkerbatterie Tamsui",
+    "side": "BLUE",
+    "seite": "TWN",
+    "type": "LAND-SSM",
+    "klasse_real": "Hsiung Feng II",
+    "beleg": "Z6-ZI-02 (b), Vorschlag KI Zug 1 Befehle 12/13 von der Spielleitung bestätigt (Z6-ZI-03)",
+    "position_nmi": {
+     "x": 46.5,
+     "y": 10.84
+    },
+    "feld": "2421",
+    "emcon": "STANDBY (Radar dunkel)",
+    "radar_on": false,
+    "status": "OK",
+    "unterstellt": "TWN-BDE-1",
+    "_werte": "vault/hpn_gamestate_werte.json"
+   },
+   {
+    "id": "TWN-HF-B",
+    "name": "Hsiung Feng II mobil Linkou-Plateau",
+    "side": "BLUE",
+    "seite": "TWN",
+    "type": "LAND-SSM",
+    "klasse_real": "Hsiung Feng II",
+    "beleg": "Z6-ZI-02 (b), Vorschlag KI Zug 1 Befehle 12/13 von der Spielleitung bestätigt (Z6-ZI-03)",
+    "position_nmi": {
+     "x": 43.15,
+     "y": 4.64
+    },
+    "feld": "2420",
+    "emcon": "STANDBY (Radar dunkel)",
+    "radar_on": false,
+    "status": "OK",
+    "unterstellt": "TWN-BDE-1",
+    "_werte": "vault/hpn_gamestate_werte.json"
+   },
+   {
+    "id": "TWN-HF-C",
+    "name": "Hsiung Feng II mobil Kap Fugui",
+    "side": "BLUE",
+    "seite": "TWN",
+    "type": "LAND-SSM",
+    "klasse_real": "Hsiung Feng II",
+    "beleg": "Z6-ZI-02 (b), Vorschlag KI Zug 1 Befehle 12/13 von der Spielleitung bestätigt (Z6-ZI-03)",
+    "position_nmi": {
+     "x": 51.07,
+     "y": 17.71
+    },
+    "feld": "2521",
+    "emcon": "STANDBY (Radar dunkel)",
+    "radar_on": false,
+    "status": "OK",
+    "unterstellt": "TWN-BDE-1",
+    "_werte": "vault/hpn_gamestate_werte.json"
+   },
+   {
+    "id": "TWN-HF-D",
+    "name": "Hsiung Feng III mobil Raum Guanyin",
+    "side": "BLUE",
+    "seite": "TWN",
+    "type": "LAND-SSM",
+    "klasse_real": "Hsiung Feng III",
+    "beleg": "Z6-ZI-02 (b), Vorschlag KI Zug 1 Befehle 12/13 von der Spielleitung bestätigt (Z6-ZI-03)",
+    "position_nmi": {
+     "x": 26.29,
+     "y": 2.18
+    },
+    "feld": "2220",
+    "emcon": "STANDBY (Radar dunkel)",
+    "radar_on": false,
+    "status": "OK",
+    "unterstellt": "TWN-BDE-1",
+    "_werte": "vault/hpn_gamestate_werte.json"
+   },
+   {
+    "id": "TWN-AIR-F16-ALARM",
+    "name": "4 × F-16 Block 70 (Alarmrotte, Luftschirm über Feld 2220, Radar aus)",
+    "side": "BLUE",
+    "seite": "TWN",
+    "type": "AIR",
+    "anzahl": 4,
+    "gruppe_von": "TWN-AIR-F16B70",
+    "position_nmi": {
+     "x": 50.27,
+     "y": -47.36
+    },
+    "feld": "2515",
+    "kurs_deg": 334,
+    "altitude": "MEDIUM",
+    "radar_on": false,
+    "status": "IN DER LUFT",
+    "auftrag": "Alarmrotte, Luftschirm über Feld 2220, Radar aus",
+    "start": "0436",
+    "ziel_nmi": {
+     "x": 25,
+     "y": 5
+    },
+    "_werte": "vault/hpn_gamestate_werte.json",
+    "am_ziel": false
+   },
+   {
+    "id": "TWN-AIR-M2K-ALARM",
+    "name": "2 × Mirage 2000-5Ei/Di (Alarmrotte, Luftschirm über Feld 2119, Radar aus)",
+    "side": "BLUE",
+    "seite": "TWN",
+    "type": "AIR",
+    "anzahl": 2,
+    "gruppe_von": "TWN-AIR-M2000",
+    "position_nmi": {
+     "x": 15,
+     "y": -5
+    },
+    "feld": "2119",
+    "kurs_deg": 328,
+    "altitude": "MEDIUM",
+    "radar_on": false,
+    "status": "IN DER LUFT",
+    "auftrag": "Alarmrotte, Luftschirm über Feld 2119, Radar aus",
+    "start": "0436",
+    "ziel_nmi": {
+     "x": 15,
+     "y": -5
+    },
+    "_werte": "vault/hpn_gamestate_werte.json",
+    "am_ziel": true
    }
   ],
   "contacts": [
@@ -2175,110 +2859,13 @@
     "kontakt": "#1",
     "seite": "TWN",
     "gm_ref": "CHN-DDG-1",
-    "zug": 1,
-    "zeit": "0430",
+    "zug": 4,
+    "zeit": "0439",
     "sensor": "ES",
     "peilungen": [
      {
       "von": "TWN-AIR-F16-CAP1",
-      "peilung_deg": 273,
-      "genauigkeit_deg": 15.0
-     },
-     {
-      "von": "TWN-AIR-F16-CAP2",
-      "peilung_deg": 284,
-      "genauigkeit_deg": 15.0
-     },
-     {
-      "von": "TWN-AIR-M2K-CAP",
-      "peilung_deg": 291,
-      "genauigkeit_deg": 15.0
-     }
-    ],
-    "emitter": [
-     "Type 760"
-    ],
-    "kreuzpeilung": false,
-    "feld": null,
-    "fehlerradius_nmi": null,
-    "fc_loesung": "NA",
-    "track_turns": 0,
-    "klassifikation": "OBERFLAECHE",
-    "peilung_deg": 273,
-    "bezug": "TWN-AIR-F16-CAP1",
-    "bericht": "Radarsender Type 760; Peilungen: 273° ±15° von TWN-AIR-F16-CAP1 (Feld 2421); 284° ±15° von TWN-AIR-F16-CAP2 (Feld 2220); 291° ±15° von TWN-AIR-M2K-CAP (Feld 2220); keine Kreuzpeilung (Winkelabstand ≤ Summe der Genauigkeiten), Entfernung unbekannt"
-   },
-   {
-    "kontakt": "#2",
-    "seite": "TWN",
-    "gm_ref": "CHN-DDG-2",
-    "zug": 1,
-    "zeit": "0430",
-    "sensor": "ES",
-    "peilungen": [
-     {
-      "von": "TWN-FF-1",
-      "peilung_deg": 292,
-      "genauigkeit_deg": 11.75
-     },
-     {
-      "von": "TWN-FF-2",
-      "peilung_deg": 297,
-      "genauigkeit_deg": 11.75
-     },
-     {
-      "von": "TWN-AIR-F16-CAP1",
-      "peilung_deg": 275,
-      "genauigkeit_deg": 15.0
-     },
-     {
-      "von": "TWN-AIR-F16-CAP2",
-      "peilung_deg": 287,
-      "genauigkeit_deg": 15.0
-     },
-     {
-      "von": "TWN-AIR-M2K-CAP",
-      "peilung_deg": 294,
-      "genauigkeit_deg": 15.0
-     }
-    ],
-    "emitter": [
-     "LJG-346A",
-     "LJQ-364",
-     "LJQ-366",
-     "Type 760"
-    ],
-    "kreuzpeilung": false,
-    "feld": null,
-    "fehlerradius_nmi": null,
-    "fc_loesung": "NA",
-    "track_turns": 0,
-    "klassifikation": "OBERFLAECHE",
-    "peilung_deg": 292,
-    "bezug": "TWN-FF-1",
-    "bericht": "Radarsender LJG-346A, LJQ-364, LJQ-366, Type 760; Peilungen: 292° ±11.75° von TWN-FF-1 (Feld 2120); 297° ±11.75° von TWN-FF-2 (Feld 2119); 275° ±15° von TWN-AIR-F16-CAP1 (Feld 2421); 287° ±15° von TWN-AIR-F16-CAP2 (Feld 2220); 294° ±15° von TWN-AIR-M2K-CAP (Feld 2220); keine Kreuzpeilung (Winkelabstand ≤ Summe der Genauigkeiten), Entfernung unbekannt"
-   },
-   {
-    "kontakt": "#3",
-    "seite": "TWN",
-    "gm_ref": "CHN-DDG-3",
-    "zug": 1,
-    "zeit": "0430",
-    "sensor": "ES",
-    "peilungen": [
-     {
-      "von": "TWN-FF-1",
-      "peilung_deg": 285,
-      "genauigkeit_deg": 11.75
-     },
-     {
-      "von": "TWN-FF-2",
-      "peilung_deg": 289,
-      "genauigkeit_deg": 11.75
-     },
-     {
-      "von": "TWN-AIR-F16-CAP1",
-      "peilung_deg": 272,
+      "peilung_deg": 265,
       "genauigkeit_deg": 15.0
      },
      {
@@ -2288,126 +2875,60 @@
      },
      {
       "von": "TWN-AIR-M2K-CAP",
-      "peilung_deg": 288,
+      "peilung_deg": 311,
+      "genauigkeit_deg": 15.0
+     },
+     {
+      "von": "TWN-AIR-F16-ALARM",
+      "peilung_deg": 308,
+      "genauigkeit_deg": 15.0
+     },
+     {
+      "von": "TWN-AIR-M2K-ALARM",
+      "peilung_deg": 295,
       "genauigkeit_deg": 15.0
      }
     ],
     "emitter": [
-     "LJG-346A",
-     "LJQ-364",
-     "LJQ-366",
+     "LJG-346B",
      "Type 760"
     ],
-    "kreuzpeilung": false,
-    "feld": null,
-    "fehlerradius_nmi": null,
+    "kreuzpeilung": true,
+    "feld": "1621",
+    "position_nmi": {
+     "x": -32.4,
+     "y": 17.1
+    },
+    "fehlerradius_nmi": 28.1,
     "fc_loesung": "NA",
-    "track_turns": 0,
+    "track_turns": 3,
     "klassifikation": "OBERFLAECHE",
-    "peilung_deg": 285,
-    "bezug": "TWN-FF-1",
-    "bericht": "Radarsender LJG-346A, LJQ-364, LJQ-366, Type 760; Peilungen: 285° ±11.75° von TWN-FF-1 (Feld 2120); 289° ±11.75° von TWN-FF-2 (Feld 2119); 272° ±15° von TWN-AIR-F16-CAP1 (Feld 2421); 282° ±15° von TWN-AIR-F16-CAP2 (Feld 2220); 288° ±15° von TWN-AIR-M2K-CAP (Feld 2220); keine Kreuzpeilung (Winkelabstand ≤ Summe der Genauigkeiten), Entfernung unbekannt"
+    "peilung_deg": 265,
+    "bezug": "TWN-AIR-F16-CAP1",
+    "erstkontakt": "0430",
+    "bericht": "Radarsender LJG-346B, Type 760; Peilungen: 265° ±15° von TWN-AIR-F16-CAP1 (Feld 2522); 282° ±15° von TWN-AIR-F16-CAP2 (Feld 2220); 311° ±15° von TWN-AIR-M2K-CAP (Feld 2018); 308° ±15° von TWN-AIR-F16-ALARM (Feld 2515); 295° ±15° von TWN-AIR-M2K-ALARM (Feld 2119); Kreuzpeilung Feld 1621 ±28.1 nm"
    },
    {
-    "kontakt": "#4",
+    "kontakt": "#2",
     "seite": "TWN",
-    "gm_ref": "CHN-DDG-4",
-    "zug": 1,
-    "zeit": "0430",
+    "gm_ref": "CHN-DDG-2",
+    "zug": 4,
+    "zeit": "0439",
     "sensor": "ES",
     "peilungen": [
      {
       "von": "TWN-FF-1",
-      "peilung_deg": 287,
+      "peilung_deg": 288,
       "genauigkeit_deg": 11.75
      },
      {
       "von": "TWN-FF-2",
-      "peilung_deg": 291,
+      "peilung_deg": 292,
       "genauigkeit_deg": 11.75
      },
      {
       "von": "TWN-AIR-F16-CAP1",
-      "peilung_deg": 273,
-      "genauigkeit_deg": 15.0
-     },
-     {
-      "von": "TWN-AIR-F16-CAP2",
-      "peilung_deg": 283,
-      "genauigkeit_deg": 15.0
-     },
-     {
-      "von": "TWN-AIR-M2K-CAP",
-      "peilung_deg": 289,
-      "genauigkeit_deg": 15.0
-     }
-    ],
-    "emitter": [
-     "LJG-346A",
-     "LJQ-364",
-     "LJQ-366",
-     "Type 760"
-    ],
-    "kreuzpeilung": false,
-    "feld": null,
-    "fehlerradius_nmi": null,
-    "fc_loesung": "NA",
-    "track_turns": 0,
-    "klassifikation": "OBERFLAECHE",
-    "peilung_deg": 287,
-    "bezug": "TWN-FF-1",
-    "bericht": "Radarsender LJG-346A, LJQ-364, LJQ-366, Type 760; Peilungen: 287° ±11.75° von TWN-FF-1 (Feld 2120); 291° ±11.75° von TWN-FF-2 (Feld 2119); 273° ±15° von TWN-AIR-F16-CAP1 (Feld 2421); 283° ±15° von TWN-AIR-F16-CAP2 (Feld 2220); 289° ±15° von TWN-AIR-M2K-CAP (Feld 2220); keine Kreuzpeilung (Winkelabstand ≤ Summe der Genauigkeiten), Entfernung unbekannt"
-   },
-   {
-    "kontakt": "#5",
-    "seite": "TWN",
-    "gm_ref": "CHN-FFG-1",
-    "zug": 1,
-    "zeit": "0430",
-    "sensor": "ES",
-    "peilungen": [
-     {
-      "von": "TWN-AIR-F16-CAP1",
-      "peilung_deg": 271,
-      "genauigkeit_deg": 15.0
-     },
-     {
-      "von": "TWN-AIR-F16-CAP2",
-      "peilung_deg": 279,
-      "genauigkeit_deg": 15.0
-     },
-     {
-      "von": "TWN-AIR-M2K-CAP",
-      "peilung_deg": 284,
-      "genauigkeit_deg": 15.0
-     }
-    ],
-    "emitter": [
-     "LJQ-366",
-     "LJQ-382",
-     "Type 760"
-    ],
-    "kreuzpeilung": false,
-    "feld": null,
-    "fehlerradius_nmi": null,
-    "fc_loesung": "NA",
-    "track_turns": 0,
-    "klassifikation": "OBERFLAECHE",
-    "peilung_deg": 271,
-    "bezug": "TWN-AIR-F16-CAP1",
-    "bericht": "Radarsender LJQ-366, LJQ-382, Type 760; Peilungen: 271° ±15° von TWN-AIR-F16-CAP1 (Feld 2421); 279° ±15° von TWN-AIR-F16-CAP2 (Feld 2220); 284° ±15° von TWN-AIR-M2K-CAP (Feld 2220); keine Kreuzpeilung (Winkelabstand ≤ Summe der Genauigkeiten), Entfernung unbekannt"
-   },
-   {
-    "kontakt": "#6",
-    "seite": "TWN",
-    "gm_ref": "CHN-FFG-2",
-    "zug": 1,
-    "zeit": "0430",
-    "sensor": "ES",
-    "peilungen": [
-     {
-      "von": "TWN-AIR-F16-CAP1",
-      "peilung_deg": 275,
+      "peilung_deg": 266,
       "genauigkeit_deg": 15.0
      },
      {
@@ -2417,46 +2938,307 @@
      },
      {
       "von": "TWN-AIR-M2K-CAP",
-      "peilung_deg": 290,
+      "peilung_deg": 315,
+      "genauigkeit_deg": 15.0
+     },
+     {
+      "von": "TWN-AIR-F16-ALARM",
+      "peilung_deg": 310,
+      "genauigkeit_deg": 15.0
+     },
+     {
+      "von": "TWN-AIR-M2K-ALARM",
+      "peilung_deg": 299,
       "genauigkeit_deg": 15.0
      }
     ],
     "emitter": [
+     "LJG-346A",
+     "LJQ-364",
+     "LJQ-366",
+     "Type 760"
+    ],
+    "kreuzpeilung": true,
+    "feld": "1721",
+    "position_nmi": {
+     "x": -28.9,
+     "y": 19.1
+    },
+    "fehlerradius_nmi": 27.7,
+    "fc_loesung": "NA",
+    "track_turns": 3,
+    "klassifikation": "OBERFLAECHE",
+    "peilung_deg": 288,
+    "bezug": "TWN-FF-1",
+    "erstkontakt": "0430",
+    "bericht": "Radarsender LJG-346A, LJQ-364, LJQ-366, Type 760; Peilungen: 288° ±11.75° von TWN-FF-1 (Feld 2120); 292° ±11.75° von TWN-FF-2 (Feld 2120); 266° ±15° von TWN-AIR-F16-CAP1 (Feld 2522); 285° ±15° von TWN-AIR-F16-CAP2 (Feld 2220); 315° ±15° von TWN-AIR-M2K-CAP (Feld 2018); 310° ±15° von TWN-AIR-F16-ALARM (Feld 2515); 299° ±15° von TWN-AIR-M2K-ALARM (Feld 2119); Kreuzpeilung Feld 1721 ±27.7 nm"
+   },
+   {
+    "kontakt": "#3",
+    "seite": "TWN",
+    "gm_ref": "CHN-DDG-3",
+    "zug": 4,
+    "zeit": "0439",
+    "sensor": "ES",
+    "peilungen": [
+     {
+      "von": "TWN-FF-1",
+      "peilung_deg": 282,
+      "genauigkeit_deg": 11.75
+     },
+     {
+      "von": "TWN-FF-2",
+      "peilung_deg": 286,
+      "genauigkeit_deg": 11.75
+     },
+     {
+      "von": "TWN-AIR-F16-CAP1",
+      "peilung_deg": 264,
+      "genauigkeit_deg": 15.0
+     },
+     {
+      "von": "TWN-AIR-F16-CAP2",
+      "peilung_deg": 279,
+      "genauigkeit_deg": 15.0
+     },
+     {
+      "von": "TWN-AIR-M2K-CAP",
+      "peilung_deg": 306,
+      "genauigkeit_deg": 15.0
+     },
+     {
+      "von": "TWN-AIR-F16-ALARM",
+      "peilung_deg": 306,
+      "genauigkeit_deg": 15.0
+     },
+     {
+      "von": "TWN-AIR-M2K-ALARM",
+      "peilung_deg": 292,
+      "genauigkeit_deg": 15.0
+     }
+    ],
+    "emitter": [
+     "LJG-346A",
+     "LJQ-364",
+     "LJQ-366",
+     "Type 760"
+    ],
+    "kreuzpeilung": true,
+    "feld": "1621",
+    "position_nmi": {
+     "x": -35.9,
+     "y": 15.1
+    },
+    "fehlerradius_nmi": 28.5,
+    "fc_loesung": "NA",
+    "track_turns": 3,
+    "klassifikation": "OBERFLAECHE",
+    "peilung_deg": 282,
+    "bezug": "TWN-FF-1",
+    "erstkontakt": "0430",
+    "bericht": "Radarsender LJG-346A, LJQ-364, LJQ-366, Type 760; Peilungen: 282° ±11.75° von TWN-FF-1 (Feld 2120); 286° ±11.75° von TWN-FF-2 (Feld 2120); 264° ±15° von TWN-AIR-F16-CAP1 (Feld 2522); 279° ±15° von TWN-AIR-F16-CAP2 (Feld 2220); 306° ±15° von TWN-AIR-M2K-CAP (Feld 2018); 306° ±15° von TWN-AIR-F16-ALARM (Feld 2515); 292° ±15° von TWN-AIR-M2K-ALARM (Feld 2119); Kreuzpeilung Feld 1621 ±28.5 nm"
+   },
+   {
+    "kontakt": "#4",
+    "seite": "TWN",
+    "gm_ref": "CHN-DDG-4",
+    "zug": 4,
+    "zeit": "0439",
+    "sensor": "ES",
+    "peilungen": [
+     {
+      "von": "TWN-FF-2",
+      "peilung_deg": 287,
+      "genauigkeit_deg": 11.75
+     },
+     {
+      "von": "TWN-AIR-F16-CAP1",
+      "peilung_deg": 265,
+      "genauigkeit_deg": 15.0
+     },
+     {
+      "von": "TWN-AIR-F16-CAP2",
+      "peilung_deg": 281,
+      "genauigkeit_deg": 15.0
+     },
+     {
+      "von": "TWN-AIR-M2K-CAP",
+      "peilung_deg": 307,
+      "genauigkeit_deg": 15.0
+     },
+     {
+      "von": "TWN-AIR-F16-ALARM",
+      "peilung_deg": 306,
+      "genauigkeit_deg": 15.0
+     },
+     {
+      "von": "TWN-AIR-M2K-ALARM",
+      "peilung_deg": 293,
+      "genauigkeit_deg": 15.0
+     }
+    ],
+    "emitter": [
+     "LJG-346A",
+     "LJQ-364",
+     "LJQ-366",
+     "Type 760"
+    ],
+    "kreuzpeilung": true,
+    "feld": "1621",
+    "position_nmi": {
+     "x": -38.2,
+     "y": 17.1
+    },
+    "fehlerradius_nmi": 29.3,
+    "fc_loesung": "NA",
+    "track_turns": 3,
+    "klassifikation": "OBERFLAECHE",
+    "peilung_deg": 287,
+    "bezug": "TWN-FF-2",
+    "erstkontakt": "0430",
+    "bericht": "Radarsender LJG-346A, LJQ-364, LJQ-366, Type 760; Peilungen: 287° ±11.75° von TWN-FF-2 (Feld 2120); 265° ±15° von TWN-AIR-F16-CAP1 (Feld 2522); 281° ±15° von TWN-AIR-F16-CAP2 (Feld 2220); 307° ±15° von TWN-AIR-M2K-CAP (Feld 2018); 306° ±15° von TWN-AIR-F16-ALARM (Feld 2515); 293° ±15° von TWN-AIR-M2K-ALARM (Feld 2119); Kreuzpeilung Feld 1621 ±29.3 nm"
+   },
+   {
+    "kontakt": "#5",
+    "seite": "TWN",
+    "gm_ref": "CHN-FFG-1",
+    "zug": 4,
+    "zeit": "0439",
+    "sensor": "ES",
+    "peilungen": [
+     {
+      "von": "TWN-AIR-F16-CAP1",
+      "peilung_deg": 263,
+      "genauigkeit_deg": 15.0
+     },
+     {
+      "von": "TWN-AIR-F16-CAP2",
+      "peilung_deg": 277,
+      "genauigkeit_deg": 15.0
+     },
+     {
+      "von": "TWN-AIR-M2K-CAP",
+      "peilung_deg": 300,
+      "genauigkeit_deg": 15.0
+     },
+     {
+      "von": "TWN-AIR-F16-ALARM",
+      "peilung_deg": 303,
+      "genauigkeit_deg": 15.0
+     },
+     {
+      "von": "TWN-AIR-M2K-ALARM",
+      "peilung_deg": 287,
+      "genauigkeit_deg": 15.0
+     }
+    ],
+    "emitter": [
+     "LJQ-364",
      "LJQ-366",
      "LJQ-382",
      "Type 760"
     ],
-    "kreuzpeilung": false,
-    "feld": null,
-    "fehlerradius_nmi": null,
+    "kreuzpeilung": true,
+    "feld": "1521",
+    "position_nmi": {
+     "x": -44.2,
+     "y": 13.6
+    },
+    "fehlerradius_nmi": 30.1,
     "fc_loesung": "NA",
-    "track_turns": 0,
+    "track_turns": 3,
     "klassifikation": "OBERFLAECHE",
-    "peilung_deg": 275,
+    "peilung_deg": 263,
     "bezug": "TWN-AIR-F16-CAP1",
-    "bericht": "Radarsender LJQ-366, LJQ-382, Type 760; Peilungen: 275° ±15° von TWN-AIR-F16-CAP1 (Feld 2421); 285° ±15° von TWN-AIR-F16-CAP2 (Feld 2220); 290° ±15° von TWN-AIR-M2K-CAP (Feld 2220); keine Kreuzpeilung (Winkelabstand ≤ Summe der Genauigkeiten), Entfernung unbekannt"
+    "erstkontakt": "0430",
+    "bericht": "Radarsender LJQ-364, LJQ-366, LJQ-382, Type 760; Peilungen: 263° ±15° von TWN-AIR-F16-CAP1 (Feld 2522); 277° ±15° von TWN-AIR-F16-CAP2 (Feld 2220); 300° ±15° von TWN-AIR-M2K-CAP (Feld 2018); 303° ±15° von TWN-AIR-F16-ALARM (Feld 2515); 287° ±15° von TWN-AIR-M2K-ALARM (Feld 2119); Kreuzpeilung Feld 1521 ±30.1 nm"
+   },
+   {
+    "kontakt": "#6",
+    "seite": "TWN",
+    "gm_ref": "CHN-FFG-2",
+    "zug": 4,
+    "zeit": "0439",
+    "sensor": "ES",
+    "peilungen": [
+     {
+      "von": "TWN-AIR-F16-CAP1",
+      "peilung_deg": 267,
+      "genauigkeit_deg": 15.0
+     },
+     {
+      "von": "TWN-AIR-F16-CAP2",
+      "peilung_deg": 283,
+      "genauigkeit_deg": 15.0
+     },
+     {
+      "von": "TWN-AIR-M2K-CAP",
+      "peilung_deg": 306,
+      "genauigkeit_deg": 15.0
+     },
+     {
+      "von": "TWN-AIR-F16-ALARM",
+      "peilung_deg": 306,
+      "genauigkeit_deg": 15.0
+     },
+     {
+      "von": "TWN-AIR-M2K-ALARM",
+      "peilung_deg": 293,
+      "genauigkeit_deg": 15.0
+     }
+    ],
+    "emitter": [
+     "LJQ-364",
+     "LJQ-366",
+     "LJQ-382",
+     "Type 760"
+    ],
+    "kreuzpeilung": true,
+    "feld": "1522",
+    "position_nmi": {
+     "x": -44.2,
+     "y": 20.5
+    },
+    "fehlerradius_nmi": 31.2,
+    "fc_loesung": "NA",
+    "track_turns": 3,
+    "klassifikation": "OBERFLAECHE",
+    "peilung_deg": 267,
+    "bezug": "TWN-AIR-F16-CAP1",
+    "erstkontakt": "0430",
+    "bericht": "Radarsender LJQ-364, LJQ-366, LJQ-382, Type 760; Peilungen: 267° ±15° von TWN-AIR-F16-CAP1 (Feld 2522); 283° ±15° von TWN-AIR-F16-CAP2 (Feld 2220); 306° ±15° von TWN-AIR-M2K-CAP (Feld 2018); 306° ±15° von TWN-AIR-F16-ALARM (Feld 2515); 293° ±15° von TWN-AIR-M2K-ALARM (Feld 2119); Kreuzpeilung Feld 1522 ±31.2 nm"
    },
    {
     "kontakt": "#7",
     "seite": "TWN",
     "gm_ref": "IND-DDG-1",
-    "zug": 1,
-    "zeit": "0430",
+    "zug": 4,
+    "zeit": "0439",
     "sensor": "ES",
     "peilungen": [
      {
       "von": "TWN-AIR-F16-CAP1",
-      "peilung_deg": 248,
+      "peilung_deg": 246,
       "genauigkeit_deg": 15.0
      },
      {
       "von": "TWN-AIR-F16-CAP2",
-      "peilung_deg": 249,
+      "peilung_deg": 250,
       "genauigkeit_deg": 15.0
      },
      {
       "von": "TWN-AIR-M2K-CAP",
-      "peilung_deg": 251,
+      "peilung_deg": 260,
+      "genauigkeit_deg": 15.0
+     },
+     {
+      "von": "TWN-AIR-F16-ALARM",
+      "peilung_deg": 281,
+      "genauigkeit_deg": 15.0
+     },
+     {
+      "von": "TWN-AIR-M2K-ALARM",
+      "peilung_deg": 254,
       "genauigkeit_deg": 15.0
      }
     ],
@@ -2464,52 +3246,139 @@
      "MF-STAR",
      "RAWL-02"
     ],
-    "kreuzpeilung": false,
-    "feld": null,
-    "fehlerradius_nmi": null,
+    "kreuzpeilung": true,
+    "feld": "1317",
+    "position_nmi": {
+     "x": -60.5,
+     "y": -26.4
+    },
+    "fehlerradius_nmi": 33.9,
     "fc_loesung": "NA",
-    "track_turns": 0,
+    "track_turns": 3,
     "klassifikation": "OBERFLAECHE",
-    "peilung_deg": 248,
+    "peilung_deg": 246,
     "bezug": "TWN-AIR-F16-CAP1",
-    "bericht": "Radarsender MF-STAR, RAWL-02; Peilungen: 248° ±15° von TWN-AIR-F16-CAP1 (Feld 2421); 249° ±15° von TWN-AIR-F16-CAP2 (Feld 2220); 251° ±15° von TWN-AIR-M2K-CAP (Feld 2220); keine Kreuzpeilung (Winkelabstand ≤ Summe der Genauigkeiten), Entfernung unbekannt"
+    "erstkontakt": "0430",
+    "bericht": "Radarsender MF-STAR, RAWL-02; Peilungen: 246° ±15° von TWN-AIR-F16-CAP1 (Feld 2522); 250° ±15° von TWN-AIR-F16-CAP2 (Feld 2220); 260° ±15° von TWN-AIR-M2K-CAP (Feld 2018); 281° ±15° von TWN-AIR-F16-ALARM (Feld 2515); 254° ±15° von TWN-AIR-M2K-ALARM (Feld 2119); Kreuzpeilung Feld 1317 ±33.9 nm"
    },
    {
     "kontakt": "#8",
     "seite": "TWN",
     "gm_ref": "IND-FFG-1",
-    "zug": 1,
-    "zeit": "0430",
+    "zug": 4,
+    "zeit": "0439",
     "sensor": "ES",
     "peilungen": [
      {
       "von": "TWN-AIR-F16-CAP1",
-      "peilung_deg": 245,
+      "peilung_deg": 244,
       "genauigkeit_deg": 15.0
      },
      {
       "von": "TWN-AIR-F16-CAP2",
-      "peilung_deg": 245,
+      "peilung_deg": 246,
       "genauigkeit_deg": 15.0
      },
      {
       "von": "TWN-AIR-M2K-CAP",
-      "peilung_deg": 247,
+      "peilung_deg": 254,
+      "genauigkeit_deg": 15.0
+     },
+     {
+      "von": "TWN-AIR-F16-ALARM",
+      "peilung_deg": 276,
+      "genauigkeit_deg": 15.0
+     },
+     {
+      "von": "TWN-AIR-M2K-ALARM",
+      "peilung_deg": 250,
       "genauigkeit_deg": 15.0
      }
     ],
     "emitter": [
      "MF-STAR"
     ],
-    "kreuzpeilung": false,
-    "feld": null,
-    "fehlerradius_nmi": null,
+    "kreuzpeilung": true,
+    "feld": "1316",
+    "position_nmi": {
+     "x": -65.5,
+     "y": -35.0
+    },
+    "fehlerradius_nmi": 36.1,
     "fc_loesung": "NA",
-    "track_turns": 0,
+    "track_turns": 3,
     "klassifikation": "OBERFLAECHE",
-    "peilung_deg": 245,
+    "peilung_deg": 244,
     "bezug": "TWN-AIR-F16-CAP1",
-    "bericht": "Radarsender MF-STAR; Peilungen: 245° ±15° von TWN-AIR-F16-CAP1 (Feld 2421); 245° ±15° von TWN-AIR-F16-CAP2 (Feld 2220); 247° ±15° von TWN-AIR-M2K-CAP (Feld 2220); keine Kreuzpeilung (Winkelabstand ≤ Summe der Genauigkeiten), Entfernung unbekannt"
+    "erstkontakt": "0430",
+    "bericht": "Radarsender MF-STAR; Peilungen: 244° ±15° von TWN-AIR-F16-CAP1 (Feld 2522); 246° ±15° von TWN-AIR-F16-CAP2 (Feld 2220); 254° ±15° von TWN-AIR-M2K-CAP (Feld 2018); 276° ±15° von TWN-AIR-F16-ALARM (Feld 2515); 250° ±15° von TWN-AIR-M2K-ALARM (Feld 2119); Kreuzpeilung Feld 1316 ±36.1 nm"
+   },
+   {
+    "kontakt": "#9",
+    "seite": "TWN",
+    "gm_ref": "IND-AIR-MIG29K-ABF",
+    "zug": 4,
+    "zeit": "0439",
+    "sensor": "Radar",
+    "peilung_deg": 252,
+    "entfernung_nmi": 81.1,
+    "bezug": "TWN-DDG-1",
+    "feld": "1818",
+    "position_nmi": {
+     "x": -11.9,
+     "y": -10.7
+    },
+    "fc_loesung": "NA",
+    "track_turns": 2,
+    "kurs_deg": 67,
+    "fahrt_kts": 450,
+    "ortsfest": false,
+    "klassifikation": "LUFT",
+    "hoehe": "MEDIUM",
+    "anzahl_geschaetzt": "Gruppe (3 oder mehr Luftfahrzeuge, Signatur vergrößert)",
+    "erfasst_von": [
+     "TWN-DDG-1",
+     "TWN-DDG-2",
+     "TWN-TK3-A",
+     "TWN-TK3-B",
+     "TWN-TK3-C",
+     "TWN-TK3-D"
+    ],
+    "erstkontakt": "0433",
+    "emitter": [],
+    "bericht": "Radarkontakt Luft, Höhe MEDIUM, Gruppe (3 oder mehr Luftfahrzeuge, Signatur vergrößert), Feld 1818, Kurs 067°, rund 450 kn, unidentifiziert (keine Kennung)"
+   },
+   {
+    "kontakt": "#10",
+    "seite": "TWN",
+    "gm_ref": "IND-AEW-KA31-1",
+    "zug": 4,
+    "zeit": "0439",
+    "sensor": "Radar",
+    "peilung_deg": 253,
+    "entfernung_nmi": 107.9,
+    "bezug": "TWN-TK3-A",
+    "feld": "1317",
+    "position_nmi": {
+     "x": -60.2,
+     "y": -26.6
+    },
+    "fc_loesung": "NA",
+    "track_turns": 2,
+    "kurs_deg": 35,
+    "fahrt_kts": 50,
+    "ortsfest": false,
+    "klassifikation": "LUFT",
+    "hoehe": "LOW",
+    "anzahl_geschaetzt": "Einzel- oder Rottenziel",
+    "erfasst_von": [
+     "TWN-TK3-A"
+    ],
+    "erstkontakt": "0433",
+    "emitter": [
+     "E-801 Oko"
+    ],
+    "bericht": "Radarkontakt Luft, Höhe LOW, Einzel- oder Rottenziel, Feld 1317, Kurs 035°, rund 50 kn; Radarsender E-801 Oko gepeilt (Typ erkannt)"
    }
   ],
   "anforderungen": []
@@ -2532,24 +3401,29 @@
    "CHN-LHD-1",
    "CHN-LPD-1",
    "CHN-LST-GRP",
+   "CHN-RORO-GRP",
    "CHN-SS-1",
    "CHN-SS-2",
    "CHN-SSN-1",
    "CHN-UAV-CH4B",
    "CHN-UAV-WL2",
    "IND-AEW-KA31",
+   "IND-AEW-KA31-1",
    "IND-AIR-MIG29K",
+   "IND-AIR-MIG29K-ABF",
    "IND-AMPH-1",
    "IND-CV-1",
    "IND-DDG-1",
    "IND-FFG-1",
    "IND-SS-1",
    "TWN-AEW-E2K",
+   "TWN-AIR-F16-ALARM",
    "TWN-AIR-F16-CAP1",
    "TWN-AIR-F16-CAP2",
    "TWN-AIR-F16B70",
    "TWN-AIR-FCK1",
    "TWN-AIR-M2000",
+   "TWN-AIR-M2K-ALARM",
    "TWN-AIR-M2K-CAP",
    "TWN-BDE-1",
    "TWN-DDG-1",
@@ -2562,8 +3436,16 @@
    "TWN-HEL-S70-DDG1",
    "TWN-HEL-S70-FF1",
    "TWN-HEL-S70-FFG1",
+   "TWN-HF-A",
+   "TWN-HF-B",
+   "TWN-HF-C",
+   "TWN-HF-D",
    "TWN-SS-1",
-   "TWN-SS-2"
+   "TWN-SS-2",
+   "TWN-TK3-A",
+   "TWN-TK3-B",
+   "TWN-TK3-C",
+   "TWN-TK3-D"
   ],
   "missiles_in_flight": [],
   "torpedoes_in_flight": [],
@@ -2579,7 +3461,7 @@
  "dice_log": [
   {
    "datei": "vault/wuerfe_ZI.json (gitignoriert)",
-   "anzahl": 9
+   "anzahl": 93
   }
  ],
  "turn_log": [
@@ -2593,11 +3475,35 @@
    "art": "INTERMEDIATE",
    "ereignis": "Bewegung, Starts, Ortung; erster Kontakt beider Lager um 0430; Halt am ersten Entscheidungspunkt",
    "seed": 20310301
+  },
+  {
+   "zug": 2,
+   "zeit": "0430-0433",
+   "art": "TACTICAL",
+   "seed": 20310302,
+   "ereignis": "Bewegung, Ortung; kein Kampf"
+  },
+  {
+   "zug": 3,
+   "zeit": "0433-0436",
+   "art": "TACTICAL",
+   "seed": 20310303,
+   "ereignis": "TWN: stehender Befehl »Luftangriff« ausgelöst durch #9 — wirkt ab Plotphase Zug 4."
+  },
+  {
+   "zug": 4,
+   "zeit": "0436-0439",
+   "art": "TACTICAL",
+   "seed": 20310304,
+   "ereignis": "TWN stehender Befehl »Luftangriff« ausgeführt: Kee Lung 1/2 Suchradare SPS-49, SPS-48E, SPS-55 AN; alle vier Tien-Kung-Batterien Radar AN; Alarmrotten starten (4 F-16 Hualien → Feld 2220, 2 Mirage Hsinchu → Feld 2119, Radar aus). Bereitzeit erfüllt (Alarm seit 0400, Small 20 min)."
   }
  ],
  "halt": {
-  "zeit": "0430",
-  "grund": "erster Feindkontakt beider Lager (Ortungsphase Zug 1)",
-  "naechster_zug": "Tactical Turn 2 (0430–0433), Seed 20310302"
+  "zeit": "0439",
+  "grund": "IND: Ortung/Klassifikation taiwanischer Schiffe — #6 (ES, Sender SPS-48E, SPS-49(v)5); IND: Ortung/Klassifikation taiwanischer Schiffe — #7 (ES, Sender SPS-48E, SPS-49(v)5); IND: Abfang — MiG-29K-Flug 17.5 nm vor Kontakt #2 (in Reichweite der eigenen Luft-Luft-Flugkörper); IND: Abfang — MiG-29K-Flug 27.5 nm vor Kontakt #5 (in Reichweite der eigenen Luft-Luft-Flugkörper)",
+  "naechster_zug": "Tactical Turn 5 (0439–0442), Seed 20310305"
+ },
+ "stehende_befehle_status": {
+  "TWN_luftangriff": "ausgeloest"
  }
 }

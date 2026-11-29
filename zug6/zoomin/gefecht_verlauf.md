@@ -1,6 +1,6 @@
 # ZI-2031-01 · Gefechtsverlauf (Kurzfassung, wertefrei)
 
-*Nur Spielleitung (enthält beide Seiten). Harpoon-Werte, Würfe und Rechnung: `vault/gefecht_protokoll_bis_0430.md` (lokal).*
+*Nur Spielleitung (enthält beide Seiten). Harpoon-Werte, Würfe und Rechnung: `vault/gefecht_protokoll_bis_0430.md` und `vault/gefecht_protokoll_bis_0439.md` (lokal).*
 
 ## Harpoon-Zug 1 · 0400–0430 · Intermediate (Annäherung)
 
@@ -37,3 +37,38 @@ Frühwarner E-2K startet nach Regel erst 0440. Chinesische und indische Flugzeug
 **Jetzt zu entscheiden.** China: Umgang mit drei unidentifizierten Luftkontakten (Feuerregel gilt nur für erkannte
 Kampfflugzeuge), Zahl und Ladung der Luftmittel, Fahrt zum Treffpunkt, Meldung an Indien. Indien: dasselbe für zwei Kontakte
 unter »nur Selbstverteidigung«, Start und Ladung der Aufklärer, Meldung an China. Taiwan (KI, Zug 2): nach Sichtdatei.
+
+## Harpoon-Züge 2–4 · 0430–0439 · Tactical (3-Minuten-Züge)
+
+**Berichtigung des Stands (Z6-ZI-06).** Die 40 Landungsschiffe Type 072 aus Zug 1 überstiegen den Klassenbestand und gelten nicht.
+Die Landungsgruppe führt 15 Type 072 (acht davon mit Indiens 2 000 Mann) und 7 requirierte zivile Ro-Ro-Fähren als langsame,
+ungepanzerte Transporter für den Rest der chinesischen Truppe [S]. Die Fähren liefen in Zug 1 passiv mit; an der Ortung änderte das
+nichts. Taiwans Küstenbatterien (vier Tien Kung III, vier Hsiung Feng II/III) stehen jetzt als Einheiten im Stand.
+
+**Befehle.** Indien: vier MiG-29K auf Abfangkurs Feld 2220 (Start 0430 im 30-Sekunden-Takt, Radar aus, Führung über das
+Schiffsradar), ein Ka-31 kreist 5 nm vor dem Verband mit Radar an, Kalvari deckt die Flanke zur Taiwanseite (fällt bei 21 kn des
+Verbands zurück). China: 18 kn zum Treffpunkt; Frühwarner ab 0440; der Luftschlag auf die Flugplätze (Kriterium: zwölf J-16 mit
+Anti-Startbahn-Munition, je Militärflugplatz vier) ist frühestens 0500 startbereit. Taiwan: Wartestellungen unter der Küste,
+Jagdschirm verlegt nach Nordost (Feld 2522) und Südwest (Feld 2018), Frühwarner E-2K nach Bereitzeit erst 0440.
+Doktrinvarianz Taiwans aus dem Startwurf angewandt (vorsichtiger in Tempo und Risiko).
+
+**0433.** Die Flugabwehrbatterie Linkou erfasst die indische Vierergruppe im Steigflug; Chinas Geleit sieht sie ebenfalls, ohne
+Kennung. Taiwans Jäger peilen das Radar des indischen Hubschraubers.
+**0436.** Taiwan hat Kurs und Fahrt der Gruppe (auf die Küste zu, unter 80 nm): Taiwans stehender Befehl »Luftangriff« ist ausgelöst.
+Die indischen MiG-29K peilen das Flugabwehrradar Linkou.
+**0436–0439.** Taiwan schaltet zu Beginn des Zuges die Suchradare beider Kidd-Zerstörer und aller Tien-Kung-Batterien ein und
+startet die Alarmrotten (vier F-16 aus Hualien, zwei Mirage aus Hsinchu). In der Ortung um 0439 peilen die MiG-29K beide Zerstörer und drei weitere Flugabwehrradare — Typ
+erkannt, keine Entfernung. Die MiG-29K stehen rund 17 nm vor der Mirage-Rotte (Feld 2018). Chinas Geleit sieht die beiden
+neuen Gruppen über Taiwan, ohne Kennung. Taiwan hat jetzt Kreuzpeilungen auf Chinas Geleit und Indiens Geleitschiffe
+(Landungsgruppe, Vikrant und alle U-Boote weiter ungeortet).
+
+**Kampf und Verluste:** keine. Würfe: 84 (61 ES-Ersterfassungen, davon 7 ohne Erfolg; 23 Sonarwürfe
+mit 1–2 % Chance, 0 Erfolg). China-Rückzugsauflage nicht berührt.
+
+**Halt 0439** — Entscheidungspunkt Indiens: Abfang der MiG-29K (Kontakt in Reichweite der eigenen Luft-Luft-Flugkörper) und Ortung und
+Klassifikation taiwanischer Kriegsschiffe (Kidd-Klasse) über ihre Radare.
+
+**Jetzt zu entscheiden.** Indien: Weiterflug, Abdrehen oder Halten der MiG-29K vor einer Luftabwehr, die jetzt sendet; Feuerregel;
+Umgang mit den gepeilten Zerstörern; Meldung an China; Kalvari. China: Lage um zwei neue Luftgruppen über Taiwan und eine
+unidentifizierte Gruppe aus Süden; Luftschlag (Zahl/Ladung nach Kriterium bestätigen oder ändern); Frühwarner-Station. Taiwan (KI,
+Zug 5): nach `vault/twn_sicht_t0439.json`.
