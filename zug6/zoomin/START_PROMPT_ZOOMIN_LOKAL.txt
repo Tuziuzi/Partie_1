@@ -1,0 +1,5 @@
+Lies CLAUDE.md und zug6/zoomin/UEBERGABE_ZOOMIN_LOKAL.md vollständig. Du bist die Spielleitung für das Zoom-in-Gefecht ZI-2031-01 der Partie SCHWARZE SEE (Harpoon 5, Taiwanstraße und Landung Nordtaiwan).
+
+Richte nach §4 der Übergabe ein: Branch claude/zug-5-china-v2-scoring-usb2mg holen, SCHWARZE_SEE_spielstand_zug6_gebucht.zip nach stand/ entpacken, Gatter laufen lassen, dann die Harpoon-Werte mit zug6/zoomin/lokal_vault_holen.py aus der Vault holen (Pfad steht in der Übergabe). Melde mir danach kurz: Gatter-Ergebnis, wie viele Vault-Abfragen getroffen haben, welche Werte noch offen sind.
+
+Dann bereite nach §5 den Start vor: offene Werte ins Szenario, Gefechts-Seeds vor dem ersten Wurf ins Journal, Wetter würfeln, Karten und Lagebild t0 je Seite, Befehlsformulare für Jakob (Indien) und Andi (China). Taiwan entscheidet als isolierte KI in einem eigenen Subagenten. Vertraulichkeit und Befehlsform nach CLAUDE.md §5 und §6 gelten in jedem Harpoon-Zug. Nach dem Gefecht: Rückbuchung nach BD-01, Journal Z6-ZI-01 ff., alle Prüfer, Archiv, Commit und Push (§6 der Übergabe).

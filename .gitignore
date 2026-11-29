@@ -1,3 +1,6 @@
 stand/
 __pycache__/
 *.pyc
+
+# Harpoon-Werte aus gekauften Buechern bleiben lokal
+zug6/zoomin/vault/
