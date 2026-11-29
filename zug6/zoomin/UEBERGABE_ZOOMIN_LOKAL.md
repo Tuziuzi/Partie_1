@@ -72,6 +72,29 @@ Konkrete Klassen und Harpoon-Werte: `zug6/zoomin/szenario_ZI-2031-01.json` (soba
 5. Ende: Verluste je Seite → Rückübersetzung nach BD-01 auf groundForces (Delta V) und ERDE-01 unter der
    Gefechts-ID, Journaleinträge **Z6-ZI-01 ff.**, Gatter + wn01 + wn02 + zh01 pruefe.
 
+## 6a. Aufbau liegt vor (Cloud, 29.11.2026) — vor dem ersten Wurf zu klären
+
+Vorhanden: `szenario_ZI-2031-01.json`, `hpn_gamestate_ZI-2031-01.json` (nur Spielleitung), `karte_gm.html`,
+`karte_IND.html`, `karte_CHN.html` (KA-01-Seekarte, GEBCO, 10-nm-Felder), `lagebild_IND_t0.html`,
+`lagebild_CHN_t0.html`, `ki_twn_briefing.json`, `gg01/`, Formulare `zug6/rueckfragen/Befehle_ZI_2031_01_Z1_*.html`.
+Klassen (Vorschlag, von den Spielern zu bestätigen): China 1× Type 055, 3× Type 052D, 2× Type 054A, Type 075,
+Type 071, 3× Type 039B; 24 J-16, 12 J-10C, 12 J-20A, 24 GJ-2, 12 Z-10. Indien Vikrant, Visakhapatnam, Nilgiri
+(P-17A), 1× Kalvari, 16 MiG-29K (die drei großen Schiffe schließen den Träger ein). Taiwan 2× Kee Lung,
+2× Cheng Kung, 2× Kang Ding, Hai Kun, Hai Lung; 16 F-16V, 6 Mirage 2000-5, 14 F-CK-1, 8 AH-64E; 40 M1A2T, 12 RT-2000.
+
+Offen (Tisch bzw. Spielleitung, vor dem ersten Wurf im Journal):
+1. **Vault:** Für die heutige indische Marine gibt es keinen Band; die Treffer »Vikrant«/»Nilgiri« in sitrep_66
+   sind die Schiffe von 1984 und dürfen NICHT verwendet werden.
+2. **Transportraum:** 10 000 Mann Chinas passen nicht auf Type 075 + 071; Indien hat kein Landungsschiff im Paket.
+3. **Nicht im Paket:** taiwanische Küstenbatterien und Flugabwehr, feste Radare, Bordhubschrauber, AEW, Tanker.
+4. **Umwelt** ohne Regelort (Seegang, Sicht, Wind, Regen); Datum 15.04.2031, 04:00 Uhr als Vorschlag; Oberflächenduct
+   wird beim Start gewürfelt (25 %, wenn Wind ≤ 5 kn).
+5. **Setzungen [S]:** Lagerteilung »keine« (kein gemeinsamer Datenlink belegt), Messung der 30-%-Auflage nach
+   LW-01-Gewichten, v beschädigter Schiffe = DP-Verlust/DP-max, Bedingung für das Durchkommen, Startzonen und
+   Grenze TW-N, KI-Doktrin `seekrieg_vorsichtig`.
+6. Stufe 2 (Camberley): SSR und Landkarte TW-N fehlen noch.
+7. Anfangskontakte durch Satelliten; Vorzeichen der vps-Differenz (OF-HK-106).
+
 ## 6. Rückgabe an die Kampagne
 
 - Gefechtsprotokoll `zug6/zoomin/gefecht_ZI-2031-01.md`, Würfe `zug6/zoomin/wuerfe.json`,
