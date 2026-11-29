@@ -1,0 +1,1743 @@
+{
+ "_blatt": "Spielstand des Excon ZI-2031-01 — NUR SPIELLEITUNG. Format harpoon5-game-master:references/game-state.md §1/§2, Zusatzfelder §5 (GG-01). Keine Würfe bis zum ersten Befehl.",
+ "scenario": "ZI-2031-01 Taiwanstraße / Landung TW-N",
+ "turn_type": "INTERMEDIATE",
+ "turn_number": 0,
+ "game_time": "0400",
+ "environment": {
+  "sea_state": null,
+  "visibility_pct": null,
+  "time_of_day": "NIGHT",
+  "moon_phase": "QUARTER",
+  "layer_depth": null,
+  "duct": null,
+  "rain": null,
+  "water_depth_m": 67,
+  "wind_speed_kts": null,
+  "wind_dir_deg": null,
+  "biologics": null,
+  "shipping_traffic": null,
+  "_offen": "None = RULES-GAP/Tisch (szenario.umwelt); duct = Wurf beim Start"
+ },
+ "seiten": [
+  {
+   "id": "CHN",
+   "art": "mensch",
+   "lager": "ANGREIFER",
+   "block": "red",
+   "name": "China (Andi)"
+  },
+  {
+   "id": "IND",
+   "art": "mensch",
+   "lager": "ANGREIFER",
+   "block": "red",
+   "name": "Indien (Jakob)"
+  },
+  {
+   "id": "TWN",
+   "art": "ki",
+   "lager": "TAIWAN",
+   "block": "blue",
+   "name": "Taiwan (KI A2, GG-01)"
+  }
+ ],
+ "lager": [
+  {
+   "id": "ANGREIFER",
+   "name": "Indien und China",
+   "teilung": {
+    "regel": "keine"
+   },
+   "_lesart": "[S] kein gemeinsamer Datenlink belegt; Startzonen und Kräftepakete beider sind aus den Bestätigungen bekannt. Tischfrage: Verbindungsoffiziere/Link → 'teilweise' mit Klasse 'einheit'"
+  },
+  {
+   "id": "TAIWAN",
+   "name": "Taiwan",
+   "teilung": {
+    "regel": "keine"
+   }
+  }
+ ],
+ "ziele": [
+  {
+   "id": "ZIEL-TWN-N",
+   "bezeichnung": "Landungskopf TW-N bilden und halten (Taipeh, Keelung, Taoyuan)",
+   "art": "Landeabschnitt",
+   "position_nmi": {
+    "x": 45.39,
+    "y": 4.79
+   },
+   "bekannt_fuer": [
+    "CHN",
+    "IND"
+   ]
+  },
+  {
+   "id": "ZIEL-TWN-VERT",
+   "bezeichnung": "Nordtaiwan verteidigen, Landung verhindern",
+   "art": "Verteidigung",
+   "position_nmi": {
+    "x": 52.57,
+    "y": 2.02
+   },
+   "bekannt_fuer": [
+    "TWN"
+   ]
+  }
+ ],
+ "red": {
+  "units": [
+   {
+    "id": "CHN-DDG-1",
+    "name": "Type 055 [Renhai] (CHN-DDG-1)",
+    "side": "RED",
+    "seite": "CHN",
+    "type": "DDG",
+    "klasse_real": "Type 055 [Renhai]",
+    "harpoon_klasse_vault": {
+     "kind": "ship",
+     "query": "Type 055",
+     "book": "chinas_navy"
+    },
+    "size_class": null,
+    "position_nmi": {
+     "x": -29.98,
+     "y": 26.92
+    },
+    "feld": "1722",
+    "course_deg": null,
+    "speed_kts": null,
+    "depth": "SURFACE",
+    "altitude": null,
+    "damage_pts_max": null,
+    "damage_pts_current": null,
+    "speed_max_kts": null,
+    "speed_current_max_kts": null,
+    "emcon": "nach erstem Befehl",
+    "radar_on": null,
+    "sonar_mode": null,
+    "status": "OK",
+    "critical_hits": [],
+    "fire_flooding": [],
+    "weapons": {
+     "_bezeichnung_real": [
+      "HHQ-9B (VLS)",
+      "YJ-18 (VLS)",
+      "YJ-21 (VLS, Zuordnung offen)",
+      "H/PJ-38 130 mm",
+      "HHQ-10",
+      "Type 346B Radar"
+     ],
+     "_werte": "offen (Vault)"
+    },
+    "sensors": {
+     "_werte": "offen (Vault)"
+    },
+    "fire_control": {
+     "contacts_held": [],
+     "solutions": {}
+    },
+    "battery_charge": null,
+    "lw01": "grosskampfschiff",
+    "herkunft": "VR China, Jiangnan/Dalian; PLAN-Dienst seit 2020",
+    "rolle": "Flaggschiff Ueberwasserkampfgruppe (SAG)",
+    "notes": "",
+    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+   },
+   {
+    "id": "CHN-DDG-2",
+    "name": "Type 052D [Luyang III] (CHN-DDG-2)",
+    "side": "RED",
+    "seite": "CHN",
+    "type": "DDG",
+    "klasse_real": "Type 052D [Luyang III]",
+    "harpoon_klasse_vault": {
+     "kind": "ship",
+     "query": "Type 052D",
+     "book": "chinas_navy"
+    },
+    "size_class": null,
+    "position_nmi": {
+     "x": -26.52,
+     "y": 28.92
+    },
+    "feld": "1722",
+    "course_deg": null,
+    "speed_kts": null,
+    "depth": "SURFACE",
+    "altitude": null,
+    "damage_pts_max": null,
+    "damage_pts_current": null,
+    "speed_max_kts": null,
+    "speed_current_max_kts": null,
+    "emcon": "nach erstem Befehl",
+    "radar_on": null,
+    "sonar_mode": null,
+    "status": "OK",
+    "critical_hits": [],
+    "fire_flooding": [],
+    "weapons": {
+     "_bezeichnung_real": [
+      "HHQ-9B (VLS)",
+      "YJ-18 (VLS)",
+      "H/PJ-45 130 mm",
+      "HHQ-10",
+      "Type 346A Radar"
+     ],
+     "_werte": "offen (Vault)"
+    },
+    "sensors": {
+     "_werte": "offen (Vault)"
+    },
+    "fire_control": {
+     "contacts_held": [],
+     "solutions": {}
+    },
+    "battery_charge": null,
+    "lw01": "grosskampfschiff",
+    "herkunft": "VR China, Jiangnan/Dalian; seit 2014",
+    "rolle": "SAG",
+    "notes": "",
+    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+   },
+   {
+    "id": "CHN-DDG-3",
+    "name": "Type 052D [Luyang III] (CHN-DDG-3)",
+    "side": "RED",
+    "seite": "CHN",
+    "type": "DDG",
+    "klasse_real": "Type 052D [Luyang III]",
+    "harpoon_klasse_vault": {
+     "kind": "ship",
+     "query": "Type 052D",
+     "book": "chinas_navy"
+    },
+    "size_class": null,
+    "position_nmi": {
+     "x": -33.44,
+     "y": 24.92
+    },
+    "feld": "1622",
+    "course_deg": null,
+    "speed_kts": null,
+    "depth": "SURFACE",
+    "altitude": null,
+    "damage_pts_max": null,
+    "damage_pts_current": null,
+    "speed_max_kts": null,
+    "speed_current_max_kts": null,
+    "emcon": "nach erstem Befehl",
+    "radar_on": null,
+    "sonar_mode": null,
+    "status": "OK",
+    "critical_hits": [],
+    "fire_flooding": [],
+    "weapons": {
+     "_bezeichnung_real": [
+      "wie CHN-DDG-2"
+     ],
+     "_werte": "offen (Vault)"
+    },
+    "sensors": {
+     "_werte": "offen (Vault)"
+    },
+    "fire_control": {
+     "contacts_held": [],
+     "solutions": {}
+    },
+    "battery_charge": null,
+    "lw01": "grosskampfschiff",
+    "herkunft": "wie CHN-DDG-2",
+    "rolle": "SAG",
+    "notes": "",
+    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+   },
+   {
+    "id": "CHN-DDG-4",
+    "name": "Type 052D [Luyang III] (CHN-DDG-4)",
+    "side": "RED",
+    "seite": "CHN",
+    "type": "DDG",
+    "klasse_real": "Type 052D [Luyang III]",
+    "harpoon_klasse_vault": {
+     "kind": "ship",
+     "query": "Type 052D",
+     "book": "chinas_navy"
+    },
+    "size_class": null,
+    "position_nmi": {
+     "x": -35.79,
+     "y": 26.92
+    },
+    "feld": "1622",
+    "course_deg": null,
+    "speed_kts": null,
+    "depth": "SURFACE",
+    "altitude": null,
+    "damage_pts_max": null,
+    "damage_pts_current": null,
+    "speed_max_kts": null,
+    "speed_current_max_kts": null,
+    "emcon": "nach erstem Befehl",
+    "radar_on": null,
+    "sonar_mode": null,
+    "status": "OK",
+    "critical_hits": [],
+    "fire_flooding": [],
+    "weapons": {
+     "_bezeichnung_real": [
+      "wie CHN-DDG-2"
+     ],
+     "_werte": "offen (Vault)"
+    },
+    "sensors": {
+     "_werte": "offen (Vault)"
+    },
+    "fire_control": {
+     "contacts_held": [],
+     "solutions": {}
+    },
+    "battery_charge": null,
+    "lw01": "grosskampfschiff",
+    "herkunft": "wie CHN-DDG-2",
+    "rolle": "Geleit Landungsgruppe",
+    "notes": "",
+    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+   },
+   {
+    "id": "CHN-FFG-1",
+    "name": "Type 054A [Jiangkai II] (CHN-FFG-1)",
+    "side": "RED",
+    "seite": "CHN",
+    "type": "FFG",
+    "klasse_real": "Type 054A [Jiangkai II]",
+    "harpoon_klasse_vault": {
+     "kind": "ship",
+     "query": "Type 054A",
+     "book": "chinas_navy"
+    },
+    "size_class": null,
+    "position_nmi": {
+     "x": -41.79,
+     "y": 23.46
+    },
+    "feld": "1522",
+    "course_deg": null,
+    "speed_kts": null,
+    "depth": "SURFACE",
+    "altitude": null,
+    "damage_pts_max": null,
+    "damage_pts_current": null,
+    "speed_max_kts": null,
+    "speed_current_max_kts": null,
+    "emcon": "nach erstem Befehl",
+    "radar_on": null,
+    "sonar_mode": null,
+    "status": "OK",
+    "critical_hits": [],
+    "fire_flooding": [],
+    "weapons": {
+     "_bezeichnung_real": [
+      "HHQ-16 (VLS)",
+      "YJ-83",
+      "76 mm",
+      "Yu-8 (VLS)"
+     ],
+     "_werte": "offen (Vault)"
+    },
+    "sensors": {
+     "_werte": "offen (Vault)"
+    },
+    "fire_control": {
+     "contacts_held": [],
+     "solutions": {}
+    },
+    "battery_charge": null,
+    "lw01": "grosskampfschiff",
+    "herkunft": "VR China, Hudong/Huangpu; seit 2008",
+    "rolle": "Geleit Landungsgruppe (U-Jagd)",
+    "notes": "",
+    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+   },
+   {
+    "id": "CHN-FFG-2",
+    "name": "Type 054A [Jiangkai II] (CHN-FFG-2)",
+    "side": "RED",
+    "seite": "CHN",
+    "type": "FFG",
+    "klasse_real": "Type 054A [Jiangkai II]",
+    "harpoon_klasse_vault": {
+     "kind": "ship",
+     "query": "Type 054A",
+     "book": "chinas_navy"
+    },
+    "size_class": null,
+    "position_nmi": {
+     "x": -41.79,
+     "y": 30.38
+    },
+    "feld": "1523",
+    "course_deg": null,
+    "speed_kts": null,
+    "depth": "SURFACE",
+    "altitude": null,
+    "damage_pts_max": null,
+    "damage_pts_current": null,
+    "speed_max_kts": null,
+    "speed_current_max_kts": null,
+    "emcon": "nach erstem Befehl",
+    "radar_on": null,
+    "sonar_mode": null,
+    "status": "OK",
+    "critical_hits": [],
+    "fire_flooding": [],
+    "weapons": {
+     "_bezeichnung_real": [
+      "wie CHN-FFG-1"
+     ],
+     "_werte": "offen (Vault)"
+    },
+    "sensors": {
+     "_werte": "offen (Vault)"
+    },
+    "fire_control": {
+     "contacts_held": [],
+     "solutions": {}
+    },
+    "battery_charge": null,
+    "lw01": "grosskampfschiff",
+    "herkunft": "wie CHN-FFG-1",
+    "rolle": "Geleit Landungsgruppe (U-Jagd)",
+    "notes": "",
+    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+   },
+   {
+    "id": "CHN-LHD-1",
+    "name": "Type 075 [Yushen] (CHN-LHD-1)",
+    "side": "RED",
+    "seite": "CHN",
+    "type": "LHD",
+    "klasse_real": "Type 075 [Yushen]",
+    "harpoon_klasse_vault": {
+     "kind": "ship",
+     "query": "Type 075",
+     "book": "chinas_navy"
+    },
+    "size_class": null,
+    "position_nmi": {
+     "x": -39.79,
+     "y": 28.11
+    },
+    "feld": "1622",
+    "course_deg": null,
+    "speed_kts": null,
+    "depth": "SURFACE",
+    "altitude": null,
+    "damage_pts_max": null,
+    "damage_pts_current": null,
+    "speed_max_kts": null,
+    "speed_current_max_kts": null,
+    "emcon": "nach erstem Befehl",
+    "radar_on": null,
+    "sonar_mode": null,
+    "status": "OK",
+    "critical_hits": [],
+    "fire_flooding": [],
+    "weapons": {
+     "_bezeichnung_real": [
+      "HHQ-10",
+      "H/PJ-11 30 mm"
+     ],
+     "_werte": "offen (Vault)"
+    },
+    "sensors": {
+     "_werte": "offen (Vault)"
+    },
+    "fire_control": {
+     "contacts_held": [],
+     "solutions": {}
+    },
+    "battery_charge": null,
+    "lw01": "grosskampfschiff",
+    "herkunft": "VR China, Hudong-Zhonghua; seit 2021",
+    "rolle": "Landungsgruppe; traegt die 12 Kampfhubschrauber",
+    "notes": "amphibisches Grossschiff als 'grosskampfschiff' gezaehlt (LW-01 kennt keine eigene Klasse) [S]",
+    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+   },
+   {
+    "id": "CHN-LPD-1",
+    "name": "Type 071 [Yuzhao] (CHN-LPD-1)",
+    "side": "RED",
+    "seite": "CHN",
+    "type": "LPD",
+    "klasse_real": "Type 071 [Yuzhao]",
+    "harpoon_klasse_vault": {
+     "kind": "ship",
+     "query": "Type 071",
+     "book": "chinas_navy"
+    },
+    "size_class": null,
+    "position_nmi": {
+     "x": -39.79,
+     "y": 25.72
+    },
+    "feld": "1622",
+    "course_deg": null,
+    "speed_kts": null,
+    "depth": "SURFACE",
+    "altitude": null,
+    "damage_pts_max": null,
+    "damage_pts_current": null,
+    "speed_max_kts": null,
+    "speed_current_max_kts": null,
+    "emcon": "nach erstem Befehl",
+    "radar_on": null,
+    "sonar_mode": null,
+    "status": "OK",
+    "critical_hits": [],
+    "fire_flooding": [],
+    "weapons": {
+     "_bezeichnung_real": [
+      "76 mm",
+      "AK-630 30 mm"
+     ],
+     "_werte": "offen (Vault)"
+    },
+    "sensors": {
+     "_werte": "offen (Vault)"
+    },
+    "fire_control": {
+     "contacts_held": [],
+     "solutions": {}
+    },
+    "battery_charge": null,
+    "lw01": "grosskampfschiff",
+    "herkunft": "VR China, Hudong-Zhonghua; seit 2007",
+    "rolle": "Landungsgruppe",
+    "notes": "wie CHN-LHD-1 [S]",
+    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+   },
+   {
+    "id": "CHN-SS-1",
+    "name": "Type 039B [Yuan] (CHN-SS-1)",
+    "side": "RED",
+    "seite": "CHN",
+    "type": "SSP",
+    "klasse_real": "Type 039B [Yuan]",
+    "harpoon_klasse_vault": {
+     "kind": "ship",
+     "query": "Yuan",
+     "book": "chinas_navy"
+    },
+    "size_class": null,
+    "position_nmi": {
+     "x": -17.42,
+     "y": 30.28
+    },
+    "feld": "1823",
+    "course_deg": null,
+    "speed_kts": null,
+    "depth": "SHALLOW (Band nach Befehl)",
+    "altitude": null,
+    "damage_pts_max": null,
+    "damage_pts_current": null,
+    "speed_max_kts": null,
+    "speed_current_max_kts": null,
+    "emcon": "nach erstem Befehl",
+    "radar_on": null,
+    "sonar_mode": null,
+    "status": "OK",
+    "critical_hits": [],
+    "fire_flooding": [],
+    "weapons": {
+     "_bezeichnung_real": [
+      "Yu-6 533 mm",
+      "YJ-82 (Rohrstart)"
+     ],
+     "_werte": "offen (Vault)"
+    },
+    "sensors": {
+     "_werte": "offen (Vault)"
+    },
+    "fire_control": {
+     "contacts_held": [],
+     "solutions": {}
+    },
+    "battery_charge": "offen (Vault)",
+    "lw01": "u_boot",
+    "herkunft": "VR China, Wuchang/Jiangnan; AIP",
+    "rolle": "Vorposten Strasse",
+    "notes": "",
+    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+   },
+   {
+    "id": "CHN-SS-2",
+    "name": "Type 039B [Yuan] (CHN-SS-2)",
+    "side": "RED",
+    "seite": "CHN",
+    "type": "SSP",
+    "klasse_real": "Type 039B [Yuan]",
+    "harpoon_klasse_vault": {
+     "kind": "ship",
+     "query": "Yuan",
+     "book": "chinas_navy"
+    },
+    "size_class": null,
+    "position_nmi": {
+     "x": -33.34,
+     "y": 14.36
+    },
+    "feld": "1621",
+    "course_deg": null,
+    "speed_kts": null,
+    "depth": "SHALLOW (Band nach Befehl)",
+    "altitude": null,
+    "damage_pts_max": null,
+    "damage_pts_current": null,
+    "speed_max_kts": null,
+    "speed_current_max_kts": null,
+    "emcon": "nach erstem Befehl",
+    "radar_on": null,
+    "sonar_mode": null,
+    "status": "OK",
+    "critical_hits": [],
+    "fire_flooding": [],
+    "weapons": {
+     "_bezeichnung_real": [
+      "wie CHN-SS-1"
+     ],
+     "_werte": "offen (Vault)"
+    },
+    "sensors": {
+     "_werte": "offen (Vault)"
+    },
+    "fire_control": {
+     "contacts_held": [],
+     "solutions": {}
+    },
+    "battery_charge": "offen (Vault)",
+    "lw01": "u_boot",
+    "herkunft": "wie CHN-SS-1",
+    "rolle": "Vorposten Strasse",
+    "notes": "",
+    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+   },
+   {
+    "id": "CHN-SS-3",
+    "name": "Type 039B [Yuan] (CHN-SS-3)",
+    "side": "RED",
+    "seite": "CHN",
+    "type": "SSP",
+    "klasse_real": "Type 039B [Yuan]",
+    "harpoon_klasse_vault": {
+     "kind": "ship",
+     "query": "Yuan",
+     "book": "chinas_navy"
+    },
+    "size_class": null,
+    "position_nmi": {
+     "x": -39.17,
+     "y": 36.11
+    },
+    "feld": "1623",
+    "course_deg": null,
+    "speed_kts": null,
+    "depth": "SHALLOW (Band nach Befehl)",
+    "altitude": null,
+    "damage_pts_max": null,
+    "damage_pts_current": null,
+    "speed_max_kts": null,
+    "speed_current_max_kts": null,
+    "emcon": "nach erstem Befehl",
+    "radar_on": null,
+    "sonar_mode": null,
+    "status": "OK",
+    "critical_hits": [],
+    "fire_flooding": [],
+    "weapons": {
+     "_bezeichnung_real": [
+      "wie CHN-SS-1"
+     ],
+     "_werte": "offen (Vault)"
+    },
+    "sensors": {
+     "_werte": "offen (Vault)"
+    },
+    "fire_control": {
+     "contacts_held": [],
+     "solutions": {}
+    },
+    "battery_charge": "offen (Vault)",
+    "lw01": "u_boot",
+    "herkunft": "wie CHN-SS-1",
+    "rolle": "Vorposten Strasse",
+    "notes": "",
+    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+   },
+   {
+    "id": "CHN-AIR-J16",
+    "name": "24 × J-16",
+    "side": "RED",
+    "seite": "CHN",
+    "type": "AIR",
+    "klasse_real": "J-16",
+    "anzahl": 24,
+    "harpoon_klasse_vault": {
+     "kind": "aircraft",
+     "query": "J-16",
+     "book": "chinas_navy"
+    },
+    "size_class": null,
+    "position_nmi": {
+     "x": -71.31,
+     "y": 64.45
+    },
+    "feld": "1226",
+    "altitude": null,
+    "status": "AM BODEN/AN DECK, BEREIT",
+    "basis": "Flugplaetze Fujian (Raum Fuzhou)",
+    "lw01": "kampfflugzeug",
+    "herkunft": "VR China, Shenyang; PLAAF/PLANAF",
+    "notes": "Typenmischung Vorschlag [S]",
+    "_offen": "ManRtng, Fahrt, Reichweite, Bewaffnung/Ladung aus der Vault; Starts nach Befehl (Luftoperationen)"
+   },
+   {
+    "id": "CHN-AIR-J10C",
+    "name": "12 × J-10C",
+    "side": "RED",
+    "seite": "CHN",
+    "type": "AIR",
+    "klasse_real": "J-10C",
+    "anzahl": 12,
+    "harpoon_klasse_vault": {
+     "kind": "aircraft",
+     "query": "J-10C",
+     "book": "chinas_navy"
+    },
+    "size_class": null,
+    "position_nmi": {
+     "x": -71.31,
+     "y": 64.45
+    },
+    "feld": "1226",
+    "altitude": null,
+    "status": "AM BODEN/AN DECK, BEREIT",
+    "basis": "Flugplaetze Fujian (Raum Fuzhou)",
+    "lw01": "kampfflugzeug",
+    "herkunft": "VR China, Chengdu",
+    "notes": "Typenmischung Vorschlag [S]",
+    "_offen": "ManRtng, Fahrt, Reichweite, Bewaffnung/Ladung aus der Vault; Starts nach Befehl (Luftoperationen)"
+   },
+   {
+    "id": "CHN-AIR-J20",
+    "name": "12 × J-20A",
+    "side": "RED",
+    "seite": "CHN",
+    "type": "AIR",
+    "klasse_real": "J-20A",
+    "anzahl": 12,
+    "harpoon_klasse_vault": {
+     "kind": "aircraft",
+     "query": "J-20",
+     "book": "chinas_navy"
+    },
+    "size_class": null,
+    "position_nmi": {
+     "x": -71.31,
+     "y": 64.45
+    },
+    "feld": "1226",
+    "altitude": null,
+    "status": "AM BODEN/AN DECK, BEREIT",
+    "basis": "Flugplaetze Fujian (Raum Fuzhou)",
+    "lw01": "kampfflugzeug",
+    "herkunft": "VR China, Chengdu",
+    "notes": "Typenmischung Vorschlag [S]",
+    "_offen": "ManRtng, Fahrt, Reichweite, Bewaffnung/Ladung aus der Vault; Starts nach Befehl (Luftoperationen)"
+   },
+   {
+    "id": "CHN-UAV-GJ2",
+    "name": "24 × GJ-2 (Wing Loong II)",
+    "side": "RED",
+    "seite": "CHN",
+    "type": "AIR",
+    "klasse_real": "GJ-2 (Wing Loong II)",
+    "anzahl": 24,
+    "harpoon_klasse_vault": {
+     "kind": "aircraft",
+     "query": "GJ-2",
+     "book": "chinas_navy"
+    },
+    "size_class": null,
+    "position_nmi": {
+     "x": -71.31,
+     "y": 64.45
+    },
+    "feld": "1226",
+    "altitude": null,
+    "status": "AM BODEN/AN DECK, BEREIT",
+    "basis": "Flugplaetze Fujian (Raum Fuzhou)",
+    "lw01": "kampfdrohne",
+    "herkunft": "VR China, AVIC Chengdu",
+    "notes": "Typ Vorschlag [S]",
+    "_offen": "ManRtng, Fahrt, Reichweite, Bewaffnung/Ladung aus der Vault; Starts nach Befehl (Luftoperationen)"
+   },
+   {
+    "id": "CHN-HEL-Z10",
+    "name": "12 × Z-10",
+    "side": "RED",
+    "seite": "CHN",
+    "type": "HELO",
+    "klasse_real": "Z-10",
+    "anzahl": 12,
+    "harpoon_klasse_vault": {
+     "kind": "aircraft",
+     "query": "Z-10",
+     "book": "chinas_navy"
+    },
+    "size_class": null,
+    "position_nmi": {
+     "x": -39.79,
+     "y": 28.11
+    },
+    "feld": "1622",
+    "altitude": null,
+    "status": "AM BODEN/AN DECK, BEREIT",
+    "basis": "an Bord CHN-LHD-1",
+    "lw01": "kampfhubschrauber",
+    "herkunft": "VR China, Changhe",
+    "notes": "Typ Vorschlag [S]",
+    "_offen": "ManRtng, Fahrt, Reichweite, Bewaffnung/Ladung aus der Vault; Starts nach Befehl (Luftoperationen)"
+   },
+   {
+    "id": "CHN-BDE-1",
+    "name": "amphibische kombinierte Brigade",
+    "side": "RED",
+    "seite": "CHN",
+    "type": "LAND",
+    "position_nmi": {
+     "x": -39.79,
+     "y": 28.11
+    },
+    "feld": "1622",
+    "status": "eingeschifft CHN-LHD-1 (Transportraum offen)",
+    "herkunft": "Muster: amphibische kombinierte Brigaden der PLA-Gruppenarmeen am Taiwan-Schauplatz (Guete C)",
+    "gerät_real": [
+     "ZBD-05 (amphibischer SPz)",
+     "122-mm-Sfl-Haubitze auf ZBD-05-Fahrgestell (Bezeichnung zu pruefen)"
+    ],
+    "notes": "Stufe 2 (Landung) nach Camberley; in Stufe 1 nur Ziel/Ladung bzw. Küstenfeuer nach land-forces-naval-harpoon",
+    "personal": 5000,
+    "schuetzenpanzer": 75,
+    "artillerie_rohr": 18
+   },
+   {
+    "id": "CHN-BDE-2",
+    "name": "amphibische kombinierte Brigade",
+    "side": "RED",
+    "seite": "CHN",
+    "type": "LAND",
+    "position_nmi": {
+     "x": -39.79,
+     "y": 25.72
+    },
+    "feld": "1622",
+    "status": "eingeschifft CHN-LPD-1 (Transportraum offen)",
+    "herkunft": "wie CHN-BDE-1",
+    "gerät_real": [
+     "wie CHN-BDE-1"
+    ],
+    "notes": "Stufe 2 (Landung) nach Camberley; in Stufe 1 nur Ziel/Ladung bzw. Küstenfeuer nach land-forces-naval-harpoon",
+    "personal": 5000,
+    "schuetzenpanzer": 75,
+    "artillerie_rohr": 18
+   },
+   {
+    "id": "IND-CV-1",
+    "name": "Vikrant (IAC-1, Indigenous Aircraft Carrier) (IND-CV-1)",
+    "side": "RED",
+    "seite": "IND",
+    "type": "CV",
+    "klasse_real": "Vikrant (IAC-1, Indigenous Aircraft Carrier)",
+    "harpoon_klasse_vault": {
+     "kind": "ship",
+     "query": "Vikrant",
+     "book": null
+    },
+    "size_class": null,
+    "position_nmi": {
+     "x": -70.86,
+     "y": -41.87
+    },
+    "feld": "1215",
+    "course_deg": null,
+    "speed_kts": null,
+    "depth": "SURFACE",
+    "altitude": null,
+    "damage_pts_max": null,
+    "damage_pts_current": null,
+    "speed_max_kts": null,
+    "speed_current_max_kts": null,
+    "emcon": "nach erstem Befehl",
+    "radar_on": null,
+    "sonar_mode": null,
+    "status": "OK",
+    "critical_hits": [],
+    "fire_flooding": [],
+    "weapons": {
+     "_bezeichnung_real": [
+      "Barak-8 (MRSAM)",
+      "AK-630 30 mm",
+      "OTO 76 mm"
+     ],
+     "_werte": "offen (Vault)"
+    },
+    "sensors": {
+     "_werte": "offen (Vault)"
+    },
+    "fire_control": {
+     "contacts_held": [],
+     "solutions": {}
+    },
+    "battery_charge": null,
+    "lw01": "grosskampfschiff",
+    "herkunft": "Indien, Cochin Shipyard; Dienst seit 2022",
+    "rolle": "Traeger der 16 Kampfflugzeuge",
+    "notes": "Traeger zaehlt als einer der 3 grosskampfschiffe (LW-01 kennt keine Traegerklasse; ein 4. Rumpf ergaebe a_Z see 0,1129 > a 0,1); Vault-Treffer 'Vikrant' in sitrep_66 ist die ALTE Vikrant (Ex-UK Majestic CV, 1961-1997) — NICHT verwenden",
+    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+   },
+   {
+    "id": "IND-DDG-1",
+    "name": "Visakhapatnam (Project 15B) (IND-DDG-1)",
+    "side": "RED",
+    "seite": "IND",
+    "type": "DDG",
+    "klasse_real": "Visakhapatnam (Project 15B)",
+    "harpoon_klasse_vault": {
+     "kind": "ship",
+     "query": "Visakhapatnam",
+     "book": null
+    },
+    "size_class": null,
+    "position_nmi": {
+     "x": -68.36,
+     "y": -37.54
+    },
+    "feld": "1316",
+    "course_deg": null,
+    "speed_kts": null,
+    "depth": "SURFACE",
+    "altitude": null,
+    "damage_pts_max": null,
+    "damage_pts_current": null,
+    "speed_max_kts": null,
+    "speed_current_max_kts": null,
+    "emcon": "nach erstem Befehl",
+    "radar_on": null,
+    "sonar_mode": null,
+    "status": "OK",
+    "critical_hits": [],
+    "fire_flooding": [],
+    "weapons": {
+     "_bezeichnung_real": [
+      "BrahMos (VLS)",
+      "Barak-8 (VLS)",
+      "OTO 127 mm",
+      "AK-630"
+     ],
+     "_werte": "offen (Vault)"
+    },
+    "sensors": {
+     "_werte": "offen (Vault)"
+    },
+    "fire_control": {
+     "contacts_held": [],
+     "solutions": {}
+    },
+    "battery_charge": null,
+    "lw01": "grosskampfschiff",
+    "herkunft": "Indien, Mazagon Dock; seit 2021",
+    "rolle": "Geleit Traegergruppe",
+    "notes": "",
+    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+   },
+   {
+    "id": "IND-FFG-1",
+    "name": "Nilgiri (Project 17A) (IND-FFG-1)",
+    "side": "RED",
+    "seite": "IND",
+    "type": "FFG",
+    "klasse_real": "Nilgiri (Project 17A)",
+    "harpoon_klasse_vault": {
+     "kind": "ship",
+     "query": "Project 17A",
+     "book": null
+    },
+    "size_class": null,
+    "position_nmi": {
+     "x": -73.36,
+     "y": -46.2
+    },
+    "feld": "1215",
+    "course_deg": null,
+    "speed_kts": null,
+    "depth": "SURFACE",
+    "altitude": null,
+    "damage_pts_max": null,
+    "damage_pts_current": null,
+    "speed_max_kts": null,
+    "speed_current_max_kts": null,
+    "emcon": "nach erstem Befehl",
+    "radar_on": null,
+    "sonar_mode": null,
+    "status": "OK",
+    "critical_hits": [],
+    "fire_flooding": [],
+    "weapons": {
+     "_bezeichnung_real": [
+      "BrahMos (VLS)",
+      "Barak-8 (VLS)",
+      "76 mm"
+     ],
+     "_werte": "offen (Vault)"
+    },
+    "sensors": {
+     "_werte": "offen (Vault)"
+    },
+    "fire_control": {
+     "contacts_held": [],
+     "solutions": {}
+    },
+    "battery_charge": null,
+    "lw01": "grosskampfschiff",
+    "herkunft": "Indien, Mazagon Dock/GRSE; seit 2025",
+    "rolle": "Geleit Traegergruppe (U-Jagd)",
+    "notes": "Vault-Treffer 'Nilgiri' in sitrep_66 ist die ALTE Nilgiri-Klasse (UK Leander Broad Beam) — NICHT verwenden",
+    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+   },
+   {
+    "id": "IND-SS-1",
+    "name": "Kalvari (Scorpene, Project 75) (IND-SS-1)",
+    "side": "RED",
+    "seite": "IND",
+    "type": "SS",
+    "klasse_real": "Kalvari (Scorpene, Project 75)",
+    "harpoon_klasse_vault": {
+     "kind": "ship",
+     "query": "Scorpene",
+     "book": null
+    },
+    "size_class": null,
+    "position_nmi": {
+     "x": -61.67,
+     "y": -32.68
+    },
+    "feld": "1316",
+    "course_deg": null,
+    "speed_kts": null,
+    "depth": "SHALLOW (Band nach Befehl)",
+    "altitude": null,
+    "damage_pts_max": null,
+    "damage_pts_current": null,
+    "speed_max_kts": null,
+    "speed_current_max_kts": null,
+    "emcon": "nach erstem Befehl",
+    "radar_on": null,
+    "sonar_mode": null,
+    "status": "OK",
+    "critical_hits": [],
+    "fire_flooding": [],
+    "weapons": {
+     "_bezeichnung_real": [
+      "SM39 Exocet",
+      "Varunastra/SUT-Nachfolger 533 mm (Bestueckung offen)"
+     ],
+     "_werte": "offen (Vault)"
+    },
+    "sensors": {
+     "_werte": "offen (Vault)"
+    },
+    "fire_control": {
+     "contacts_held": [],
+     "solutions": {}
+    },
+    "battery_charge": "offen (Vault)",
+    "lw01": "u_boot",
+    "herkunft": "Indien/Frankreich, Mazagon Dock (Naval Group); seit 2017",
+    "rolle": "Vorposten",
+    "notes": "",
+    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+   },
+   {
+    "id": "IND-AIR-MIG29K",
+    "name": "16 × MiG-29K",
+    "side": "RED",
+    "seite": "IND",
+    "type": "AIR",
+    "klasse_real": "MiG-29K",
+    "anzahl": 16,
+    "harpoon_klasse_vault": {
+     "kind": "aircraft",
+     "query": "MiG-29K",
+     "book": "russias_aircraft"
+    },
+    "size_class": null,
+    "position_nmi": {
+     "x": -70.86,
+     "y": -41.87
+    },
+    "feld": "1215",
+    "altitude": null,
+    "status": "AM BODEN/AN DECK, BEREIT",
+    "basis": "an Deck IND-CV-1",
+    "lw01": "kampfflugzeug",
+    "herkunft": "Russland (MiG), Indian Navy seit 2010",
+    "notes": "Typ Vorschlag [S]; Alternative Rafale M (Vault: 'Rafale M', Buch offen) — Indien bestellte 26 Rafale M 2025, Zulauf vor 2031 moeglich, nicht belegt",
+    "_offen": "ManRtng, Fahrt, Reichweite, Bewaffnung/Ladung aus der Vault; Starts nach Befehl (Luftoperationen)"
+   },
+   {
+    "id": "IND-AMPH-1",
+    "name": "amphibischer Verband",
+    "side": "RED",
+    "seite": "IND",
+    "type": "LAND",
+    "position_nmi": {
+     "x": -70.86,
+     "y": -41.87
+    },
+    "feld": "1215",
+    "status": "eingeschifft IND-CV-1 (Transportraum offen)",
+    "herkunft": "Muster: 91. Infanteriebrigade (amphibisch) der Indian Army (Guete C)",
+    "gerät_real": [
+     "leichte Infanterie, Gerät offen (Paket fuehrt nur Personal)"
+    ],
+    "notes": "Stufe 2 (Landung) nach Camberley; in Stufe 1 nur Ziel/Ladung bzw. Küstenfeuer nach land-forces-naval-harpoon",
+    "personal": 2000
+   }
+  ],
+  "contacts": [],
+  "anforderungen": []
+ },
+ "blue": {
+  "units": [
+   {
+    "id": "TWN-DDG-1",
+    "name": "Kee Lung (ex-US Kidd) (TWN-DDG-1)",
+    "side": "BLUE",
+    "seite": "TWN",
+    "type": "DDG",
+    "klasse_real": "Kee Lung (ex-US Kidd)",
+    "harpoon_klasse_vault": {
+     "kind": "ship",
+     "query": "Ex-US Kidd DDG (Kee Lung)",
+     "book": "sitrep_68"
+    },
+    "size_class": null,
+    "position_nmi": {
+     "x": 71.95,
+     "y": 16.75
+    },
+    "feld": "2721",
+    "course_deg": null,
+    "speed_kts": null,
+    "depth": "SURFACE",
+    "altitude": null,
+    "damage_pts_max": null,
+    "damage_pts_current": null,
+    "speed_max_kts": null,
+    "speed_current_max_kts": null,
+    "emcon": "nach erstem Befehl",
+    "radar_on": null,
+    "sonar_mode": null,
+    "status": "OK",
+    "critical_hits": [],
+    "fire_flooding": [],
+    "weapons": {
+     "_bezeichnung_real": [
+      "SM-2 Block IIIA",
+      "Harpoon",
+      "127 mm Mk45",
+      "Phalanx"
+     ],
+     "_werte": "offen (Vault)"
+    },
+    "sensors": {
+     "_werte": "offen (Vault)"
+    },
+    "fire_control": {
+     "contacts_held": [],
+     "solutions": {}
+    },
+    "battery_charge": null,
+    "lw01": "grosskampfschiff",
+    "herkunft": "USA (Ingalls), ROCN seit 2005",
+    "rolle": "Flugabwehrschirm",
+    "notes": "",
+    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+   },
+   {
+    "id": "TWN-DDG-2",
+    "name": "Kee Lung (ex-US Kidd) (TWN-DDG-2)",
+    "side": "BLUE",
+    "seite": "TWN",
+    "type": "DDG",
+    "klasse_real": "Kee Lung (ex-US Kidd)",
+    "harpoon_klasse_vault": {
+     "kind": "ship",
+     "query": "Ex-US Kidd DDG (Kee Lung)",
+     "book": "sitrep_68"
+    },
+    "size_class": null,
+    "position_nmi": {
+     "x": 75.22,
+     "y": 13.16
+    },
+    "feld": "2721",
+    "course_deg": null,
+    "speed_kts": null,
+    "depth": "SURFACE",
+    "altitude": null,
+    "damage_pts_max": null,
+    "damage_pts_current": null,
+    "speed_max_kts": null,
+    "speed_current_max_kts": null,
+    "emcon": "nach erstem Befehl",
+    "radar_on": null,
+    "sonar_mode": null,
+    "status": "OK",
+    "critical_hits": [],
+    "fire_flooding": [],
+    "weapons": {
+     "_bezeichnung_real": [
+      "wie TWN-DDG-1"
+     ],
+     "_werte": "offen (Vault)"
+    },
+    "sensors": {
+     "_werte": "offen (Vault)"
+    },
+    "fire_control": {
+     "contacts_held": [],
+     "solutions": {}
+    },
+    "battery_charge": null,
+    "lw01": "grosskampfschiff",
+    "herkunft": "wie TWN-DDG-1",
+    "rolle": "Flugabwehrschirm",
+    "notes": "",
+    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+   },
+   {
+    "id": "TWN-FFG-1",
+    "name": "Cheng Kung (Kuang Hua I, Perry-Bau) (TWN-FFG-1)",
+    "side": "BLUE",
+    "seite": "TWN",
+    "type": "FFG",
+    "klasse_real": "Cheng Kung (Kuang Hua I, Perry-Bau)",
+    "harpoon_klasse_vault": {
+     "kind": "ship",
+     "query": "Kuang Hua I FFG (Cheng Kung)",
+     "book": "sitrep_68"
+    },
+    "size_class": null,
+    "position_nmi": {
+     "x": 38.16,
+     "y": 16.75
+    },
+    "feld": "2321",
+    "course_deg": null,
+    "speed_kts": null,
+    "depth": "SURFACE",
+    "altitude": null,
+    "damage_pts_max": null,
+    "damage_pts_current": null,
+    "speed_max_kts": null,
+    "speed_current_max_kts": null,
+    "emcon": "nach erstem Befehl",
+    "radar_on": null,
+    "sonar_mode": null,
+    "status": "OK",
+    "critical_hits": [],
+    "fire_flooding": [],
+    "weapons": {
+     "_bezeichnung_real": [
+      "SM-1MR",
+      "Hsiung Feng II",
+      "Hsiung Feng III",
+      "76 mm",
+      "Phalanx"
+     ],
+     "_werte": "offen (Vault)"
+    },
+    "sensors": {
+     "_werte": "offen (Vault)"
+    },
+    "fire_control": {
+     "contacts_held": [],
+     "solutions": {}
+    },
+    "battery_charge": null,
+    "lw01": "grosskampfschiff",
+    "herkunft": "Taiwan, China Shipbuilding Corp.; seit 1993",
+    "rolle": "Seezielkampf",
+    "notes": "",
+    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+   },
+   {
+    "id": "TWN-FFG-2",
+    "name": "Cheng Kung (Kuang Hua I, Perry-Bau) (TWN-FFG-2)",
+    "side": "BLUE",
+    "seite": "TWN",
+    "type": "FFG",
+    "klasse_real": "Cheng Kung (Kuang Hua I, Perry-Bau)",
+    "harpoon_klasse_vault": {
+     "kind": "ship",
+     "query": "Kuang Hua I FFG (Cheng Kung)",
+     "book": "sitrep_68"
+    },
+    "size_class": null,
+    "position_nmi": {
+     "x": 33.8,
+     "y": 14.36
+    },
+    "feld": "2321",
+    "course_deg": null,
+    "speed_kts": null,
+    "depth": "SURFACE",
+    "altitude": null,
+    "damage_pts_max": null,
+    "damage_pts_current": null,
+    "speed_max_kts": null,
+    "speed_current_max_kts": null,
+    "emcon": "nach erstem Befehl",
+    "radar_on": null,
+    "sonar_mode": null,
+    "status": "OK",
+    "critical_hits": [],
+    "fire_flooding": [],
+    "weapons": {
+     "_bezeichnung_real": [
+      "wie TWN-FFG-1"
+     ],
+     "_werte": "offen (Vault)"
+    },
+    "sensors": {
+     "_werte": "offen (Vault)"
+    },
+    "fire_control": {
+     "contacts_held": [],
+     "solutions": {}
+    },
+    "battery_charge": null,
+    "lw01": "grosskampfschiff",
+    "herkunft": "wie TWN-FFG-1",
+    "rolle": "Seezielkampf",
+    "notes": "",
+    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+   },
+   {
+    "id": "TWN-FF-1",
+    "name": "Kang Ding (La Fayette) (TWN-FF-1)",
+    "side": "BLUE",
+    "seite": "TWN",
+    "type": "FF",
+    "klasse_real": "Kang Ding (La Fayette)",
+    "harpoon_klasse_vault": {
+     "kind": "ship",
+     "query": "Kang Ding FF",
+     "book": "sitrep_68"
+    },
+    "size_class": null,
+    "position_nmi": {
+     "x": 11.99,
+     "y": -1.2
+    },
+    "feld": "2119",
+    "course_deg": null,
+    "speed_kts": null,
+    "depth": "SURFACE",
+    "altitude": null,
+    "damage_pts_max": null,
+    "damage_pts_current": null,
+    "speed_max_kts": null,
+    "speed_current_max_kts": null,
+    "emcon": "nach erstem Befehl",
+    "radar_on": null,
+    "sonar_mode": null,
+    "status": "OK",
+    "critical_hits": [],
+    "fire_flooding": [],
+    "weapons": {
+     "_bezeichnung_real": [
+      "Hsiung Feng II",
+      "Sea Chaparral bzw. Nachfolger (Stand offen)",
+      "76 mm",
+      "Phalanx"
+     ],
+     "_werte": "offen (Vault)"
+    },
+    "sensors": {
+     "_werte": "offen (Vault)"
+    },
+    "fire_control": {
+     "contacts_held": [],
+     "solutions": {}
+    },
+    "battery_charge": null,
+    "lw01": "grosskampfschiff",
+    "herkunft": "Frankreich (DCN), ROCN seit 1996",
+    "rolle": "U-Jagd/Seezielkampf",
+    "notes": "",
+    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+   },
+   {
+    "id": "TWN-FF-2",
+    "name": "Kang Ding (La Fayette) (TWN-FF-2)",
+    "side": "BLUE",
+    "seite": "TWN",
+    "type": "FF",
+    "klasse_real": "Kang Ding (La Fayette)",
+    "harpoon_klasse_vault": {
+     "kind": "ship",
+     "query": "Kang Ding FF",
+     "book": "sitrep_68"
+    },
+    "size_class": null,
+    "position_nmi": {
+     "x": 9.81,
+     "y": -4.79
+    },
+    "feld": "2019",
+    "course_deg": null,
+    "speed_kts": null,
+    "depth": "SURFACE",
+    "altitude": null,
+    "damage_pts_max": null,
+    "damage_pts_current": null,
+    "speed_max_kts": null,
+    "speed_current_max_kts": null,
+    "emcon": "nach erstem Befehl",
+    "radar_on": null,
+    "sonar_mode": null,
+    "status": "OK",
+    "critical_hits": [],
+    "fire_flooding": [],
+    "weapons": {
+     "_bezeichnung_real": [
+      "wie TWN-FF-1"
+     ],
+     "_werte": "offen (Vault)"
+    },
+    "sensors": {
+     "_werte": "offen (Vault)"
+    },
+    "fire_control": {
+     "contacts_held": [],
+     "solutions": {}
+    },
+    "battery_charge": null,
+    "lw01": "grosskampfschiff",
+    "herkunft": "wie TWN-FF-1",
+    "rolle": "U-Jagd/Seezielkampf",
+    "notes": "",
+    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+   },
+   {
+    "id": "TWN-SS-1",
+    "name": "Hai Kun (Narwhal) (TWN-SS-1)",
+    "side": "BLUE",
+    "seite": "TWN",
+    "type": "SS",
+    "klasse_real": "Hai Kun (Narwhal)",
+    "harpoon_klasse_vault": {
+     "kind": "ship",
+     "query": "Hai Kun SS",
+     "book": "sitrep_68"
+    },
+    "size_class": null,
+    "position_nmi": {
+     "x": -2.73,
+     "y": 5.98
+    },
+    "feld": "1920",
+    "course_deg": null,
+    "speed_kts": null,
+    "depth": "SHALLOW (Band nach Befehl)",
+    "altitude": null,
+    "damage_pts_max": null,
+    "damage_pts_current": null,
+    "speed_max_kts": null,
+    "speed_current_max_kts": null,
+    "emcon": "nach erstem Befehl",
+    "radar_on": null,
+    "sonar_mode": null,
+    "status": "OK",
+    "critical_hits": [],
+    "fire_flooding": [],
+    "weapons": {
+     "_bezeichnung_real": [
+      "Mk48 Mod 6AT"
+     ],
+     "_werte": "offen (Vault)"
+    },
+    "sensors": {
+     "_werte": "offen (Vault)"
+    },
+    "fire_control": {
+     "contacts_held": [],
+     "solutions": {}
+    },
+    "battery_charge": "offen (Vault)",
+    "lw01": "u_boot",
+    "herkunft": "Taiwan, CSBC; Erprobung ab 2025, Dienst bis 2031 angenommen (Guete C)",
+    "rolle": "Sperre Strasse",
+    "notes": "",
+    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+   },
+   {
+    "id": "TWN-SS-2",
+    "name": "Hai Lung (Zwaardvis-Bau) (TWN-SS-2)",
+    "side": "BLUE",
+    "seite": "TWN",
+    "type": "SS",
+    "klasse_real": "Hai Lung (Zwaardvis-Bau)",
+    "harpoon_klasse_vault": {
+     "kind": "ship",
+     "query": "Netherlands Mod Zwaardvis SS (Hai Lung)",
+     "book": "sitrep_68"
+    },
+    "size_class": null,
+    "position_nmi": {
+     "x": 40.88,
+     "y": 28.71
+    },
+    "feld": "2422",
+    "course_deg": null,
+    "speed_kts": null,
+    "depth": "SHALLOW (Band nach Befehl)",
+    "altitude": null,
+    "damage_pts_max": null,
+    "damage_pts_current": null,
+    "speed_max_kts": null,
+    "speed_current_max_kts": null,
+    "emcon": "nach erstem Befehl",
+    "radar_on": null,
+    "sonar_mode": null,
+    "status": "OK",
+    "critical_hits": [],
+    "fire_flooding": [],
+    "weapons": {
+     "_bezeichnung_real": [
+      "SUT Mod 2",
+      "UGM-84L Harpoon (Stand offen)"
+     ],
+     "_werte": "offen (Vault)"
+    },
+    "sensors": {
+     "_werte": "offen (Vault)"
+    },
+    "fire_control": {
+     "contacts_held": [],
+     "solutions": {}
+    },
+    "battery_charge": "offen (Vault)",
+    "lw01": "u_boot",
+    "herkunft": "Niederlande (RDM), ROCN seit 1987",
+    "rolle": "Sperre Nord",
+    "notes": "",
+    "_offen": "size_class, damage_pts, speed_max, sensors, weapons aus der Vault (vault_abfrage.txt); Kurs/Fahrt/EMCON/Tiefe aus dem ersten Befehl"
+   },
+   {
+    "id": "TWN-AIR-F16V",
+    "name": "16 × F-16V (F-16A/B Block 20, Kampfwertsteigerung)",
+    "side": "BLUE",
+    "seite": "TWN",
+    "type": "AIR",
+    "klasse_real": "F-16V (F-16A/B Block 20, Kampfwertsteigerung)",
+    "anzahl": 16,
+    "harpoon_klasse_vault": {
+     "kind": "aircraft",
+     "query": "F-16A/B Fighting Falcon Block 20",
+     "book": "sitrep_68"
+    },
+    "size_class": null,
+    "position_nmi": {
+     "x": 55.59,
+     "y": -58.39
+    },
+    "feld": "2514",
+    "altitude": null,
+    "status": "AM BODEN/AN DECK, BEREIT",
+    "basis": "Hualien",
+    "lw01": "kampfflugzeug",
+    "herkunft": "USA (Lockheed Martin), Kampfwertsteigerung ROCAF",
+    "notes": "Mischung proportional QT-3 (140:54:127) [S]",
+    "_offen": "ManRtng, Fahrt, Reichweite, Bewaffnung/Ladung aus der Vault; Starts nach Befehl (Luftoperationen)"
+   },
+   {
+    "id": "TWN-AIR-M2000",
+    "name": "6 × Mirage 2000-5Ei/Di",
+    "side": "BLUE",
+    "seite": "TWN",
+    "type": "AIR",
+    "klasse_real": "Mirage 2000-5Ei/Di",
+    "anzahl": 6,
+    "harpoon_klasse_vault": {
+     "kind": "aircraft",
+     "query": "Mirage 2000-5Ei/Di",
+     "book": "sitrep_68"
+    },
+    "size_class": null,
+    "position_nmi": {
+     "x": 18.72,
+     "y": -10.84
+    },
+    "feld": "2118",
+    "altitude": null,
+    "status": "AM BODEN/AN DECK, BEREIT",
+    "basis": "Hsinchu",
+    "lw01": "kampfflugzeug",
+    "herkunft": "Frankreich (Dassault), ROCAF seit 1997",
+    "notes": "wie oben [S]",
+    "_offen": "ManRtng, Fahrt, Reichweite, Bewaffnung/Ladung aus der Vault; Starts nach Befehl (Luftoperationen)"
+   },
+   {
+    "id": "TWN-AIR-FCK1",
+    "name": "14 × F-CK-1C/D Ching-Kuo",
+    "side": "BLUE",
+    "seite": "TWN",
+    "type": "AIR",
+    "klasse_real": "F-CK-1C/D Ching-Kuo",
+    "anzahl": 14,
+    "harpoon_klasse_vault": {
+     "kind": "aircraft",
+     "query": "F-CK-1A/B Ching-Kuo",
+     "book": "sitrep_68"
+    },
+    "size_class": null,
+    "position_nmi": {
+     "x": 2.61,
+     "y": -50.05
+    },
+    "feld": "2014",
+    "altitude": null,
+    "status": "AM BODEN/AN DECK, BEREIT",
+    "basis": "Taichung (Ching Chuan Kang)",
+    "lw01": "kampfflugzeug",
+    "herkunft": "Taiwan (AIDC)",
+    "notes": "wie oben [S]",
+    "_offen": "ManRtng, Fahrt, Reichweite, Bewaffnung/Ladung aus der Vault; Starts nach Befehl (Luftoperationen)"
+   },
+   {
+    "id": "TWN-HEL-AH64",
+    "name": "8 × AH-64E Sky Eagle",
+    "side": "BLUE",
+    "seite": "TWN",
+    "type": "HELO",
+    "klasse_real": "AH-64E Sky Eagle",
+    "anzahl": 8,
+    "harpoon_klasse_vault": {
+     "kind": "aircraft",
+     "query": "AH-64E Sky Eagle",
+     "book": "sitrep_68"
+    },
+    "size_class": null,
+    "position_nmi": {
+     "x": 34.59,
+     "y": 4.74
+    },
+    "feld": "2320",
+    "altitude": null,
+    "status": "AM BODEN/AN DECK, BEREIT",
+    "basis": "Raum Taoyuan (Heeresflieger)",
+    "lw01": "kampfhubschrauber",
+    "herkunft": "USA (Boeing), ROCA seit 2013 (QT-6)",
+    "notes": "",
+    "_offen": "ManRtng, Fahrt, Reichweite, Bewaffnung/Ladung aus der Vault; Starts nach Befehl (Luftoperationen)"
+   },
+   {
+    "id": "TWN-BDE-1",
+    "name": "Kuestenverteidigungsbrigade",
+    "side": "BLUE",
+    "seite": "TWN",
+    "type": "LAND",
+    "position_nmi": {
+     "x": 38.16,
+     "y": 2.39
+    },
+    "feld": "2320",
+    "status": "in Stellung TW-N [S]",
+    "herkunft": "Muster: Kuestenverteidigung Nordtaiwan (6. Armeekorps), Guete C",
+    "gerät_real": [
+     "M1A2T (Zulauf 2024-2026) — Typzuordnung Vorschlag [S]",
+     "RT-2000 Thunderbolt (QT-5)"
+    ],
+    "notes": "Stufe 2 (Landung) nach Camberley; in Stufe 1 nur Ziel/Ladung bzw. Küstenfeuer nach land-forces-naval-harpoon",
+    "personal": 5000,
+    "kampfpanzer": 40,
+    "artillerie_raketen": 12
+   }
+  ],
+  "contacts": [],
+  "anforderungen": []
+ },
+ "master_plot": {
+  "all_units": [
+   "CHN-DDG-1",
+   "CHN-DDG-2",
+   "CHN-DDG-3",
+   "CHN-DDG-4",
+   "CHN-FFG-1",
+   "CHN-FFG-2",
+   "CHN-LHD-1",
+   "CHN-LPD-1",
+   "CHN-SS-1",
+   "CHN-SS-2",
+   "CHN-SS-3",
+   "CHN-AIR-J16",
+   "CHN-AIR-J10C",
+   "CHN-AIR-J20",
+   "CHN-UAV-GJ2",
+   "CHN-HEL-Z10",
+   "CHN-BDE-1",
+   "CHN-BDE-2",
+   "IND-CV-1",
+   "IND-DDG-1",
+   "IND-FFG-1",
+   "IND-SS-1",
+   "IND-AIR-MIG29K",
+   "IND-AMPH-1",
+   "TWN-DDG-1",
+   "TWN-DDG-2",
+   "TWN-FFG-1",
+   "TWN-FFG-2",
+   "TWN-FF-1",
+   "TWN-FF-2",
+   "TWN-SS-1",
+   "TWN-SS-2",
+   "TWN-AIR-F16V",
+   "TWN-AIR-M2000",
+   "TWN-AIR-FCK1",
+   "TWN-HEL-AH64",
+   "TWN-BDE-1"
+  ],
+  "missiles_in_flight": [],
+  "torpedoes_in_flight": [],
+  "chaff_clouds": [],
+  "minefields": [],
+  "sonobuoy_fields": []
+ },
+ "karte": {
+  "quelle": "karte_ka01/seekarte_ZI-2031-01.json",
+  "feld_nm": 10.0,
+  "start": "1010"
+ },
+ "dice_log": [],
+ "turn_log": [
+  {
+   "zug": 0,
+   "ereignis": "Aufstellung t0 (kein Wurf); Ortungsphase erst in Zug 1"
+  }
+ ]
+}

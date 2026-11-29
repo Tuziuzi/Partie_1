@@ -1,0 +1,1655 @@
+{
+ "gefecht_id": "ZI-2031-01",
+ "stand": "t0 — Aufstellung, vor dem ersten Befehl. Kein Wurf (Auftrag 29.11.2026).",
+ "grundlagen": {
+  "journal": [
+   "Z6-053 Nr. 3",
+   "Z6-060",
+   "Z6-063",
+   "Z6-064"
+  ],
+  "paket": "stand/zug6/aufloesung/krieg/zoomin_anforderungspaket.json",
+  "regelorte": {
+   "stufe_1": "harpoon5-game-master SKILL.md v2.4 + references/*; advanced-air-operations; weapons-employment-harpoon",
+   "stufe_2": "camberley-kriegsspiel-game-master (Land nur nach Camberley, harpoon SKILL.md »Sea and air belong to this skill; land means only by Camberley«); land-forces-naval-harpoon für Land gegen See",
+   "gegner_ki": "gg01-gegenwerk references/regeln.md §2 (sechs Schritte), §11 (Lager)",
+   "karte": "ka01-kartenwerk references/regeln.md §5 (Seekarte)",
+   "rueckbuchung": "bodenbruecke-gm referenz/01_rueckbuchung.md §1"
+  }
+ },
+ "quickstart": "SCENARIO: ZI-2031-01 Taiwanstraße — Stufe 1 See-/Luftgefecht, Stufe 2 Landung TW-N\nFORCES:\n  RED (Lager ANGREIFER, kein Beschuss untereinander): CHN 8 Großkampfschiffe, 3 U-Boote, 48 Kampfflugzeuge, 24 Drohnen, 12 Kampfhubschrauber, 10 000 Mann; IND 1 Träger + 2 Geleitschiffe, 1 U-Boot, 16 Trägerflugzeuge, 2 000 Mann\n  BLUE (TWN, KI nach GG-01): 6 Großkampfschiffe, 2 U-Boote, 36 Kampfflugzeuge, 8 AH-64E, 5 000 Mann, 40 KPz, 12 Raketenwerfer\n  REQUESTS: not allowed\nSETUP: siehe startpositionen (Feld dddd, KA-01, 10 nm)\nENVIRONMENT: Sea State [Tisch], Visibility [Tisch], Night (Start 0400 UTC+8), Layer [Tisch, Vorschlag None], Water Depth je Feld (Kampfraum Median 67 m)\nVICTORY: siehe siegbedingungen\nEMCON at start: je Seite im ersten Befehl (Vorgabe ohne Befehl: PASSIVE)",
+ "auflagen": {
+  "alle": "kein Beschuss zwischen IND und CHN (ein Lager); keine Kernwaffen (Z6-060 Nr. 2)",
+  "CHN": "Rückzug ab 30 % Verlust (Messung siehe siegbedingungen.rueckzug_chn)",
+  "IND": "keine Kernwaffen"
+ },
+ "karte": {
+  "seekarte": "karte_ka01/seekarte_ZI-2031-01.{png,svg,json}",
+  "befehl": "karte see",
+  "raster": "quadratische Felder 10 × 10 nm, Bezeichnung Feld dddd (Spalte, Zeile; SW 1010) — Harpoon misst in nm (SKILL.md §1), ein Hexraster führt der Skill nicht; »Feld dddd« nach GG-01 QGG-79",
+  "zentrum": [
+   25.0,
+   120.6
+  ],
+  "kante_nm": 200.0,
+  "orte": {
+   "KEELUNG": {
+    "name": "Hafen Keelung",
+    "lat": 25.1462479,
+    "lon": 121.7556113,
+    "x_nm": 62.99,
+    "y_nm": 8.75,
+    "feld": "2620",
+    "quelle": "Nominatim »Keelung Port«"
+   },
+   "TAIPEIPORT": {
+    "name": "Hafen Taipeh (Bali, Tamsui-Mündung)",
+    "lat": 25.1533133,
+    "lon": 121.3916497,
+    "x_nm": 43.15,
+    "y_nm": 9.17,
+    "feld": "2420",
+    "quelle": "Nominatim »Port of Taipei«"
+   },
+   "TAMSUI": {
+    "name": "Tamsui",
+    "lat": 25.1813044,
+    "lon": 121.4531477,
+    "x_nm": 46.5,
+    "y_nm": 10.84,
+    "feld": "2421",
+    "quelle": "Nominatim"
+   },
+   "TAOYUAN": {
+    "name": "Taoyuan (Flughafen)",
+    "lat": 25.0793174,
+    "lon": 121.2345977,
+    "x_nm": 34.59,
+    "y_nm": 4.74,
+    "feld": "2320",
+    "quelle": "Nominatim; Luftwaffenteil Taoyuan liegt benachbart [Näherung]"
+   },
+   "GUANYIN": {
+    "name": "Küste Guanyin (Taoyuan)",
+    "lat": 25.036385,
+    "lon": 121.082255,
+    "x_nm": 26.29,
+    "y_nm": 2.18,
+    "feld": "2220",
+    "quelle": "Nominatim (Bezirksmitte)"
+   },
+   "TAIPEI": {
+    "name": "Taipeh",
+    "lat": 25.0338352,
+    "lon": 121.5644995,
+    "x_nm": 52.57,
+    "y_nm": 2.02,
+    "feld": "2520",
+    "quelle": "Nominatim »Taipei 101«"
+   },
+   "LINKOU": {
+    "name": "Linkou-Plateau",
+    "lat": 25.0775308,
+    "lon": 121.3916021,
+    "x_nm": 43.15,
+    "y_nm": 4.64,
+    "feld": "2420",
+    "quelle": "Nominatim"
+   },
+   "FUGUI": {
+    "name": "Kap Fugui",
+    "lat": 25.2960798,
+    "lon": 121.5368819,
+    "x_nm": 51.07,
+    "y_nm": 17.71,
+    "feld": "2521",
+    "quelle": "Nominatim"
+   },
+   "SANTIAGO": {
+    "name": "Kap Santiago (Sandiao)",
+    "lat": 25.0104067,
+    "lon": 122.0023844,
+    "x_nm": 76.44,
+    "y_nm": 0.62,
+    "feld": "2720",
+    "quelle": "Nominatim"
+   },
+   "HSINCHU": {
+    "name": "Flugplatz Hsinchu",
+    "lat": 24.8187239,
+    "lon": 120.9434336,
+    "x_nm": 18.72,
+    "y_nm": -10.84,
+    "feld": "2118",
+    "quelle": "Nominatim"
+   },
+   "TAICHUNG": {
+    "name": "Raum Taichung (Ching Chuan Kang)",
+    "lat": 24.163162,
+    "lon": 120.6478282,
+    "x_nm": 2.61,
+    "y_nm": -50.05,
+    "feld": "2014",
+    "quelle": "Nominatim Stadtmitte [Näherung]"
+   },
+   "HUALIEN": {
+    "name": "Flugplatz Hualien",
+    "lat": 24.02371,
+    "lon": 121.6199192,
+    "x_nm": 55.59,
+    "y_nm": -58.39,
+    "feld": "2514",
+    "quelle": "Nominatim"
+   },
+   "SUAO": {
+    "name": "Su-ao",
+    "lat": 24.5946244,
+    "lon": 121.8426533,
+    "x_nm": 67.74,
+    "y_nm": -24.25,
+    "feld": "2617",
+    "quelle": "Nominatim"
+   },
+   "PINGTAN": {
+    "name": "Pingtan",
+    "lat": 25.5016433,
+    "lon": 119.7863991,
+    "x_nm": -44.35,
+    "y_nm": 30.0,
+    "feld": "1523",
+    "quelle": "Nominatim"
+   },
+   "FUZHOU": {
+    "name": "Raum Fuzhou (Flugplätze Fujian)",
+    "lat": 26.0774954,
+    "lon": 119.2918215,
+    "x_nm": -71.31,
+    "y_nm": 64.45,
+    "feld": "1226",
+    "quelle": "Nominatim Stadtmitte [Näherung]"
+   },
+   "NANGAN": {
+    "name": "Matsu (Nangan, TWN)",
+    "lat": 26.1530833,
+    "lon": 119.9386274,
+    "x_nm": -36.05,
+    "y_nm": 68.97,
+    "feld": "1626",
+    "quelle": "Nominatim"
+   },
+   "MAGONG": {
+    "name": "Penghu (Magong, TWN)",
+    "lat": 23.5663766,
+    "lon": 119.5784885,
+    "x_nm": -55.68,
+    "y_nm": -85.75,
+    "feld": "1411",
+    "quelle": "Nominatim"
+   }
+  },
+  "landeabschnitt_TW-N": {
+   "poly_ll": [
+    [
+     24.97,
+     121.02
+    ],
+    [
+     25.05,
+     121.1
+    ],
+    [
+     25.13,
+     121.33
+    ],
+    [
+     25.18,
+     121.42
+    ],
+    [
+     25.3,
+     121.53
+    ],
+    [
+     25.21,
+     121.68
+    ],
+    [
+     25.15,
+     121.78
+    ],
+    [
+     25.08,
+     121.8
+    ],
+    [
+     24.98,
+     121.62
+    ],
+    [
+     24.93,
+     121.38
+    ],
+    [
+     24.9,
+     121.1
+    ]
+   ],
+   "marke": "[S] schematische Abgrenzung",
+   "straende": [
+    [
+     "Strand Taoyuan (Guanyin–Dayuan)",
+     [
+      25.06,
+      121.1
+     ],
+     [
+      25.1,
+      121.2
+     ]
+    ],
+    [
+     "Tamsui-Mündung / Hafen Taipeh",
+     [
+      25.14,
+      121.37
+     ],
+     [
+      25.19,
+      121.42
+     ]
+    ],
+    [
+     "Hafen Keelung",
+     [
+      25.14,
+      121.73
+     ],
+     [
+      25.16,
+      121.77
+     ]
+    ]
+   ]
+  },
+  "entfernungen": [
+   {
+    "von": "Startzone CHN",
+    "nach": "Hafen Taipeh",
+    "nm": 75.3,
+    "peilung_grad": 104
+   },
+   {
+    "von": "Startzone CHN",
+    "nach": "Hafen Keelung",
+    "nm": 94.7,
+    "peilung_grad": 101
+   },
+   {
+    "von": "Startzone CHN",
+    "nach": "Küste Guanyin",
+    "nm": 61.5,
+    "peilung_grad": 114
+   },
+   {
+    "von": "Startzone IND",
+    "nach": "Hafen Taipeh",
+    "nm": 124.9,
+    "peilung_grad": 66
+   },
+   {
+    "von": "Startzone IND",
+    "nach": "Küste Guanyin",
+    "nm": 106.7,
+    "peilung_grad": 66
+   },
+   {
+    "von": "Startzone IND",
+    "nach": "Startzone CHN",
+    "nm": 80.0,
+    "peilung_grad": 31
+   },
+   {
+    "von": "Startzone IND",
+    "nach": "Penghu (Magong)",
+    "nm": 46.4,
+    "peilung_grad": 161
+   },
+   {
+    "von": "Pingtan",
+    "nach": "Flugplatz Hsinchu",
+    "nm": 75.1,
+    "peilung_grad": 123
+   },
+   {
+    "von": "Raum Fuzhou",
+    "nach": "Taipeh",
+    "nm": 138.7,
+    "peilung_grad": 117
+   },
+   {
+    "von": "Startzone CHN",
+    "nach": "Matsu (Nangan)",
+    "nm": 42.5,
+    "peilung_grad": 352
+   },
+   {
+    "von": "Hafen Taipeh",
+    "nach": "Hafen Keelung",
+    "nm": 19.8,
+    "peilung_grad": 91
+   },
+   {
+    "von": "Flugplatz Hualien",
+    "nach": "Startzone CHN",
+    "nm": 120.8,
+    "peilung_grad": 315
+   }
+  ]
+ },
+ "zeit_und_umwelt": {
+  "datum": {
+   "wert": "2031-04-15",
+   "marke": "[S] Vorschlag der Spielleitung — Tischbestätigung offen",
+   "begruendung": "Jahr 2031 = Zug 6; Monat ohne Regelort. April als Vorschlag (übliches Landungsfenster der Straße, Güte C)."
+  },
+  "startzeit_lokal": {
+   "wert": "0400",
+   "zeitzone": "UTC+8",
+   "marke": "[S] Vorschlag",
+   "begruendung": "Annäherung bei Nacht, Landung im ersten Licht"
+  },
+  "sonne": {
+   "sonnenaufgang": "0532",
+   "sonnenuntergang": "1816",
+   "nautische_daemmerung_beginn": "0442",
+   "nautische_daemmerung_ende": "1906"
+  },
+  "time_of_day_start": "NIGHT",
+  "moon_phase": {
+   "wert": "QUARTER",
+   "mondalter_tage": 22.27,
+   "marke": "gerechnet (Skript)"
+  },
+  "sea_state": {
+   "wert": null,
+   "status": "RULES-GAP — Harpoon setzt die Umwelt im Szenario (SKILL.md §11 ENVIRONMENT), kein Wurf. Vorschlag [S]: 3; Tisch entscheidet",
+   "wirkung": "movement.md §6 (≤5 ohne Wirkung für A–C), weapons-employment-harpoon (SS3 Geschütz −2 für C–G), detection.md Clutter"
+  },
+  "visibility_pct": {
+   "wert": null,
+   "status": "RULES-GAP wie oben; Vorschlag [S] 80 % (Nacht: Sichtung nach detection.md §9 skaliert)"
+  },
+  "wind_speed_kts": {
+   "wert": null,
+   "status": "RULES-GAP; Vorschlag [S] 12 kts NO (Monsunlage); entscheidet mit, ob ein Oberflächenduct überhaupt möglich ist (≤5 kts)"
+  },
+  "duct": {
+   "verdunstungsduct": "Regel nennt keine Wahrscheinlichkeit (detection.md §3: »Height 10–40m … Wind >30 kts prevents«) → vorhanden, solange Wind ≤30 kts [Lesart S]",
+   "oberflaechenduct": {
+    "status": "WIRD BEIM START GEWÜRFELT, falls Wind ≤5 kts und Bewölkung ≤25 % (sonst entfällt der Wurf)",
+    "wahrscheinlichkeit_pct": 25,
+    "rechnung": "Spring 15 % + near land 10 % (detection.md §3); +10 % hot climate nur, wenn der Tisch Taiwan im April als heißes Klima liest (dann 35 %)",
+    "zeitfenster": "»~3 hrs before sunset to 3 hrs after sunrise« → gilt beim Start 0400 (Sonnenaufgang 0532)"
+   }
+  },
+  "layer_depth": {
+   "wert": null,
+   "status": "RULES-GAP — keine Regel zur Schichtbildung; bei Wassertiefen von 5–98 m Vorschlag [S] NONE"
+  },
+  "water_depth_m": {
+   "wert": "je Feld aus KA-01 (GEBCO)",
+   "kampfraum": {
+    "felder": "Spalten 17–24, Zeilen 18–23 (Straße vor TW-N), nur SEA",
+    "min": 5,
+    "max": 98,
+    "median": 67,
+    "n": 40
+   },
+   "folge": "Flachwasser (≤Int II) fast überall: detection.md »Shallow Water: VLF/LF/LMF −3; MF −2; HF −1«; Bottom Bounce/CZ nur östlich Taiwans"
+  },
+  "rain": {
+   "wert": null,
+   "status": "RULES-GAP; Vorschlag [S] NONE"
+  },
+  "biologics": {
+   "wert": null,
+   "status": "RULES-GAP; Vorschlag [S] LIGHT"
+  },
+  "shipping_traffic": {
+   "wert": null,
+   "status": "RULES-GAP; Vorschlag [S] HEAVY (Straße von Taiwan, Kriegslage: Tisch)"
+  }
+ },
+ "zeitskala": {
+  "intermediate_turn_min": 30,
+  "tactical_turn_min": 3,
+  "beginn": "Intermediate Turns bis zum ersten Kontakt (SKILL.md §3.3)"
+ },
+ "startzonen": {
+  "CHN": {
+   "name": "Startzone China (östlich Pingtan)",
+   "mitte_ll": [
+    25.45,
+    120.05
+   ],
+   "mitte_nm": [
+    -29.98,
+    26.92
+   ],
+   "feld": "1722",
+   "radius_nm": 15,
+   "begruendung": "Sammelraum vor Pingtan, kürzester Seeweg nach TW-N; westlich der Mittellinie der Straße [S]",
+   "marke": "[S]"
+  },
+  "IND": {
+   "name": "Startzone Indien (SW, Seeraum vor Quanzhou)",
+   "mitte_ll": [
+    24.3,
+    119.3
+   ],
+   "mitte_nm": [
+    -70.86,
+    -41.87
+   ],
+   "feld": "1215",
+   "radius_nm": 15,
+   "begruendung": "Anmarsch aus dem Südchinesischen Meer, Anschluss an den chinesischen Verband an der Südwestecke [S]",
+   "marke": "[S]"
+  },
+  "TWN_N": {
+   "name": "Seeraum Nord Taiwan (Taiwan)",
+   "mitte_ll": [
+    25.3,
+    121.45
+   ],
+   "mitte_nm": [
+    46.33,
+    17.94
+   ],
+   "feld": "2421",
+   "radius_nm": 20,
+   "begruendung": "Seeraum vor Keelung/Tamsui [S]",
+   "marke": "[S]"
+  },
+  "TWN_W": {
+   "name": "Seeraum West Taoyuan/Hsinchu (Taiwan)",
+   "mitte_ll": [
+    24.95,
+    120.8
+   ],
+   "mitte_nm": [
+    10.9,
+    -2.99
+   ],
+   "feld": "2119",
+   "radius_nm": 15,
+   "begruendung": "Küstenvorfeld der Landeabschnitte [S]",
+   "marke": "[S]"
+  }
+ },
+ "einheiten": {
+  "CHN": {
+   "see": [
+    {
+     "id": "CHN-DDG-1",
+     "typ": "DDG",
+     "klasse": "Type 055 [Renhai]",
+     "anzahl": 1,
+     "lw01": "grosskampfschiff",
+     "herkunft": "VR China, Jiangnan/Dalian; PLAN-Dienst seit 2020",
+     "vault": {
+      "kind": "ship",
+      "query": "Type 055",
+      "book": "chinas_navy"
+     },
+     "bewaffnung_real": [
+      "HHQ-9B (VLS)",
+      "YJ-18 (VLS)",
+      "YJ-21 (VLS, Zuordnung offen)",
+      "H/PJ-38 130 mm",
+      "HHQ-10",
+      "Type 346B Radar"
+     ],
+     "rolle": "Flaggschiff Ueberwasserkampfgruppe (SAG)"
+    },
+    {
+     "id": "CHN-DDG-2",
+     "typ": "DDG",
+     "klasse": "Type 052D [Luyang III]",
+     "anzahl": 1,
+     "lw01": "grosskampfschiff",
+     "herkunft": "VR China, Jiangnan/Dalian; seit 2014",
+     "vault": {
+      "kind": "ship",
+      "query": "Type 052D",
+      "book": "chinas_navy"
+     },
+     "bewaffnung_real": [
+      "HHQ-9B (VLS)",
+      "YJ-18 (VLS)",
+      "H/PJ-45 130 mm",
+      "HHQ-10",
+      "Type 346A Radar"
+     ],
+     "rolle": "SAG"
+    },
+    {
+     "id": "CHN-DDG-3",
+     "typ": "DDG",
+     "klasse": "Type 052D [Luyang III]",
+     "anzahl": 1,
+     "lw01": "grosskampfschiff",
+     "herkunft": "wie CHN-DDG-2",
+     "vault": {
+      "kind": "ship",
+      "query": "Type 052D",
+      "book": "chinas_navy"
+     },
+     "bewaffnung_real": [
+      "wie CHN-DDG-2"
+     ],
+     "rolle": "SAG"
+    },
+    {
+     "id": "CHN-DDG-4",
+     "typ": "DDG",
+     "klasse": "Type 052D [Luyang III]",
+     "anzahl": 1,
+     "lw01": "grosskampfschiff",
+     "herkunft": "wie CHN-DDG-2",
+     "vault": {
+      "kind": "ship",
+      "query": "Type 052D",
+      "book": "chinas_navy"
+     },
+     "bewaffnung_real": [
+      "wie CHN-DDG-2"
+     ],
+     "rolle": "Geleit Landungsgruppe"
+    },
+    {
+     "id": "CHN-FFG-1",
+     "typ": "FFG",
+     "klasse": "Type 054A [Jiangkai II]",
+     "anzahl": 1,
+     "lw01": "grosskampfschiff",
+     "herkunft": "VR China, Hudong/Huangpu; seit 2008",
+     "vault": {
+      "kind": "ship",
+      "query": "Type 054A",
+      "book": "chinas_navy"
+     },
+     "bewaffnung_real": [
+      "HHQ-16 (VLS)",
+      "YJ-83",
+      "76 mm",
+      "Yu-8 (VLS)"
+     ],
+     "rolle": "Geleit Landungsgruppe (U-Jagd)"
+    },
+    {
+     "id": "CHN-FFG-2",
+     "typ": "FFG",
+     "klasse": "Type 054A [Jiangkai II]",
+     "anzahl": 1,
+     "lw01": "grosskampfschiff",
+     "herkunft": "wie CHN-FFG-1",
+     "vault": {
+      "kind": "ship",
+      "query": "Type 054A",
+      "book": "chinas_navy"
+     },
+     "bewaffnung_real": [
+      "wie CHN-FFG-1"
+     ],
+     "rolle": "Geleit Landungsgruppe (U-Jagd)"
+    },
+    {
+     "id": "CHN-LHD-1",
+     "typ": "LHD",
+     "klasse": "Type 075 [Yushen]",
+     "anzahl": 1,
+     "lw01": "grosskampfschiff",
+     "herkunft": "VR China, Hudong-Zhonghua; seit 2021",
+     "vault": {
+      "kind": "ship",
+      "query": "Type 075",
+      "book": "chinas_navy"
+     },
+     "bewaffnung_real": [
+      "HHQ-10",
+      "H/PJ-11 30 mm"
+     ],
+     "rolle": "Landungsgruppe; traegt die 12 Kampfhubschrauber",
+     "lesart": "amphibisches Grossschiff als 'grosskampfschiff' gezaehlt (LW-01 kennt keine eigene Klasse) [S]"
+    },
+    {
+     "id": "CHN-LPD-1",
+     "typ": "LPD",
+     "klasse": "Type 071 [Yuzhao]",
+     "anzahl": 1,
+     "lw01": "grosskampfschiff",
+     "herkunft": "VR China, Hudong-Zhonghua; seit 2007",
+     "vault": {
+      "kind": "ship",
+      "query": "Type 071",
+      "book": "chinas_navy"
+     },
+     "bewaffnung_real": [
+      "76 mm",
+      "AK-630 30 mm"
+     ],
+     "rolle": "Landungsgruppe",
+     "lesart": "wie CHN-LHD-1 [S]"
+    },
+    {
+     "id": "CHN-SS-1",
+     "typ": "SSP",
+     "klasse": "Type 039B [Yuan]",
+     "anzahl": 1,
+     "lw01": "u_boot",
+     "herkunft": "VR China, Wuchang/Jiangnan; AIP",
+     "vault": {
+      "kind": "ship",
+      "query": "Yuan",
+      "book": "chinas_navy"
+     },
+     "bewaffnung_real": [
+      "Yu-6 533 mm",
+      "YJ-82 (Rohrstart)"
+     ],
+     "rolle": "Vorposten Strasse"
+    },
+    {
+     "id": "CHN-SS-2",
+     "typ": "SSP",
+     "klasse": "Type 039B [Yuan]",
+     "anzahl": 1,
+     "lw01": "u_boot",
+     "herkunft": "wie CHN-SS-1",
+     "vault": {
+      "kind": "ship",
+      "query": "Yuan",
+      "book": "chinas_navy"
+     },
+     "bewaffnung_real": [
+      "wie CHN-SS-1"
+     ],
+     "rolle": "Vorposten Strasse"
+    },
+    {
+     "id": "CHN-SS-3",
+     "typ": "SSP",
+     "klasse": "Type 039B [Yuan]",
+     "anzahl": 1,
+     "lw01": "u_boot",
+     "herkunft": "wie CHN-SS-1",
+     "vault": {
+      "kind": "ship",
+      "query": "Yuan",
+      "book": "chinas_navy"
+     },
+     "bewaffnung_real": [
+      "wie CHN-SS-1"
+     ],
+     "rolle": "Vorposten Strasse"
+    }
+   ],
+   "luft": [
+    {
+     "id": "CHN-AIR-J16",
+     "typ": "Mehrzweckkampfflugzeug",
+     "klasse": "J-16",
+     "anzahl": 24,
+     "lw01": "kampfflugzeug",
+     "herkunft": "VR China, Shenyang; PLAAF/PLANAF",
+     "vault": {
+      "kind": "aircraft",
+      "query": "J-16",
+      "book": "chinas_navy"
+     },
+     "basis": "Flugplaetze Fujian (Raum Fuzhou)",
+     "vorschlag": "Typenmischung Vorschlag [S]"
+    },
+    {
+     "id": "CHN-AIR-J10C",
+     "typ": "Jaeger",
+     "klasse": "J-10C",
+     "anzahl": 12,
+     "lw01": "kampfflugzeug",
+     "herkunft": "VR China, Chengdu",
+     "vault": {
+      "kind": "aircraft",
+      "query": "J-10C",
+      "book": "chinas_navy"
+     },
+     "basis": "Flugplaetze Fujian (Raum Fuzhou)",
+     "vorschlag": "Typenmischung Vorschlag [S]"
+    },
+    {
+     "id": "CHN-AIR-J20",
+     "typ": "Jaeger (Tarnkappe)",
+     "klasse": "J-20A",
+     "anzahl": 12,
+     "lw01": "kampfflugzeug",
+     "herkunft": "VR China, Chengdu",
+     "vault": {
+      "kind": "aircraft",
+      "query": "J-20",
+      "book": "chinas_navy"
+     },
+     "basis": "Flugplaetze Fujian (Raum Fuzhou)",
+     "vorschlag": "Typenmischung Vorschlag [S]"
+    },
+    {
+     "id": "CHN-UAV-GJ2",
+     "typ": "Kampfdrohne MALE",
+     "klasse": "GJ-2 (Wing Loong II)",
+     "anzahl": 24,
+     "lw01": "kampfdrohne",
+     "herkunft": "VR China, AVIC Chengdu",
+     "vault": {
+      "kind": "aircraft",
+      "query": "GJ-2",
+      "book": "chinas_navy"
+     },
+     "basis": "Flugplaetze Fujian (Raum Fuzhou)",
+     "vorschlag": "Typ Vorschlag [S]"
+    },
+    {
+     "id": "CHN-HEL-Z10",
+     "typ": "Kampfhubschrauber",
+     "klasse": "Z-10",
+     "anzahl": 12,
+     "lw01": "kampfhubschrauber",
+     "herkunft": "VR China, Changhe",
+     "vault": {
+      "kind": "aircraft",
+      "query": "Z-10",
+      "book": "chinas_navy"
+     },
+     "basis": "an Bord CHN-LHD-1",
+     "vorschlag": "Typ Vorschlag [S]"
+    }
+   ],
+   "land": [
+    {
+     "id": "CHN-BDE-1",
+     "typ": "amphibische kombinierte Brigade",
+     "personal": 5000,
+     "schuetzenpanzer": 75,
+     "artillerie_rohr": 18,
+     "gerät_real": [
+      "ZBD-05 (amphibischer SPz)",
+      "122-mm-Sfl-Haubitze auf ZBD-05-Fahrgestell (Bezeichnung zu pruefen)"
+     ],
+     "herkunft": "Muster: amphibische kombinierte Brigaden der PLA-Gruppenarmeen am Taiwan-Schauplatz (Guete C)"
+    },
+    {
+     "id": "CHN-BDE-2",
+     "typ": "amphibische kombinierte Brigade",
+     "personal": 5000,
+     "schuetzenpanzer": 75,
+     "artillerie_rohr": 18,
+     "gerät_real": [
+      "wie CHN-BDE-1"
+     ],
+     "herkunft": "wie CHN-BDE-1"
+    }
+   ]
+  },
+  "IND": {
+   "see": [
+    {
+     "id": "IND-CV-1",
+     "typ": "CV",
+     "klasse": "Vikrant (IAC-1, Indigenous Aircraft Carrier)",
+     "anzahl": 1,
+     "lw01": "grosskampfschiff",
+     "herkunft": "Indien, Cochin Shipyard; Dienst seit 2022",
+     "vault": {
+      "kind": "ship",
+      "query": "Vikrant",
+      "book": null
+     },
+     "bewaffnung_real": [
+      "Barak-8 (MRSAM)",
+      "AK-630 30 mm",
+      "OTO 76 mm"
+     ],
+     "rolle": "Traeger der 16 Kampfflugzeuge",
+     "warnung": "Vault-Treffer 'Vikrant' in sitrep_66 ist die ALTE Vikrant (Ex-UK Majestic CV, 1961-1997) — NICHT verwenden",
+     "lesart": "Traeger zaehlt als einer der 3 grosskampfschiffe (LW-01 kennt keine Traegerklasse; ein 4. Rumpf ergaebe a_Z see 0,1129 > a 0,1)"
+    },
+    {
+     "id": "IND-DDG-1",
+     "typ": "DDG",
+     "klasse": "Visakhapatnam (Project 15B)",
+     "anzahl": 1,
+     "lw01": "grosskampfschiff",
+     "herkunft": "Indien, Mazagon Dock; seit 2021",
+     "vault": {
+      "kind": "ship",
+      "query": "Visakhapatnam",
+      "book": null
+     },
+     "bewaffnung_real": [
+      "BrahMos (VLS)",
+      "Barak-8 (VLS)",
+      "OTO 127 mm",
+      "AK-630"
+     ],
+     "rolle": "Geleit Traegergruppe"
+    },
+    {
+     "id": "IND-FFG-1",
+     "typ": "FFG",
+     "klasse": "Nilgiri (Project 17A)",
+     "anzahl": 1,
+     "lw01": "grosskampfschiff",
+     "herkunft": "Indien, Mazagon Dock/GRSE; seit 2025",
+     "vault": {
+      "kind": "ship",
+      "query": "Project 17A",
+      "book": null
+     },
+     "bewaffnung_real": [
+      "BrahMos (VLS)",
+      "Barak-8 (VLS)",
+      "76 mm"
+     ],
+     "rolle": "Geleit Traegergruppe (U-Jagd)",
+     "warnung": "Vault-Treffer 'Nilgiri' in sitrep_66 ist die ALTE Nilgiri-Klasse (UK Leander Broad Beam) — NICHT verwenden"
+    },
+    {
+     "id": "IND-SS-1",
+     "typ": "SS",
+     "klasse": "Kalvari (Scorpene, Project 75)",
+     "anzahl": 1,
+     "lw01": "u_boot",
+     "herkunft": "Indien/Frankreich, Mazagon Dock (Naval Group); seit 2017",
+     "vault": {
+      "kind": "ship",
+      "query": "Scorpene",
+      "book": null
+     },
+     "bewaffnung_real": [
+      "SM39 Exocet",
+      "Varunastra/SUT-Nachfolger 533 mm (Bestueckung offen)"
+     ],
+     "rolle": "Vorposten"
+    }
+   ],
+   "luft": [
+    {
+     "id": "IND-AIR-MIG29K",
+     "typ": "Traegerkampfflugzeug",
+     "klasse": "MiG-29K",
+     "anzahl": 16,
+     "lw01": "kampfflugzeug",
+     "herkunft": "Russland (MiG), Indian Navy seit 2010",
+     "vault": {
+      "kind": "aircraft",
+      "query": "MiG-29K",
+      "book": "russias_aircraft"
+     },
+     "basis": "an Deck IND-CV-1",
+     "vorschlag": "Typ Vorschlag [S]; Alternative Rafale M (Vault: 'Rafale M', Buch offen) — Indien bestellte 26 Rafale M 2025, Zulauf vor 2031 moeglich, nicht belegt"
+    }
+   ],
+   "land": [
+    {
+     "id": "IND-AMPH-1",
+     "typ": "amphibischer Verband",
+     "personal": 2000,
+     "gerät_real": [
+      "leichte Infanterie, Gerät offen (Paket fuehrt nur Personal)"
+     ],
+     "herkunft": "Muster: 91. Infanteriebrigade (amphibisch) der Indian Army (Guete C)"
+    }
+   ]
+  },
+  "TWN": {
+   "see": [
+    {
+     "id": "TWN-DDG-1",
+     "typ": "DDG",
+     "klasse": "Kee Lung (ex-US Kidd)",
+     "anzahl": 1,
+     "lw01": "grosskampfschiff",
+     "herkunft": "USA (Ingalls), ROCN seit 2005",
+     "vault": {
+      "kind": "ship",
+      "query": "Ex-US Kidd DDG (Kee Lung)",
+      "book": "sitrep_68"
+     },
+     "bewaffnung_real": [
+      "SM-2 Block IIIA",
+      "Harpoon",
+      "127 mm Mk45",
+      "Phalanx"
+     ],
+     "rolle": "Flugabwehrschirm"
+    },
+    {
+     "id": "TWN-DDG-2",
+     "typ": "DDG",
+     "klasse": "Kee Lung (ex-US Kidd)",
+     "anzahl": 1,
+     "lw01": "grosskampfschiff",
+     "herkunft": "wie TWN-DDG-1",
+     "vault": {
+      "kind": "ship",
+      "query": "Ex-US Kidd DDG (Kee Lung)",
+      "book": "sitrep_68"
+     },
+     "bewaffnung_real": [
+      "wie TWN-DDG-1"
+     ],
+     "rolle": "Flugabwehrschirm"
+    },
+    {
+     "id": "TWN-FFG-1",
+     "typ": "FFG",
+     "klasse": "Cheng Kung (Kuang Hua I, Perry-Bau)",
+     "anzahl": 1,
+     "lw01": "grosskampfschiff",
+     "herkunft": "Taiwan, China Shipbuilding Corp.; seit 1993",
+     "vault": {
+      "kind": "ship",
+      "query": "Kuang Hua I FFG (Cheng Kung)",
+      "book": "sitrep_68"
+     },
+     "bewaffnung_real": [
+      "SM-1MR",
+      "Hsiung Feng II",
+      "Hsiung Feng III",
+      "76 mm",
+      "Phalanx"
+     ],
+     "rolle": "Seezielkampf"
+    },
+    {
+     "id": "TWN-FFG-2",
+     "typ": "FFG",
+     "klasse": "Cheng Kung (Kuang Hua I, Perry-Bau)",
+     "anzahl": 1,
+     "lw01": "grosskampfschiff",
+     "herkunft": "wie TWN-FFG-1",
+     "vault": {
+      "kind": "ship",
+      "query": "Kuang Hua I FFG (Cheng Kung)",
+      "book": "sitrep_68"
+     },
+     "bewaffnung_real": [
+      "wie TWN-FFG-1"
+     ],
+     "rolle": "Seezielkampf"
+    },
+    {
+     "id": "TWN-FF-1",
+     "typ": "FF",
+     "klasse": "Kang Ding (La Fayette)",
+     "anzahl": 1,
+     "lw01": "grosskampfschiff",
+     "herkunft": "Frankreich (DCN), ROCN seit 1996",
+     "vault": {
+      "kind": "ship",
+      "query": "Kang Ding FF",
+      "book": "sitrep_68"
+     },
+     "bewaffnung_real": [
+      "Hsiung Feng II",
+      "Sea Chaparral bzw. Nachfolger (Stand offen)",
+      "76 mm",
+      "Phalanx"
+     ],
+     "rolle": "U-Jagd/Seezielkampf"
+    },
+    {
+     "id": "TWN-FF-2",
+     "typ": "FF",
+     "klasse": "Kang Ding (La Fayette)",
+     "anzahl": 1,
+     "lw01": "grosskampfschiff",
+     "herkunft": "wie TWN-FF-1",
+     "vault": {
+      "kind": "ship",
+      "query": "Kang Ding FF",
+      "book": "sitrep_68"
+     },
+     "bewaffnung_real": [
+      "wie TWN-FF-1"
+     ],
+     "rolle": "U-Jagd/Seezielkampf"
+    },
+    {
+     "id": "TWN-SS-1",
+     "typ": "SS",
+     "klasse": "Hai Kun (Narwhal)",
+     "anzahl": 1,
+     "lw01": "u_boot",
+     "herkunft": "Taiwan, CSBC; Erprobung ab 2025, Dienst bis 2031 angenommen (Guete C)",
+     "vault": {
+      "kind": "ship",
+      "query": "Hai Kun SS",
+      "book": "sitrep_68"
+     },
+     "bewaffnung_real": [
+      "Mk48 Mod 6AT"
+     ],
+     "rolle": "Sperre Strasse"
+    },
+    {
+     "id": "TWN-SS-2",
+     "typ": "SS",
+     "klasse": "Hai Lung (Zwaardvis-Bau)",
+     "anzahl": 1,
+     "lw01": "u_boot",
+     "herkunft": "Niederlande (RDM), ROCN seit 1987",
+     "vault": {
+      "kind": "ship",
+      "query": "Netherlands Mod Zwaardvis SS (Hai Lung)",
+      "book": "sitrep_68"
+     },
+     "bewaffnung_real": [
+      "SUT Mod 2",
+      "UGM-84L Harpoon (Stand offen)"
+     ],
+     "rolle": "Sperre Nord"
+    }
+   ],
+   "luft": [
+    {
+     "id": "TWN-AIR-F16V",
+     "typ": "Mehrzweckkampfflugzeug",
+     "klasse": "F-16V (F-16A/B Block 20, Kampfwertsteigerung)",
+     "anzahl": 16,
+     "lw01": "kampfflugzeug",
+     "herkunft": "USA (Lockheed Martin), Kampfwertsteigerung ROCAF",
+     "vault": {
+      "kind": "aircraft",
+      "query": "F-16A/B Fighting Falcon Block 20",
+      "book": "sitrep_68"
+     },
+     "basis": "Hualien",
+     "vorschlag": "Mischung proportional QT-3 (140:54:127) [S]"
+    },
+    {
+     "id": "TWN-AIR-M2000",
+     "typ": "Jaeger",
+     "klasse": "Mirage 2000-5Ei/Di",
+     "anzahl": 6,
+     "lw01": "kampfflugzeug",
+     "herkunft": "Frankreich (Dassault), ROCAF seit 1997",
+     "vault": {
+      "kind": "aircraft",
+      "query": "Mirage 2000-5Ei/Di",
+      "book": "sitrep_68"
+     },
+     "basis": "Hsinchu",
+     "vorschlag": "wie oben [S]"
+    },
+    {
+     "id": "TWN-AIR-FCK1",
+     "typ": "Jaeger",
+     "klasse": "F-CK-1C/D Ching-Kuo",
+     "anzahl": 14,
+     "lw01": "kampfflugzeug",
+     "herkunft": "Taiwan (AIDC)",
+     "vault": {
+      "kind": "aircraft",
+      "query": "F-CK-1A/B Ching-Kuo",
+      "book": "sitrep_68"
+     },
+     "basis": "Taichung (Ching Chuan Kang)",
+     "vorschlag": "wie oben [S]"
+    },
+    {
+     "id": "TWN-HEL-AH64",
+     "typ": "Kampfhubschrauber",
+     "klasse": "AH-64E Sky Eagle",
+     "anzahl": 8,
+     "lw01": "kampfhubschrauber",
+     "herkunft": "USA (Boeing), ROCA seit 2013 (QT-6)",
+     "vault": {
+      "kind": "aircraft",
+      "query": "AH-64E Sky Eagle",
+      "book": "sitrep_68"
+     },
+     "basis": "Raum Taoyuan (Heeresflieger)"
+    }
+   ],
+   "land": [
+    {
+     "id": "TWN-BDE-1",
+     "typ": "Kuestenverteidigungsbrigade",
+     "personal": 5000,
+     "kampfpanzer": 40,
+     "artillerie_raketen": 12,
+     "gerät_real": [
+      "M1A2T (Zulauf 2024-2026) — Typzuordnung Vorschlag [S]",
+      "RT-2000 Thunderbolt (QT-5)"
+     ],
+     "herkunft": "Muster: Kuestenverteidigung Nordtaiwan (6. Armeekorps), Guete C"
+    }
+   ]
+  },
+  "nicht_im_paket": [
+   "TWN Kuestenflugkoerperbatterien (Hsiung Feng II/III, Harpoon HCDS; Vault sitrep_68 Annex D1a) — LW-01 fuehrt kein Feld; nur durch den Tisch",
+   "TWN bodengebundene Flugabwehr (Tien Kung I-IV) — wie oben",
+   "Feste Sensoren beider Seiten (Kuestenradar, Fruehwarnradar Leshan 'SRP', chinesische Kuestenradare) — keine LW-01-Einheit; Tischfrage",
+   "Bordhubschrauber (z. B. MH-60R, S-70C, Z-9/Ka-28) — LW-01 zaehlt sie nicht; Tischfrage, ob sie als Teil des Schiffs mitfahren",
+   "Transportraum: CHN 10 000 Mann/150 SPz/36 Rohre passen nicht auf Type 075 + Type 071; IND 2 000 Mann ohne eigenes Landungsschiff (Jalashwa waere 4. Rumpf) — Tischfrage (Ro-Ro-Faehren/Type 072A ausserhalb a_Z?)",
+   "Tanker, AEW (KJ-500, E-2T/K, Ka-31), Seeaufklaerer — nicht im Paket"
+  ],
+  "paketabgleich": [
+   {
+    "fraktion": "CHN",
+    "feld": "artillerie_rohr",
+    "paket": 36,
+    "konkretisiert": 36,
+    "gleich": true
+   },
+   {
+    "fraktion": "CHN",
+    "feld": "grosskampfschiff",
+    "paket": 8,
+    "konkretisiert": 8,
+    "gleich": true
+   },
+   {
+    "fraktion": "CHN",
+    "feld": "kampfdrohne",
+    "paket": 24,
+    "konkretisiert": 24,
+    "gleich": true
+   },
+   {
+    "fraktion": "CHN",
+    "feld": "kampfflugzeug",
+    "paket": 48,
+    "konkretisiert": 48,
+    "gleich": true
+   },
+   {
+    "fraktion": "CHN",
+    "feld": "kampfhubschrauber",
+    "paket": 12,
+    "konkretisiert": 12,
+    "gleich": true
+   },
+   {
+    "fraktion": "CHN",
+    "feld": "personal_aktiv",
+    "paket": 10000,
+    "konkretisiert": 10000,
+    "gleich": true
+   },
+   {
+    "fraktion": "CHN",
+    "feld": "schuetzenpanzer",
+    "paket": 150,
+    "konkretisiert": 150,
+    "gleich": true
+   },
+   {
+    "fraktion": "CHN",
+    "feld": "u_boot",
+    "paket": 3,
+    "konkretisiert": 3,
+    "gleich": true
+   },
+   {
+    "fraktion": "IND",
+    "feld": "grosskampfschiff",
+    "paket": 3,
+    "konkretisiert": 3,
+    "gleich": true
+   },
+   {
+    "fraktion": "IND",
+    "feld": "kampfflugzeug",
+    "paket": 16,
+    "konkretisiert": 16,
+    "gleich": true
+   },
+   {
+    "fraktion": "IND",
+    "feld": "personal_aktiv",
+    "paket": 2000,
+    "konkretisiert": 2000,
+    "gleich": true
+   },
+   {
+    "fraktion": "IND",
+    "feld": "u_boot",
+    "paket": 1,
+    "konkretisiert": 1,
+    "gleich": true
+   },
+   {
+    "fraktion": "TWN",
+    "feld": "artillerie_raketen",
+    "paket": 12,
+    "konkretisiert": 12,
+    "gleich": true
+   },
+   {
+    "fraktion": "TWN",
+    "feld": "grosskampfschiff",
+    "paket": 6,
+    "konkretisiert": 6,
+    "gleich": true
+   },
+   {
+    "fraktion": "TWN",
+    "feld": "kampfflugzeug",
+    "paket": 36,
+    "konkretisiert": 36,
+    "gleich": true
+   },
+   {
+    "fraktion": "TWN",
+    "feld": "kampfhubschrauber",
+    "paket": 8,
+    "konkretisiert": 8,
+    "gleich": true
+   },
+   {
+    "fraktion": "TWN",
+    "feld": "kampfpanzer",
+    "paket": 40,
+    "konkretisiert": 40,
+    "gleich": true
+   },
+   {
+    "fraktion": "TWN",
+    "feld": "personal_aktiv",
+    "paket": 5000,
+    "konkretisiert": 5000,
+    "gleich": true
+   },
+   {
+    "fraktion": "TWN",
+    "feld": "u_boot",
+    "paket": 2,
+    "konkretisiert": 2,
+    "gleich": true
+   }
+  ],
+  "harpoon_werte": "offen — der Skill harpoon5-game-master führt keine Klassendaten; Vault-Befehle in vault_abfrage.txt"
+ },
+ "startpositionen": {
+  "CHN-DDG-1": {
+   "x_nm": -29.98,
+   "y_nm": 26.92,
+   "feld": "1722",
+   "status": "OK",
+   "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
+  },
+  "CHN-DDG-2": {
+   "x_nm": -26.52,
+   "y_nm": 28.92,
+   "feld": "1722",
+   "status": "OK",
+   "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
+  },
+  "CHN-DDG-3": {
+   "x_nm": -33.44,
+   "y_nm": 24.92,
+   "feld": "1622",
+   "status": "OK",
+   "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
+  },
+  "CHN-DDG-4": {
+   "x_nm": -35.79,
+   "y_nm": 26.92,
+   "feld": "1622",
+   "status": "OK",
+   "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
+  },
+  "CHN-FFG-1": {
+   "x_nm": -41.79,
+   "y_nm": 23.46,
+   "feld": "1522",
+   "status": "OK",
+   "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
+  },
+  "CHN-FFG-2": {
+   "x_nm": -41.79,
+   "y_nm": 30.38,
+   "feld": "1523",
+   "status": "OK",
+   "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
+  },
+  "CHN-LHD-1": {
+   "x_nm": -39.79,
+   "y_nm": 28.11,
+   "feld": "1622",
+   "status": "OK",
+   "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
+  },
+  "CHN-LPD-1": {
+   "x_nm": -39.79,
+   "y_nm": 25.72,
+   "feld": "1622",
+   "status": "OK",
+   "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
+  },
+  "CHN-SS-1": {
+   "x_nm": -17.42,
+   "y_nm": 30.28,
+   "feld": "1823",
+   "status": "OK",
+   "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
+  },
+  "CHN-SS-2": {
+   "x_nm": -33.34,
+   "y_nm": 14.36,
+   "feld": "1621",
+   "status": "OK",
+   "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
+  },
+  "CHN-SS-3": {
+   "x_nm": -39.17,
+   "y_nm": 36.11,
+   "feld": "1623",
+   "status": "OK",
+   "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
+  },
+  "CHN-AIR-J16": {
+   "x_nm": -71.31,
+   "y_nm": 64.45,
+   "feld": "1226",
+   "status": "AM BODEN/AN DECK, BEREIT",
+   "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
+  },
+  "CHN-AIR-J10C": {
+   "x_nm": -71.31,
+   "y_nm": 64.45,
+   "feld": "1226",
+   "status": "AM BODEN/AN DECK, BEREIT",
+   "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
+  },
+  "CHN-AIR-J20": {
+   "x_nm": -71.31,
+   "y_nm": 64.45,
+   "feld": "1226",
+   "status": "AM BODEN/AN DECK, BEREIT",
+   "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
+  },
+  "CHN-UAV-GJ2": {
+   "x_nm": -71.31,
+   "y_nm": 64.45,
+   "feld": "1226",
+   "status": "AM BODEN/AN DECK, BEREIT",
+   "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
+  },
+  "CHN-HEL-Z10": {
+   "x_nm": -39.79,
+   "y_nm": 28.11,
+   "feld": "1622",
+   "status": "AM BODEN/AN DECK, BEREIT",
+   "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
+  },
+  "CHN-BDE-1": {
+   "x_nm": -39.79,
+   "y_nm": 28.11,
+   "feld": "1622",
+   "status": "eingeschifft CHN-LHD-1 (Transportraum offen)",
+   "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
+  },
+  "CHN-BDE-2": {
+   "x_nm": -39.79,
+   "y_nm": 25.72,
+   "feld": "1622",
+   "status": "eingeschifft CHN-LPD-1 (Transportraum offen)",
+   "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
+  },
+  "IND-CV-1": {
+   "x_nm": -70.86,
+   "y_nm": -41.87,
+   "feld": "1215",
+   "status": "OK",
+   "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
+  },
+  "IND-DDG-1": {
+   "x_nm": -68.36,
+   "y_nm": -37.54,
+   "feld": "1316",
+   "status": "OK",
+   "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
+  },
+  "IND-FFG-1": {
+   "x_nm": -73.36,
+   "y_nm": -46.2,
+   "feld": "1215",
+   "status": "OK",
+   "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
+  },
+  "IND-SS-1": {
+   "x_nm": -61.67,
+   "y_nm": -32.68,
+   "feld": "1316",
+   "status": "OK",
+   "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
+  },
+  "IND-AIR-MIG29K": {
+   "x_nm": -70.86,
+   "y_nm": -41.87,
+   "feld": "1215",
+   "status": "AM BODEN/AN DECK, BEREIT",
+   "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
+  },
+  "IND-AMPH-1": {
+   "x_nm": -70.86,
+   "y_nm": -41.87,
+   "feld": "1215",
+   "status": "eingeschifft IND-CV-1 (Transportraum offen)",
+   "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
+  },
+  "TWN-DDG-1": {
+   "x_nm": 71.95,
+   "y_nm": 16.75,
+   "feld": "2721",
+   "status": "OK",
+   "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
+  },
+  "TWN-DDG-2": {
+   "x_nm": 75.22,
+   "y_nm": 13.16,
+   "feld": "2721",
+   "status": "OK",
+   "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
+  },
+  "TWN-FFG-1": {
+   "x_nm": 38.16,
+   "y_nm": 16.75,
+   "feld": "2321",
+   "status": "OK",
+   "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
+  },
+  "TWN-FFG-2": {
+   "x_nm": 33.8,
+   "y_nm": 14.36,
+   "feld": "2321",
+   "status": "OK",
+   "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
+  },
+  "TWN-FF-1": {
+   "x_nm": 11.99,
+   "y_nm": -1.2,
+   "feld": "2119",
+   "status": "OK",
+   "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
+  },
+  "TWN-FF-2": {
+   "x_nm": 9.81,
+   "y_nm": -4.79,
+   "feld": "2019",
+   "status": "OK",
+   "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
+  },
+  "TWN-SS-1": {
+   "x_nm": -2.73,
+   "y_nm": 5.98,
+   "feld": "1920",
+   "status": "OK",
+   "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
+  },
+  "TWN-SS-2": {
+   "x_nm": 40.88,
+   "y_nm": 28.71,
+   "feld": "2422",
+   "status": "OK",
+   "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
+  },
+  "TWN-AIR-F16V": {
+   "x_nm": 55.59,
+   "y_nm": -58.39,
+   "feld": "2514",
+   "status": "AM BODEN/AN DECK, BEREIT",
+   "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
+  },
+  "TWN-AIR-M2000": {
+   "x_nm": 18.72,
+   "y_nm": -10.84,
+   "feld": "2118",
+   "status": "AM BODEN/AN DECK, BEREIT",
+   "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
+  },
+  "TWN-AIR-FCK1": {
+   "x_nm": 2.61,
+   "y_nm": -50.05,
+   "feld": "2014",
+   "status": "AM BODEN/AN DECK, BEREIT",
+   "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
+  },
+  "TWN-HEL-AH64": {
+   "x_nm": 34.59,
+   "y_nm": 4.74,
+   "feld": "2320",
+   "status": "AM BODEN/AN DECK, BEREIT",
+   "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
+  },
+  "TWN-BDE-1": {
+   "x_nm": 38.16,
+   "y_nm": 2.39,
+   "feld": "2320",
+   "status": "in Stellung TW-N [S]",
+   "marke": "[S] Vorschlag innerhalb der Startzone; erster Befehl darf Formation ändern"
+  }
+ },
+ "ortung_t0": {
+  "regel": "detection.md — Ortung erst in der Ortungsphase (Detection Phase) des ersten Zugs (SKILL.md §3.1 Nr. 3)",
+  "ergebnis": "keine Kontakte für keine Seite zu t0; öffentlich bekannt: Kriegsorders IND und CHN gegen TWN (E-2.2 öffentlicher Akt, krieg_zug6.md §6)",
+  "offen": "strategische Aufklärung (Satelliten, Küstenradar) ist nicht im Paket → Tischfrage, ob sie Anfangskontakte liefert (satellite-reconnaissance/OB-01 nicht gekoppelt)"
+ },
+ "siegbedingungen": {
+  "gefechtsziel": "Landungskopf TW-N bilden und halten (beide Angreifer, Z6-063/Z6-064)",
+  "stufe_1_durchkommen": {
+   "bedingung": "Mindestens ein Landungsschiff mit eingeschifften Truppen erreicht unversenkt ein Seefeld, das an den Landeabschnitt TW-N grenzt (Ausladeraum), und die Seite führt den Befehl 'ausladen' aus.",
+   "folge": "Stufe 2 mit den Truppen der Schiffe, die den Ausladeraum erreichen; Truppen auf versenkten Schiffen gelten als verloren (v = 1,0, BD-01 §1.1)",
+   "marke": "[S] Tischbestätigung offen"
+  },
+  "stufe_1_abbruch": [
+   "CHN: Rückzugsauflage greift (≥30 % Verlust)",
+   "beide Angreifer brechen ab (Befehl)",
+   "kein Landungsschiff mehr schwimmfähig"
+  ],
+  "stufe_2": {
+   "regelort": "Camberley (SSR folgt beim Übergang)",
+   "bedingung": "Angreifer halten am Ende von Stufe 2 mindestens einen Strand- oder Hafenabschnitt in TW-N mit gefechtsfähigen Kräften",
+   "dauer": "offen [S] — Tisch",
+   "karte": "KA-01 karte topo/befestigung für TW-N (beim Übergang)"
+  },
+  "rueckzug_chn": {
+   "messung": "Verlust v der CHN-Kräfte im Zoom-in stärkegewichtet nach BD-01 §1.1 über alle drei TSK, Gewichte LW-01 (grosskampfschiff 25, u_boot 20, kampfflugzeug 6, kampfhubschrauber 2,5, kampfdrohne 0,3, Personal 2 je 1000, SPz 0,5, Rohr 0,8)",
+   "schwelle": 0.3,
+   "marke": "[S] Lesart der Auflage, Tischbestätigung offen"
+  },
+  "taiwan": "Taiwan erreicht sein Ziel, wenn Stufe 1 abbricht oder Stufe 2 ohne gehaltenen Abschnitt endet",
+  "vp": "keine VP-Tafel — Ergebnis ist das Gefechtsziel und die Verluste (BD-01)"
+ },
+ "phasen": [
+  {
+   "nr": 0,
+   "name": "Aufstellung t0",
+   "inhalt": "dieser Stand; Lagebilder IND/CHN, KI-Briefing TWN; Befehlsformulare Zug 1"
+  },
+  {
+   "nr": 1,
+   "name": "Annäherung",
+   "inhalt": "Intermediate Turns (30 min): Plotting, Movement, Detection; bei Kontakt Wechsel in Tactical Turns (SKILL.md §3.3)"
+  },
+  {
+   "nr": 2,
+   "name": "Stufe 1 See-/Luftgefecht",
+   "inhalt": "Tactical Turns (3 min) nach SKILL.md §3.2; je Zug: Befehle IND/CHN (Formular, BP-01), TWN nach GG-01 sechs Schritte (Sicht, Paket, Subagent, Prüfung)"
+  },
+  {
+   "nr": 3,
+   "name": "Übergang",
+   "inhalt": "Ausladen im Ausladeraum; Zählung der angelandeten Kräfte; Camberley-SSR und Karte TW-N"
+  },
+  {
+   "nr": 4,
+   "name": "Stufe 2 Landung TW-N",
+   "inhalt": "Camberley; See-/Luftunterstützung weiter nach Harpoon"
+  },
+  {
+   "nr": 5,
+   "name": "Rückbuchung",
+   "inhalt": "BD-01, Kriegslage Zug 6 (OF-HK-107 F)"
+  }
+ ],
+ "befehle": {
+  "menschen": "RF-01-Formular je Spieler (zug6/rueckfragen/Befehle_ZI_2031_01_Z1_*.html), Antwortblock ZH01-ANTWORT durch pruefer/befehlspruefer.py (CLAUDE.md §6)",
+  "ki": "GG-01: gg01.py sicht → paket (Seed, Doktrin) → Subagent gegenwerk-gegner → pruefe-befehle",
+  "gleichzeitig": "beide Lager plotten gleichzeitig (SKILL.md §10 Nr. 6)"
+ },
+ "rueckuebersetzung_bd01": {
+  "pflicht7": "fixiert vor dem Zoom-in: sechs Zeilen militaer_handoff.md E-3 unveraendert + BD-01 siebte Zeile dSP = SP·a_Z·v je TSK unter ZI-2031-01; v aus Harpoon-Ergebnis stärkegewichtet (§1.1), ROUTED/ELIMINATED bzw. versenkt = 1,0; Buchung auf den SP-Stand nach Zug 6; Rueckbuchung gilt als Kriegslage Zug 6 (OF-HK-107 F); vps-Differenz: R-Z6-LEG-<staat> REGELLUECKE OF-HK-106, Vorzeichen vor dem Gefecht festzulegen",
+  "a_Z": {
+   "CHN": {
+    "heer": 0.006209,
+    "luft": 0.023009,
+    "see": 0.074363
+   },
+   "IND": {
+    "heer": 0.000364,
+    "luft": 0.02171,
+    "see": 0.08871
+   },
+   "TWN": {
+    "heer": 0.030115,
+    "luft": 0.11215,
+    "see": 0.260274
+   }
+  },
+  "formel": "ΔSP_t = SP_t · a_Z,t · v_t je TSK (BD-01 §1)",
+  "v_aus_harpoon": "v_t = Σ(Anfangsstärke·Verlust)/Σ Anfangsstärke (§1.1); Anfangsstärke = LW-01-Gewicht der Einheit × Anzahl; Verlust: versenkt/zerstört/ELIMINATED = 1,0; beschädigt = DP-Verlust/DP-max [Lesart S, Tisch]; Flugzeuge je Maschine 0 oder 1",
+  "tsk_zuordnung": {
+   "see": [
+    "grosskampfschiff",
+    "u_boot"
+   ],
+   "luft": [
+    "kampfflugzeug",
+    "kampfdrohne"
+   ],
+   "heer": [
+    "personal_aktiv",
+    "schuetzenpanzer",
+    "artillerie_rohr",
+    "kampfhubschrauber",
+    "kampfpanzer",
+    "artillerie_raketen"
+   ]
+  },
+  "sperren": "D-1: ZI-2031-01 getrennt von W2-2031-01:<tsk> (Option A); D-2 kill-net nicht auf das Zoom-in; D-3 SotA nicht fuer ZI-2031-01; D-4 Register",
+  "vps_differenz": "R-Z6-LEG-<staat> REGELLÜCKE OF-HK-106 — Vorzeichen vor dem Gefecht festzulegen (offen)"
+ },
+ "geheimhaltung": "Lagebilder asymmetrisch (CLAUDE.md §5); Excon-Stand und karte_gm.html nur Spielleitung"
+}

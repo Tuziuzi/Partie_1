@@ -1,0 +1,241 @@
+{
+ "_zweck": "Rechenprotokoll des Aufbaus ZI-2031-01 (CLAUDE.md §3: jede Zahl aus Skript)",
+ "posten": {
+  "paketabgleich": [
+   {
+    "fraktion": "CHN",
+    "feld": "artillerie_rohr",
+    "paket": 36,
+    "konkretisiert": 36,
+    "gleich": true
+   },
+   {
+    "fraktion": "CHN",
+    "feld": "grosskampfschiff",
+    "paket": 8,
+    "konkretisiert": 8,
+    "gleich": true
+   },
+   {
+    "fraktion": "CHN",
+    "feld": "kampfdrohne",
+    "paket": 24,
+    "konkretisiert": 24,
+    "gleich": true
+   },
+   {
+    "fraktion": "CHN",
+    "feld": "kampfflugzeug",
+    "paket": 48,
+    "konkretisiert": 48,
+    "gleich": true
+   },
+   {
+    "fraktion": "CHN",
+    "feld": "kampfhubschrauber",
+    "paket": 12,
+    "konkretisiert": 12,
+    "gleich": true
+   },
+   {
+    "fraktion": "CHN",
+    "feld": "personal_aktiv",
+    "paket": 10000,
+    "konkretisiert": 10000,
+    "gleich": true
+   },
+   {
+    "fraktion": "CHN",
+    "feld": "schuetzenpanzer",
+    "paket": 150,
+    "konkretisiert": 150,
+    "gleich": true
+   },
+   {
+    "fraktion": "CHN",
+    "feld": "u_boot",
+    "paket": 3,
+    "konkretisiert": 3,
+    "gleich": true
+   },
+   {
+    "fraktion": "IND",
+    "feld": "grosskampfschiff",
+    "paket": 3,
+    "konkretisiert": 3,
+    "gleich": true
+   },
+   {
+    "fraktion": "IND",
+    "feld": "kampfflugzeug",
+    "paket": 16,
+    "konkretisiert": 16,
+    "gleich": true
+   },
+   {
+    "fraktion": "IND",
+    "feld": "personal_aktiv",
+    "paket": 2000,
+    "konkretisiert": 2000,
+    "gleich": true
+   },
+   {
+    "fraktion": "IND",
+    "feld": "u_boot",
+    "paket": 1,
+    "konkretisiert": 1,
+    "gleich": true
+   },
+   {
+    "fraktion": "TWN",
+    "feld": "artillerie_raketen",
+    "paket": 12,
+    "konkretisiert": 12,
+    "gleich": true
+   },
+   {
+    "fraktion": "TWN",
+    "feld": "grosskampfschiff",
+    "paket": 6,
+    "konkretisiert": 6,
+    "gleich": true
+   },
+   {
+    "fraktion": "TWN",
+    "feld": "kampfflugzeug",
+    "paket": 36,
+    "konkretisiert": 36,
+    "gleich": true
+   },
+   {
+    "fraktion": "TWN",
+    "feld": "kampfhubschrauber",
+    "paket": 8,
+    "konkretisiert": 8,
+    "gleich": true
+   },
+   {
+    "fraktion": "TWN",
+    "feld": "kampfpanzer",
+    "paket": 40,
+    "konkretisiert": 40,
+    "gleich": true
+   },
+   {
+    "fraktion": "TWN",
+    "feld": "personal_aktiv",
+    "paket": 5000,
+    "konkretisiert": 5000,
+    "gleich": true
+   },
+   {
+    "fraktion": "TWN",
+    "feld": "u_boot",
+    "paket": 2,
+    "konkretisiert": 2,
+    "gleich": true
+   }
+  ],
+  "entfernungen": {
+   "methode": "euklidisch im lokalen KA-01-Gitter (nm), Fehler am Rand < 0,1 % (randfehler_pct)",
+   "werte": [
+    {
+     "von": "Startzone CHN",
+     "nach": "Hafen Taipeh",
+     "nm": 75.3,
+     "peilung_grad": 104
+    },
+    {
+     "von": "Startzone CHN",
+     "nach": "Hafen Keelung",
+     "nm": 94.7,
+     "peilung_grad": 101
+    },
+    {
+     "von": "Startzone CHN",
+     "nach": "Küste Guanyin",
+     "nm": 61.5,
+     "peilung_grad": 114
+    },
+    {
+     "von": "Startzone IND",
+     "nach": "Hafen Taipeh",
+     "nm": 124.9,
+     "peilung_grad": 66
+    },
+    {
+     "von": "Startzone IND",
+     "nach": "Küste Guanyin",
+     "nm": 106.7,
+     "peilung_grad": 66
+    },
+    {
+     "von": "Startzone IND",
+     "nach": "Startzone CHN",
+     "nm": 80.0,
+     "peilung_grad": 31
+    },
+    {
+     "von": "Startzone IND",
+     "nach": "Penghu (Magong)",
+     "nm": 46.4,
+     "peilung_grad": 161
+    },
+    {
+     "von": "Pingtan",
+     "nach": "Flugplatz Hsinchu",
+     "nm": 75.1,
+     "peilung_grad": 123
+    },
+    {
+     "von": "Raum Fuzhou",
+     "nach": "Taipeh",
+     "nm": 138.7,
+     "peilung_grad": 117
+    },
+    {
+     "von": "Startzone CHN",
+     "nach": "Matsu (Nangan)",
+     "nm": 42.5,
+     "peilung_grad": 352
+    },
+    {
+     "von": "Hafen Taipeh",
+     "nach": "Hafen Keelung",
+     "nm": 19.8,
+     "peilung_grad": 91
+    },
+    {
+     "von": "Flugplatz Hualien",
+     "nach": "Startzone CHN",
+     "nm": 120.8,
+     "peilung_grad": 315
+    }
+   ]
+  },
+  "sonne_mond": {
+   "datum": "2031-04-15",
+   "ort": "Taipeh",
+   "sonne": {
+    "sonnenaufgang": "0532",
+    "sonnenuntergang": "1816",
+    "nautische_daemmerung_beginn": "0442",
+    "nautische_daemmerung_ende": "1906"
+   },
+   "mondalter_tage": 22.27,
+   "harpoon_mond": "QUARTER",
+   "methode": "NOAA-Näherung; Mondalter aus Referenzneumond 2000-01-06 18:14 UTC"
+  },
+  "wassertiefe_kampfraum": {
+   "felder": "Spalten 17–24, Zeilen 18–23 (Straße vor TW-N), nur SEA",
+   "min": 5,
+   "max": 98,
+   "median": 67,
+   "n": 40
+  },
+  "duct_wahrscheinlichkeit": {
+   "rechnung": "15 + 10",
+   "ergebnis_pct": 25
+  }
+ }
+}
