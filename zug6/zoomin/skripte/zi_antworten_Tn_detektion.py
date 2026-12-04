@@ -27,6 +27,7 @@ SCHIFF_ZIEL_M = {"A": 50, "B": 35, "C": 25, "D": 15, "E": 6, "F": 6, "G": 6}
 FAKTOR = {1: 1.1, 2: 1.2, 3: 1.3, 4: 1.4, 5: 1.5, 6: 1.6}
 LPI = {"LJG-346B"}
 HELI_M = 150.0
+TDL_GESETZT = set()
 AU = Z.AU
 AS = Z.AS
 BUNDLE = "/root/.claude/skills/synced/2c0e114f-f980-4879-be59-84347099c9f5_db129feb-ec7e-452e-ac0f-412f398c1773"
@@ -426,6 +427,20 @@ def antworten():
                         d += z[k][wert]
                 if "deltas_je_loesung" not in z:
                     d += (z.get("deltas") or {}).get(wert, []) if isinstance(z.get("deltas"), dict) else []
+                if wert == "Good":     # Fremddaten (FCT-12 lief vor dieser Antwort): NRT/RT +1/+2 auf Good bleibt Good
+                    for fa in z.get("faelle") or []:
+                        blk = fa["seite"]
+                        for ci, c in enumerate(AS[blk]["contacts"]):
+                            if c.get("kontakt") != fa["kontakt"] or fa["einheit"] not in (c.get("erfasst_von") or []):
+                                continue
+                            for kl, e in (c.get("fc_tdl") or {}).items():
+                                pf = f"{blk}.contacts.{ci}.fc_tdl.{kl}.loesung"
+                                if kl in ("NRT", "RT") and e.get("loesung") is None and pf not in TDL_GESETZT:
+                                    TDL_GESETZT.add(pf)
+                                    d += [{"pfad": f"{blk}.contacts.{ci}.fc_tdl.{kl}.loesung", "neu": "Good"},
+                                          {"pfad": f"{blk}.contacts.{ci}.fc_tdl.{kl}.von", "neu": fa["einheit"]}]
+                                    rw.append(f"{blk} {fa['kontakt']}: Fremddaten {kl} von {fa['einheit']} = Good (Traeger "
+                                              "Good, Zuschlag aendert die letzte Tafelzeile nicht; FCT-12 lief vor FCT-06)")
                 rw.append(f"Zelle {z['zelle']['tafel']} Zeile {z['zelle']['zeile_wert']} Spalte {z['zelle']['spalte']}: "
                           f"Tafel endet bei Zeile 4 = {wert}; ein laengerer Track verschlechtert die Loesung nicht "
                           f"(Tafel monoton) -> {wert} ({z['faelle_zahl']} Faelle)")

@@ -63,7 +63,8 @@ def antworten(n):
 def main(n):
     lp = os.path.join(WORK, f"lauf_T{n}.json")
     if not os.path.exists(lp):
-        print(sh([sys.executable, os.path.join(HIER, "zi_befehle_runde4.py"), str(n)], cwd=HIER).strip())
+        gen = "zi_befehle_runde5.py" if n >= 26 else "zi_befehle_runde4.py"
+        print(sh([sys.executable, os.path.join(HIER, gen), str(n)], cwd=HIER).strip())
         out = sh([sys.executable, RT, "run", "hpn_gamestate.json", f"work/orders_T{n}.json", "--seed", str(20310300 + n)])
     else:
         print("Lauf vorhanden, fortsetzen:", jl(lp)["status"])

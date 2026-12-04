@@ -104,8 +104,23 @@ def fall_luft(f, u, uid, blk):
     return d, txt
 
 
+RORO_FUEHRER = {}
+
+
+def kriegsschiff_kandidat(f):
+    for c in (f.get("entwurf") or {}).get("kandidaten") or []:
+        a = c.get("annahme") or {}
+        if a.get("propulsion.merchant") is False and a.get("propulsion.waterjet") is False and c.get("deltas"):
+            return c
+    return None
+
+
 def antworten():
     A = []
+    for w in Z.ws_typ(praefix=f"WS-T{Z.N}-bewegung-MOV-01"):
+        for f in w["eingaben"]["faelle"]:
+            if f["fall"] == "CHN-LHD-1" and kriegsschiff_kandidat(f):
+                RORO_FUEHRER["c"] = kriegsschiff_kandidat(f)
     for w in Z.ws_typ(praefix=f"WS-T{Z.N}-bewegung-MOV-01"):
         d, rw = [], []
         for f in w["eingaben"]["faelle"]:
@@ -127,6 +142,22 @@ def antworten():
                       {"pfad": f"{Pf}.speed_kts", "neu": float(e.get("fahrt_kts", b.get("fahrt_kts", f["start"]["speed_kts"])))}]
                 rw.append(f"{uid}: getaucht, Fahrtaenderung ohne Tafel -> Entwurf »{e.get('vorschlag')}«: Weg {weg} nm "
                           f"(mittlere Fahrt) auf Kurs {k:g} -> {pos}.")
+            elif kriegsschiff_kandidat(f):
+                c = kriegsschiff_kandidat(f)
+                d += c["deltas"]
+                rw.append(f"{uid}: Kurs-/Fahrtaenderung nach Wendetafel (Warships), Kandidat merchant=False, waterjet=False "
+                          f"(Kriterium Z6-ZI-17: Kriegsschiffe mit Schraubenantrieb; Datum fehlt, OF-HPN-48) -> Kurs "
+                          f"{c['kurs_deg']}, {c['fahrt_kts']} kn.")
+            elif uid == "CHN-RORO-GRP" and RORO_FUEHRER.get("c"):
+                c = RORO_FUEHRER["c"]
+                s = f["start"]
+                pos = {"x": round(s["position_nmi"]["x"] + c["versatz_nmi"][0], 4),
+                       "y": round(s["position_nmi"]["y"] + c["versatz_nmi"][1], 4)}
+                d += [{"pfad": f"{Pf}.position_nmi", "neu": pos}, {"pfad": f"{Pf}.course_deg", "neu": c["kurs_deg"]},
+                      {"pfad": f"{Pf}.speed_kts", "neu": c["fahrt_kts"]}]
+                rw.append(f"{uid}: Handelsschiffe, Wendetafel nennt nur Warships -> Lesart [S] Z6-ZI-17: die Gruppe haelt "
+                          f"ihren Platz im Verband und folgt der Bahn des Fuehrers CHN-LHD-1 (Versatz {c['versatz_nmi']}, "
+                          f"Kurs {c['kurs_deg']}, {c['fahrt_kts']} kn) -> {pos}.")
             else:
                 s = f["start"]
                 pos = G.versetzt(s["position_nmi"], s["course_deg"], s["speed_kts"] / 20.0)
