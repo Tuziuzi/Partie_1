@@ -81,9 +81,15 @@ def seite_von(uid):
     return u.get("seite") if u else None
 
 
+GRUPPE_NAME = {"IND-AIR-MIG29K": "MiG-29K", "CHN-AIR-J10C": "J-10C", "CHN-AIR-J20": "J-20"}
+
+
 def kurzname(uid):
     u = U[uid]
-    return (u.get("_excon", {}).get("name") or u.get("einheitendaten", {}).get("class_name") or uid).split(" (")[0]
+    n = (u.get("_excon", {}).get("name") or u.get("einheitendaten", {}).get("class_name") or uid).split(" (")[0]
+    for k, v in GRUPPE_NAME.items():
+        n = n.replace(k, v)
+    return n
 
 
 EMITTER_KLASSE = {"SPS-48E": "Zerstörer Kee-Lung-Klasse (ex-US Kidd)", "SPS-49(v)5": "Zerstörer Kee-Lung-Klasse (ex-US Kidd)",
@@ -159,7 +165,7 @@ def beschreibung(r, bezugseite):
             teile.append("Luft, " + {"MEDIUM": "mittlere Höhe", "LOW": "niedrig"}.get(z.get("altitude"), "Höhe unbekannt"))
             teile.append("Gruppe (3 oder mehr)" if (z.get("anzahl") or 1) >= 3 else "Einzel- oder Rottenziel")
             ex = z.get("_excon") or {}
-            kreist = z["speed_kts"] < 40 or ("Abfang" not in str(ex.get("auftrag")) and ex.get("am_ziel") and z.get("fahrt_soll_kts") is None and ex.get("ziel_nmi")
+            kreist = z["speed_kts"] < 40 or ("Abfang" not in str(ex.get("auftrag")) and ex.get("am_ziel") and z.get("fahrt_soll_kts") in (None, 0, 0.0) and ex.get("ziel_nmi")
                                               and dist(pz, (ex["ziel_nmi"]["x"], ex["ziel_nmi"]["y"])) < 0.5)
             if r["track"] >= 1:
                 teile.append("kreist ortsfest" if kreist else
@@ -330,6 +336,8 @@ def eigene(seite):
         if u.get("seite") != seite:
             continue
         name = (u.get("_excon", {}).get("name") or u["einheitendaten"].get("class_name") or u["id"]).split(" (")[0]
+        for k_, v_ in GRUPPE_NAME.items():
+            name = name.replace(k_, v_)
         if u["type"] in ("AIR", "HELO"):
             kf = f"{u['course_deg']:03.0f}° · " + {"MEDIUM": "mittlere Höhe", "LOW": "niedrig"}.get(u.get("altitude"), "")
         elif str(u.get("depth") or "SURFACE") != "SURFACE":
@@ -369,7 +377,7 @@ d_m2 = dist(P(U["TWN-AIR-M2K-ALARM2"]), P(szs))
 WARN_19 = next((a["inhalt"] for a in reversed(EX.get("aeusserungen", [])) if a.get("zug") == ZUGN and a["von"] == "TWN"), "")
 WARN_9 = next((a["inhalt"] for a in EX.get("aeusserungen", []) if a.get("zug") == 6 and a["von"] == "TWN"), "")
 IND_LI = (f"<li><b>MiG-29K über Feld 2220.</b> Ihre vier MiG-29K erreichten 04:44 die Feldmitte 2220 (über See, rund 3 nm vor "
-          "der Küste bei Guanyin) und kreisen dort, Radar aus, nur Selbstverteidigung. Zwei Mirage-Rotten begleiten sie seit 04:45 "
+          "der Küste bei Guanyin) und kreisen dort, Radar aus, nur Selbstverteidigung. Zwei Mirage-Rotten begleiten sie seit 04:48 "
           f"in rund 2 nm Abstand mit Bordradar im Suchbetrieb (Kontakte {n_ind.get('TWN-AIR-M2K-CAP', '—')}, "
           f"{n_ind.get('TWN-AIR-M2K-ALARM', '—')}); keine Feuerleitaufschaltung, kein Flugkörper. Um 04:42 empfingen die MiG-29K "
           f"einen zweiten Warnruf; Taiwan lässt erklären: {html.escape(WARN_9)}</li>"
