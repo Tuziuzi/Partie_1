@@ -227,7 +227,7 @@ def pruefe(g, b):
                 if k and "shipframe" not in nl and (d.get("masse_t") or 0) < 10:
                     b.fehler("S-7", ref, "Autonom erklaert, aber unter 10 t und ohne die "
                         "Strukturtonne in der Nutzlast. Gratis gibt es sie erst ab 10 t.",
-                        'construction.md: "ab 10 t gratis (Synergieregel), darunter 1 t"')
+                        'construction.md:16 (Bundle 04.12.2026): "ab 10 t gratis (Synergieregel unten; nicht bei Nachbauten realer Raumschiffe), darunter …"')
 
             # S-4 — Massenschluss und Ziolkowski
             dry, prop, nass = d.get("dryMass_t"), d.get("propellantMass_t"), d.get("nassMasse_t")

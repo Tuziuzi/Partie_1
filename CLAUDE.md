@@ -63,6 +63,11 @@ Daraus folgt hart:
   Die Differenz zur Spielregel bleibt als **[S]** geführt.
 - **Massenschluss und Ziolkowski müssen halten**, und die gebuchte Startmasse
   darf nie kleiner sein als die konstruierte Nassmasse.
+- **Synergie ab 10 t** (`construction.md` »Synergien ab 10 t«, Bundle 04.12.2026): Ein neuer Entwurf
+  ab 10 t echter Trockenmasse führt `customData.synergie` aus `deltav_engine.py synergie`, sonst
+  RULES-GAP. Gratisbauteile zählen nicht in Weight Penalty 3 und nicht in K2; ein Gratislaser ist
+  trotzdem Hochenergie. Modus A (Nachbau) erhält nichts; Bestandsschiffe gelten als »verzichtet«.
+  Ein Sprengkopf kostet 100 t (Delta V) bzw. 10 t (ZH-01) — Preis, keine Masse (P-ZH-13).
 
 ## 2. Verbrauch wird gebucht, nicht erzählt
 
@@ -81,6 +86,12 @@ Daraus folgt hart:
 ## 3. Rechnen
 
 Jede Zahl kommt aus einem Skript, nie aus dem Kopf und nie aus dem Gedächtnis.
+Gebündelte Läufe sind zulässig; Rechenschaftseinheit ist der **Journaleintrag je Wurf**
+(KANON-00 Nachtrag H, H.3 Nr. 1); ein Ergebnis ohne Journaleintrag ist eine Fälschung (H.4).
+Die Kodex-Ausnahme H.3 Nr. 2 gilt hier nicht — Regelstellen werden auch bei kodierten Mechaniken
+nachgelesen (strenger). Vorausrechnen nur ohne Wurf, der von offenen Befehlen abhängt (H.3b Nr. 7).
+Proben nur auf Kopien mit ersetzter `kopf.seed_registry` (Z6-055). Für Harpoon-Gefechte gilt
+dasselbe (H.1); Standardweg ist `harpoon5-game-master/scripts/resolve_turn.py` (run, finalize, replay).
 Regelinstanzen: `bz01_calc.py` (Bauzeiten), `nachbau.py` (Massenmodell),
 `zh01.py` (Bodenkonto), `scoring_streak.py` (Serie). Regelstellen werden vor der
 Anwendung nachgelesen und wörtlich zitiert, nicht erinnert.
@@ -188,3 +199,6 @@ vernichtet wird« ist ein Angriffsbefehl; das Ergebnis würfelt die Regel. Begr�
   Selbsttest an deren Prüfliste (16 Umgehungen, 6 Fehlalarm-Fallen, 12 legitime Befehle).
   Ändert das Bundle den Fingerabdruck, ist der Selbsttest neu zu fahren.
 
+**Abgleich 04.12.2026.** Nachtrag F unverändert, Fingerabdruck `3fcd88160f958546`, Selbsttest
+BESTANDEN. Die Nachträge G (Fahrstufe, TK-01) und H (Bündelfähigkeit, siehe §3) ändern die
+Befehlsform nicht.
