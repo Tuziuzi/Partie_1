@@ -18,6 +18,23 @@ def arbeitsstand():
     return Z.jl(os.path.join(Z.WORK, "arbeitsstand_T5.json"))
 
 
+ZULADUNG = {
+    "F16": ((2 * 1135 + 920 + 2 * 85 + 4 * 162) / 7575.0, "L2+L3 2x1135+920+2x85+4x162 kg / 7575 kg"),
+    "M2K": ((1055 + 2 * 110 + 2 * 90) / 6000.0, "L1 QRA 1055+2x110+2x90 kg / 6000 kg"),
+    "FCK1": ((2 * 820 + 183 + 2 * 90) / 4082.0, "L1+L4 2x820+183+2x90 kg / 4082 kg"),
+    "MIG": ((2 * 253 + 2 * 105) / 4500.0, "L2 2x253+2x105 kg / 4500 kg"),
+}
+
+
+def zuladung(uid):
+    for k, (v, t) in ZULADUNG.items():
+        if k in uid.replace("-", "").replace("MIG29K", "MIG"):
+            return round(v, 4), f"{round(v, 3)} ({t})"
+    if "AEW" in uid:
+        return 0.0, "0 (Fruehwarner, keine Aussenlast)"
+    return 0.5, "0,5 [S] (Hubschrauber, Ladung nicht entschieden)"
+
+
 def antworten():
     A = []
     AS = arbeitsstand()
@@ -181,16 +198,17 @@ def antworten():
             geflogen = u["einheitendaten"]["speed_cruise_kts"] * (Z.ZUG_START_S - st) / 3600.0
             txt = f"seit {ex.get('start')} mit Reisefahrt {u['einheitendaten']['speed_cruise_kts']} kts"
         rem = R - geflogen
+        za, za_txt = zuladung(uid)
         d += [{"pfad": f"{blk}.units.{uid}.range_remaining_nmi", "neu": round(rem, 1)},
               {"pfad": f"{blk}.units.{uid}.schub", "neu": "cruise"},
-              {"pfad": f"{blk}.units.{uid}.zuladung_anteil", "neu": 0.5 if uid != "TWN-HEL-AH64-VERL" else 0.5}]
+              {"pfad": f"{blk}.units.{uid}.zuladung_anteil", "neu": za}]
         rw.append(f"{uid}: Reichweite {R} nm (erste Zahl, L13) - {Z.r(geflogen, 1)} nm ({txt}) = {Z.r(rem, 1)} nm zu "
-                  "Zugbeginn")
+                  f"Zugbeginn; Zuladung {za_txt}")
     A.append({"id": w["id"], "deltas": d,
               "regel_ref": f"{MV} » ## 12. Aircraft Endurance; {MV} » ## 8. Air Throttle & Speed; "
                            "references/game-state.md » ## 2. Unit Object Schema",
               "rechenweg": ("Stand zu Zugbeginn; den Verbrauch dieses Zugs bucht MOV-29 im Folgezug selbst. Schub "
-                            "cruise (Vorgabe der Lesart L12), zuladung_anteil 0,5 [S] (volle Kampfladung mit Tanks = "
-                            "Grenze »fully loaded (>=50 % payload)«, Reichweite -25 % ist in der ersten Zahl der "
-                            "Reichweite nicht enthalten; Tischfrage). " + "; ".join(rw))})
+                            "cruise (Vorgabe der Lesart L12); zuladung_anteil = Aussenlast der entschiedenen Ladung / "
+                            "Nutzlast der Karte (Gewichte vault, Annex-Saetze); ohne Waffenlast (AEW) 0; Hubschrauber "
+                            "ohne entschiedene Ladung 0,5 [S] (bewaffnet, Tischfrage). " + "; ".join(rw))})
     return A

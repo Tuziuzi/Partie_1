@@ -1,0 +1,597 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""ZI-2031-01 — Ausgaben nach einem Harpoon-Zug aus resolve_turn.py (angepasst aus zi_ausgaben_taktisch.py).
+
+Liest den Resolver-Stand vault/hpn/hpn_gamestate.json (NUR SPIELLEITUNG) und schreibt:
+  vault/gefecht_protokoll_bis_<T>.md (Excon), vault/wuerfe_ZI.json (ab Nr. 94 nur Verweise auf das Resolver-Journal),
+  vault/twn_sicht_t<T>.json (Taiwan-Sicht, ohne fremde Ungeortete), gefecht_verlauf.md (wertefrei, fortgeschrieben),
+  hpn_gamestate_ZI-2031-01.json (wertefrei), lagebild_/karte_{IND,CHN}_t<T>.html (nur eigene Ortung plus per Meldung
+  Geteiltes), Formulare zug6/rueckfragen/Befehle_ZI_2031_01_Z4_{JAKOB_INDIEN,ANDI_CHINA}.html.
+
+Sichtregel je Spieler (Lager ANGREIFER, Teilung keine; Z6-ZI-08): Indien = eigene Ortung + Meldung Chinas (alle
+chinesischen Kontakte, Form TL); China = eigene Ortung (Indien meldet nichts). Der Resolver fuehrt Kontakte je Block
+(red = CHN + IND, Befund B8): getrennt wird ueber erfasst_von (Beobachter der Seite) und den Zug der Erfassung.
+Verbuendete Luftfahrzeuge im eigenen Radar erscheinen als unidentifizierte Luftkontakte (Lesart Z6-ZI-07 C 5), gerechnet
+wie DET-03 (Suchradar an, Reichweite gegen Signatur, Sichtlinie; kein Wurf) — nur Anzeige, nicht im Stand (Befund B9).
+"""
+import copy
+import html
+import json
+import math
+import os
+import sys
+
+HIER = os.path.dirname(os.path.abspath(__file__))
+ZI = os.path.abspath(os.path.join(HIER, ".."))
+V = os.path.join(ZI, "vault")
+HPN = os.path.join(V, "hpn")
+REPO = os.path.abspath(os.path.join(ZI, "..", ".."))
+sys.path.insert(0, os.path.join(REPO, "werkzeuge"))
+import rueckfrage_formular as RF  # noqa: E402
+
+S = json.load(open(os.path.join(HPN, "hpn_gamestate.json")))
+T = S["game_time"]
+ZUGN = S["turn_number"]
+T_TXT = f"{T[:2]}:{T[2:]}"
+U = {u["id"]: u for b in ("red", "blue") for u in S[b]["units"]}
+LZ = {l["id"]: l for l in S["master_plot"]["landziele"]}
+SZ = json.load(open(os.path.join(ZI, "szenario_ZI-2031-01.json")))
+PUB = json.load(open(os.path.join(ZI, "hpn_gamestate_ZI-2031-01.json")))
+EX = S.get("_excon", {})
+JOURNAL = os.path.join(HPN, "work", f"journal_T{ZUGN}.jsonl")
+SCHIFF_M = {"A": 40, "B": 30, "C": 20, "D": 12, "E": 6, "F": 6, "G": 6}
+SCHIFF_Z = {"A": 50, "B": 35, "C": 25, "D": 15, "E": 6, "F": 6, "G": 6}
+TREFF = (-45.0, -5.0)
+
+
+def feld(x, y):
+    return f"{int(math.floor((x + 100) / 10)) + 10:02d}{int(math.floor((y + 100) / 10)) + 10:02d}"
+
+
+def P(u):
+    return (u["position_nmi"]["x"], u["position_nmi"]["y"])
+
+
+def dist(a, b):
+    return math.hypot(a[0] - b[0], a[1] - b[1])
+
+
+def peil(a, b):
+    return (math.degrees(math.atan2(b[0] - a[0], b[1] - a[1])) + 360) % 360
+
+
+def hoehe_m(u, rolle):
+    if u.get("type") in ("AIR", "HELO"):
+        if u.get("altitude_m") is not None:
+            return float(u["altitude_m"])
+        return 4750.0 if u.get("altitude") == "MEDIUM" else (150.0 if u["type"] == "HELO" else 1000.0)
+    if str(u.get("depth") or "SURFACE").upper() != "SURFACE":
+        return None
+    return float((SCHIFF_M if rolle == "s" else SCHIFF_Z).get(u.get("size_class"), 30))
+
+
+def los(h1, h2):
+    return 1.23 * (math.sqrt(h1 * 3.28084) + math.sqrt(h2 * 3.28084))
+
+
+def seite_von(uid):
+    u = U.get(uid)
+    return u.get("seite") if u else None
+
+
+def kurzname(uid):
+    u = U[uid]
+    return (u.get("_excon", {}).get("name") or u.get("einheitendaten", {}).get("class_name") or uid).split(" (")[0]
+
+
+EMITTER_KLASSE = {"SPS-48E": "Zerstörer Kee-Lung-Klasse (ex-US Kidd)", "SPS-49(v)5": "Zerstörer Kee-Lung-Klasse (ex-US Kidd)",
+                  "RDY-1": "Bordradar Mirage 2000-5", "APS-145": "Frühwarnflugzeug E-2 Hawkeye",
+                  "Chang Shan": "Flugabwehrsystem Tien Kung III"}
+
+
+# ================================================================== Sicht je Spieler
+def sicht(seite):
+    """-> Liste Kontaktzeilen der Seite (eigene Ortung), Kennungen der Seite."""
+    eigen_nr = {c["gm_ref"]: c["kontakt"] for c in S["red"]["contacts"] if c.get("seite") == seite}
+    zeilen = {}
+    for c in S["red"]["contacts"]:
+        if c.get("zug") != ZUGN:
+            continue
+        ev = [x for x in (c.get("erfasst_von") or []) if seite_von(x) == seite]
+        if not ev and c.get("seite") == seite:          # Peilkontakte alter Form (PV-1): Beobachter aus den Peilungen
+            ev = sorted({p["von"] for p in c.get("peilungen") or [] if seite_von(p["von"]) == seite})
+        if not ev:
+            continue
+        g = c["gm_ref"]
+        if g in zeilen:
+            zeilen[g]["beob"] = sorted(set(zeilen[g]["beob"]) | set(ev))
+            zeilen[g]["emitter"] = sorted(set(zeilen[g]["emitter"]) | set(c.get("emitter") or []))
+            continue
+        zeilen[g] = {"nr": eigen_nr.get(g, c["kontakt"]), "gm_ref": g, "beob": ev, "emitter": list(c.get("emitter") or []),
+                     "klass": c.get("klassifikation"), "erst": c.get("erstkontakt") or T,
+                     "track": c.get("track_turns") or 0, "quelle": "eigene Ortung"}
+    # Lesart C5: verbuendete Luftfahrzeuge im eigenen Suchradar
+    n = 0
+    for z in [u for u in S["red"]["units"] if u.get("seite") != seite and u.get("type") in ("AIR", "HELO")]:
+        if z["id"] in zeilen:
+            continue
+        beob = []
+        for b in [u for u in S["red"]["units"] if u.get("seite") == seite and u.get("radar_on")]:
+            hb, hz = hoehe_m(b, "s"), hoehe_m(z, "z")
+            if hb is None:
+                continue
+            sig = z["einheitendaten"].get("signature_radar")
+            rr = max([r["range_nmi"].get(sig) or 0 for r in (b.get("sensors") or {}).get("radars", [])
+                      if "Nav" not in str(r.get("function"))] or [0])
+            d = dist(P(b), P(z))
+            if d <= rr and d <= los(hb, hz):
+                beob.append(b["id"])
+        if beob:
+            n += 1
+            nr = eigen_nr.get(z["id"]) or f"#L{n}"
+            alt_r = next((c for c in S["red"]["contacts"] if c.get("seite") == seite and c["gm_ref"] == z["id"]), {})
+            zeilen[z["id"]] = {"nr": nr, "gm_ref": z["id"], "beob": beob, "emitter": [], "klass": "LUFT",
+                               "erst": alt_r.get("erstkontakt") or T, "track": 1 if alt_r else 0, "quelle": "eigene Ortung"}
+    return sorted(zeilen.values(), key=lambda r: (len(r["nr"]), r["nr"]))
+
+
+def beschreibung(r, bezugseite):
+    z = U.get(r["gm_ref"])
+    radar_beob = [b for b in r["beob"] if U[b].get("radar_on")]
+    pz = P(z) if z else None
+    teile = []
+    if radar_beob and z:
+        teile.append(f"Feld {feld(*pz)}")
+        b0 = min(radar_beob, key=lambda b: dist(P(U[b]), pz))
+        teile.append(f"{peil(P(U[b0]), pz):03.0f}°, {dist(P(U[b0]), pz):.0f} nm von {kurzname(b0)}")
+        if z["type"] in ("AIR", "HELO"):
+            teile.append("Luft, " + {"MEDIUM": "mittlere Höhe", "LOW": "niedrig"}.get(z.get("altitude"), "Höhe unbekannt"))
+            teile.append("Gruppe (3 oder mehr)" if (z.get("anzahl") or 1) >= 3 else "Einzel- oder Rottenziel")
+            ex = z.get("_excon") or {}
+            kreist = z["speed_kts"] < 40 or ("Abfang" not in str(ex.get("auftrag")) and ex.get("am_ziel") and z.get("fahrt_soll_kts") is None and ex.get("ziel_nmi")
+                                              and dist(pz, (ex["ziel_nmi"]["x"], ex["ziel_nmi"]["y"])) < 0.5)
+            if r["track"] >= 1:
+                teile.append("kreist ortsfest" if kreist else
+                             f"Kurs {z['course_deg']:03.0f}°, rund {int(round(z['speed_kts'] / 50.0) * 50)} kn")
+            else:
+                teile.append("Kurs/Fahrt ab dem nächsten Zug")
+        else:
+            teile.append("Überwasser")
+    elif z or r["gm_ref"] in LZ:
+        pos = pz or P(LZ[r["gm_ref"]])
+        pl = [f"{peil(P(U[b]), pos):03.0f}° von {kurzname(b)} (Feld {feld(*P(U[b]))})" for b in r["beob"]]
+        teile.append("Peilung " + "; ".join(pl[:3]) + (f" und {len(pl) - 3} weitere" if len(pl) > 3 else ""))
+        ws = sorted({round(peil(P(U[b]), pos)) for b in r["beob"]})
+        if len(ws) >= 2 and max(ws) - min(ws) >= 30:
+            teile.append(f"Kreuzpeilung Feld {feld(*pos)}")
+        else:
+            teile.append("keine Entfernung (nur eine Peilbasis)")
+    if r["emitter"]:
+        teile.append("Radarsender " + ", ".join(r["emitter"]) + " gepeilt" +
+                     "".join(f" ({EMITTER_KLASSE[e]})" for e in r["emitter"][:1] if e in EMITTER_KLASSE))
+    else:
+        teile.append("unidentifiziert")
+    return " · ".join(teile)
+
+
+SICHT = {"IND": sicht("IND"), "CHN": sicht("CHN")}
+
+# ================================================================== Wurfprotokoll: ab Nr. 94 nur Verweise
+WP = json.load(open(os.path.join(V, "wuerfe_ZI.json")))
+WP["wuerfe"] = [w for w in WP["wuerfe"] if w["nr"] < 94 or w.get("zug") != ZUGN]
+nr = max(w["nr"] for w in WP["wuerfe"]) + 1
+wuerfe_zug = []
+for z in open(JOURNAL, encoding="utf-8"):
+    e = json.loads(z)
+    if e.get("art") == "wurf":
+        wuerfe_zug.append(e)
+        WP["wuerfe"].append({"nr": nr, "zug": ZUGN, "verweis": f"vault/hpn/work/journal_T{ZUGN}.jsonl#{e['id']}",
+                             "mechanik": e.get("mechanik"), "zweck": e.get("zweck")})
+        nr += 1
+WP["_blatt"] = WP["_blatt"].split(" Ab Nr. 94")[0] + (" Ab Nr. 94 (Harpoon-Zug 5 ff., resolve_turn.py) nur Verweise auf das "
+                                                      "Resolver-Journal (Seed, Rohwert, Regelstelle dort; replay --zug n).")
+json.dump(WP, open(os.path.join(V, "wuerfe_ZI.json"), "w"), ensure_ascii=False, indent=1)
+N_W = len(wuerfe_zug)
+W_VON, W_BIS = WP["wuerfe"][-N_W]["nr"], WP["wuerfe"][-1]["nr"]
+mech_zahl = {}
+for e in wuerfe_zug:
+    mech_zahl[e["mechanik"]] = mech_zahl.get(e["mechanik"], 0) + 1
+
+# ================================================================== wertefreier Excon-Stand
+pu = {u["id"]: u for u in PUB["red"]["units"] + PUB["blue"]["units"]}
+for uid, u in U.items():
+    p = {"position_nmi": {"x": round(u["position_nmi"]["x"], 2), "y": round(u["position_nmi"]["y"], 2)},
+         "feld": feld(*P(u)), "course_deg": u.get("course_deg"), "speed_kts": u.get("speed_kts"), "depth": u.get("depth"),
+         "altitude": u.get("altitude"), "emcon": u.get("emcon"), "radar_on": u.get("radar_on")}
+    if uid in pu:
+        pu[uid].update(p)
+    else:
+        blk = "blue" if u["side"] == "BLUE" else "red"
+        neu = {"id": uid, "name": u["_excon"]["name"], "side": u["side"], "seite": u["seite"], "type": u["type"],
+               "anzahl": u.get("anzahl"), "gruppe_von": u["_excon"].get("gruppe_von"), "status": "IN DER LUFT",
+               "start": u["_excon"].get("start"), "auftrag": u["_excon"].get("auftrag"), "_werte": "vault/hpn/hpn_gamestate.json"}
+        neu.update(p)
+        PUB[blk]["units"].append(neu)
+        pu[uid] = neu
+PUB["turn_number"], PUB["game_time"], PUB["turn_type"] = ZUGN, T, S["turn_type"]
+PUB["dice_log"] = [{"datei": "vault/wuerfe_ZI.json und vault/hpn/work/journal_T*.jsonl (gitignoriert)", "anzahl": len(WP["wuerfe"])}]
+PUB["halt"] = {"zeit": T, "grund": "Abfang: zwei Mirage-Rotten mit Radar beidseits der indischen MiG-29K, Warnruf auf der "
+               "Notfrequenz; Taiwan hält erstmals Radarkontakte auf Landungsgruppe und Träger (neuer KI-Befehlszyklus)",
+               "naechster_zug": f"Harpoon-Zug {ZUGN + 1} ({T}–{T[:2]}{int(T[2:]) + 3:02d}), Seed {20310300 + ZUGN + 1}"}
+PUB["_blatt"] = PUB.get("_blatt", "").split(" — Stand nach")[0] + (f" — Stand nach Harpoon-Zug {ZUGN} ({T}), wertefrei; Werte, "
+                                                                     "Journal und Würfe nur in vault/.")
+json.dump(PUB, open(os.path.join(ZI, "hpn_gamestate_ZI-2031-01.json"), "w"), ensure_ascii=False, indent=1)
+
+# ================================================================== Karten
+src = open(os.path.join(HIER, "zi_karten.py")).read().split("GM_EXTRA = ")[0]
+ns = {"__file__": os.path.join(HIER, "zi_karten.py"), "__name__": "zi_karten_lib"}
+exec(compile(src, "zi_karten_lib", "exec"), ns)
+ST = copy.deepcopy(PUB)
+for blk in ("red", "blue"):
+    ST[blk]["units"] = [u for u in ST[blk]["units"] if u.get("position_nmi") and u["id"] in U]
+ns["ST"] = ST
+STIL = ns["STIL"]
+
+
+def kontakt_svg(zeilen, detail, farbe="var(--twn)"):
+    t = []
+    s = 1.3 if detail else 2.4
+    fs = 1.5 if detail else 3.6
+    for r in zeilen:
+        z = U.get(r["gm_ref"])
+        radar = any(U[b].get("radar_on") for b in r["beob"])
+        titel = html.escape(f"Kontakt {r['nr']} · {r['txt']}")
+        if radar and z:
+            x, y = z["position_nmi"]["x"], -z["position_nmi"]["y"]
+            t.append(f'<g><path d="M{x} {y - s}l{s} {s}l{-s} {s}l{-s} {-s}z" fill="none" stroke="{farbe}" stroke-width="1.6" '
+                     f'vector-effect="non-scaling-stroke"><title>{titel}</title></path>'
+                     f'<text x="{x + s * 1.2}" y="{y - s * .6}" style="font-size:{fs}px" class="zl" fill="{farbe}">{r["nr"]}</text></g>')
+        elif not detail:
+            pos = P(z) if z else P(LZ[r["gm_ref"]])
+            for b in r["beob"][:3]:
+                x0, y0 = P(U[b])
+                w = math.radians(peil((x0, y0), pos))
+                x1, y1 = x0 + 70 * math.sin(w), y0 + 70 * math.cos(w)
+                t.append(f'<line x1="{x0}" y1="{-y0}" x2="{x1:.1f}" y2="{-y1:.1f}" stroke="{farbe}" stroke-width=".9" '
+                         f'stroke-dasharray="1 2" vector-effect="non-scaling-stroke" opacity=".8"><title>{titel}</title></line>'
+                         f'<text x="{x1:.1f}" y="{-y1:.1f}" style="font-size:{fs * .8}px" class="zl" fill="{farbe}">{r["nr"]}</text>')
+    return "".join(t)
+
+
+def treffpunkt_svg():
+    x, y = TREFF
+    return (f'<rect x="{x - 5}" y="{-y - 5}" width="10" height="10" fill="none" stroke="var(--ziel)" stroke-width="1.6" '
+            f'stroke-dasharray="3 2" vector-effect="non-scaling-stroke"/><text x="{x}" y="{-y + 9}" class="zl" '
+            f'style="font-size:3.4px" fill="var(--ziel)" text-anchor="middle">Treffpunkt 1519</text>')
+
+
+MELDUNG_IND = []        # Chinas Meldung an Indien (TL)
+for r in SICHT["CHN"]:
+    m = dict(r)
+    m["nr"] = "China " + r["nr"]
+    m["quelle"] = f"Meldung Chinas (TL, Stand {T_TXT})"
+    MELDUNG_IND.append(m)
+for s_, liste in (("IND", SICHT["IND"]), ("CHN", SICHT["CHN"])):
+    for r in liste:
+        r["txt"] = beschreibung(r, s_)
+for r in MELDUNG_IND:
+    r["txt"] = beschreibung(r, "CHN")
+
+
+def karte_seite(seite, spieler, staat):
+    eigen = SICHT[seite]
+    mel = MELDUNG_IND if seite == "IND" else []
+    gesamt = ns["svg_karte"](seite, -100, 100, -100, 100, 10, 4.2, f"Lagekarte Taiwanstraße {T}")
+    detail = ns["svg_karte"](seite, -20, 70, -25, 32, 5, 1.9, f"Ausschnitt TW-N {T}", detail=True)
+    gesamt = gesamt.replace("</svg>", treffpunkt_svg() + kontakt_svg(eigen, False) + kontakt_svg(mel, False, "var(--grau)") + "</svg>")
+    detail = detail.replace("</svg>", kontakt_svg(eigen, True) + kontakt_svg(mel, True, "var(--grau)") + "</svg>")
+    kz = "".join(f'<tr><td>{html.escape(r["nr"])}</td><td>{r["erst"]}</td><td>{html.escape(r["txt"])}</td></tr>' for r in eigen)
+    if mel:
+        kz += "".join(f'<tr><td>{html.escape(r["nr"])}</td><td>Meldung</td><td>{html.escape(r["txt"])}</td></tr>' for r in mel)
+    leg = ns["legende"](seite).replace("</div>", '<span>◇ Kontakt (eigene Ortung) · ··· Peilung ohne Entfernung'
+                                       + (' · grau: Meldung Chinas' if mel else '') + '</span></div>')
+    unter = ("Eigene Kräfte und eigene Ortung" + (", dazu Chinas Kontakte als Meldung (Time Late: Warnung, keine Feuerleitung)."
+                                                  if mel else ". Indien hat bisher nichts gemeldet."))
+    return f"""<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lagekarte {staat} {T}</title>{STIL}</head><body><div class="rahmen">
+<div class="leiste"><span><b>Vertraulich</b></span><span>Nur {spieler} · {staat}</span><span>{T}</span></div>
+<div><h1>Lagekarte ZI-2031-01 · {staat} · {T_TXT}</h1><p class="hinweis" style="margin:.3rem 0 0">{unter}</p></div>
+<section><h2>Taiwanstraße · {T_TXT} · Felder 10 × 10 nm</h2><div class="karte">{gesamt}</div>{leg}
+<p class="hinweis">Punktlinie: Peilung eines Radarsenders, Entfernung unbekannt. Raster Feld dddd = Spalte + Zeile, SW 1010.</p></section>
+<section><h2>Ausschnitt TW-N · Raster 5 nm</h2><div class="karte">{detail}</div></section>
+<section class="karte-box"><h2>Kontakte {T_TXT}</h2><div class="tab"><table><tr><th>Nr.</th><th>seit</th><th>Ortung</th></tr>{kz}</table></div></section>
+<p class="hinweis">SCHWARZE SEE · ZI-2031-01 · Stand {T_TXT} nach Harpoon-Zug {ZUGN} · erzeugt mit zug6/zoomin/skripte/zi_ausgaben_resolver.py</p>
+</div></body></html>"""
+
+
+for seite, spieler, staat in (("IND", "Jakob", "Indien"), ("CHN", "Andi", "China")):
+    open(os.path.join(ZI, f"karte_{seite}_t{T}.html"), "w").write(karte_seite(seite, spieler, staat))
+
+# ================================================================== Lagebilder
+AE = {a["von"]: a for a in EX.get("aeusserungen", [])}
+TWN_RUF = next(a for a in EX.get("aeusserungen", []) if a["von"] == "TWN" and a["art"] == "Funkspruch")["inhalt"]
+
+
+def eigene(seite):
+    zeilen = []
+    for u in S["red"]["units"]:
+        if u.get("seite") != seite:
+            continue
+        name = (u.get("_excon", {}).get("name") or u["einheitendaten"].get("class_name") or u["id"]).split(" (")[0]
+        if u["type"] in ("AIR", "HELO"):
+            kf = f"{u['course_deg']:03.0f}° · " + {"MEDIUM": "mittlere Höhe", "LOW": "niedrig"}.get(u.get("altitude"), "")
+        elif str(u.get("depth") or "SURFACE") != "SURFACE":
+            kf = f"{u['course_deg']:03.0f}° / {u['speed_kts']:g} kn · getaucht"
+        else:
+            kf = f"{u['course_deg']:03.0f}° / {u['speed_kts']:g} kn"
+        sender = " · Radar an" if u.get("radar_on") else " · passiv"
+        zeilen.append(f"<tr><td>{html.escape(name)}</td><td class='z'>Feld {feld(*P(u))}</td><td>{html.escape(kf)}{sender}</td>"
+                      f"<td>unbeschädigt</td></tr>")
+    return ("<div class='tab'><table><tr><th>Einheit</th><th>Ort</th><th>Kurs · Lage · Sender</th><th>Zustand</th></tr>"
+            + "".join(zeilen) + "</table></div>")
+
+
+def liste(zeilen):
+    return "<ul>" + "".join(f"<li><b>{html.escape(r['nr'])}</b> (seit {r['erst']}) · {html.escape(r['txt'])}</li>" for r in zeilen) + "</ul>"
+
+
+mig = U["IND-AIR-MIG29K-ABF"]
+pm = P(mig)
+n_ind = {r["gm_ref"]: r["nr"] for r in SICHT["IND"]}
+n_chn = {r["gm_ref"]: r["nr"] for r in SICHT["CHN"]}
+d_s = dist(pm, P(U["TWN-AIR-M2K-CAP"]))
+d_n = dist(pm, P(U["TWN-AIR-M2K-ALARM"]))
+d_2220 = dist(pm, (25, 5))
+d_ff = dist(pm, P(U["TWN-FF-1"]))
+IND_LI = (f"<li>Ihr Funkspruch an die taiwanischen Zerstörer (Aufforderung abzudrehen) ging hinaus. <b>Antwort auf der Notfrequenz</b> — "
+          f"ein Kriegsschiff der Marine der Republik China lässt erklären: {html.escape(TWN_RUF)}</li>"
+          f"<li><b>Abfang der MiG-29K.</b> Stand {T_TXT}: Feld {feld(*pm)}, Kurs {mig['course_deg']:03.0f}°, mittlere Höhe, Radar aus. "
+          f"Die Warnempfänger melden zwei Bordradare <b>RDY-1 (Mirage 2000-5)</b> im Suchbetrieb, eines südlich (Kontakt "
+          f"{n_ind.get('TWN-AIR-M2K-CAP', '—')}), eines nördlich (Kontakt {n_ind.get('TWN-AIR-M2K-ALARM', '—')}); das Radar der "
+          f"Visakhapatnam zeigt beide Rotten je etwa {d_s:.0f} nm neben Ihrer Gruppe. Keine Feuerleitaufschaltung, kein Flugkörper. "
+          "Auf der Notfrequenz empfangen die MiG-29K einen <b>Warnruf</b>: identifizieren und abdrehen.</li>"
+          f"<li>Ihr Abfangziel Feld 2220 liegt noch etwa {d_2220:.0f} nm voraus über der Küste bei Guanyin; die Flugabwehrradare "
+          "Tien Kung III (Linkou, Taipeh, Keelung, Taoyuan) senden weiter.</li>"
+          f"<li>Neu seit 04:39: die MiG-29K peilen das Radar <b>APS-145 eines Frühwarnflugzeugs</b> (Kontakt "
+          f"{n_ind.get('TWN-AEW-E2K-1', '—')}), das bei Hualien aufsteigt. Das Radar der Visakhapatnam sieht zwei neue Rotten über "
+          f"Taiwan (Kontakte {n_ind.get('TWN-AIR-FCK1-QRA', '—')} und {n_ind.get('TWN-AIR-M2K-ALARM2', '—')}), unidentifiziert.</li>"
+          "<li>Die beiden Kee-Lung-Zerstörer bleiben gepeilt (Kontakte "
+          f"{n_ind.get('TWN-DDG-1', '—')}, {n_ind.get('TWN-DDG-2', '—')}), Entfernung weiter unbekannt.</li>"
+          "<li>Ka-31 kreist 5 nm vor dem Verband, Radar an. Verband 21 kn, Kurs 035° zum Treffpunkt. Kalvari ohne neuen Befehl.</li>"
+          f"<li><b>China meldet</b> (wie von China angeordnet, als Meldung ohne gemeinsamen Datenlink): alle chinesischen Kontakte, "
+          f"Stand {T_TXT}, siehe unten. Der chinesische Frühwarner KJ-500 ist 04:40 gestartet.</li>")
+IND_DRAN = ("<ul><li><b>MiG-29K:</b> Weiterflug nach Feld 2220 trotz Warnruf und zweier begleitender Mirage-Rotten, Abdrehen, "
+            "Halten auf Abstand oder Antwort auf den Warnruf? Radar an oder aus?</li>"
+            "<li><b>Feuerregel:</b> bleibt es bei »nur Selbstverteidigung«? Was gilt, wenn eine Mirage auf Feuerleitbetrieb schaltet?</li>"
+            "<li>Antwort an Taiwan auf der Notfrequenz (optional), Meldung an China.</li>"
+            "<li>Kalvari, Ka-31, weitere Starts; wie oft angehalten werden soll.</li></ul>")
+j16_txt = "zwölf J-16 mit Anti-Startbahn-Munition GB-6 (je vier gegen Hsinchu, Hualien, Taichung), startbereit 05:00"
+CHN_LI = (f"<li><b>Frühwarner KJ-500</b> startete 04:40 aus Fuzhou, steigt, Radar an, auf dem Weg zur Station Feld 1423.</li>"
+          f"<li><b>Begleitschutz:</b> acht J-10C werden seit 04:39 mit Luft-Luft-Bewaffnung (4 PL-15, 2 PL-10, Zusatztanks) "
+          f"ausgerüstet und sind <b>erst 05:09 startbereit</b>; der Schlag ({j16_txt}) wäre 05:00 bereit. Die Mittel zur "
+          "Unterdrückung der taiwanischen Flugabwehr wählt die Spielleitung bei Ansatz des Schlags nach festem Kriterium.</li>"
+          f"<li><b>Luftlage über Taiwan:</b> Kontakte {n_chn.get('TWN-AIR-M2K-CAP', '—')} und {n_chn.get('TWN-AIR-M2K-ALARM', '—')} "
+          "haben ihre Bordradare eingeschaltet (RDY-1, Mirage 2000-5, von Ihren Schiffen gepeilt) und schließen von Süden und "
+          f"Norden an die unidentifizierte Gruppe {n_chn.get('IND-AIR-MIG29K-ABF', '—')} heran (je etwa {d_s:.0f} nm). Neu: "
+          f"{n_chn.get('TWN-AIR-F16-ESK', '—')} (bei Hualien), {n_chn.get('TWN-AIR-FCK1-QRA', '—')} und "
+          f"{n_chn.get('TWN-AIR-M2K-ALARM2', '—')} (neue Rotten über Taiwan), {n_chn.get('TWN-HEL-S70-FF1', '—')} (langsames, "
+          "niedriges Luftziel vor Guanyin, vom KJ-500 erfasst). Keiner ist erkannt.</li>"
+          f"<li>Auf der Notfrequenz lässt ein Kriegsschiff der Marine der Republik China erklären: {html.escape(TWN_RUF)} "
+          "Kurz darauf ruft eine taiwanische Stelle ein Luftziel auf, sich zu identifizieren und abzudrehen.</li>"
+          "<li>Verband 18 kn zum Treffpunkt Feld 1519; U-Boote leise Richtung Nordtaiwan, keine Ortung. Ihre Kontakte gehen als "
+          "Meldung an Indien (wie befohlen). Von Indien liegt keine Meldung vor.</li>")
+CHN_DRAN = ("<ul><li><b>Luftschlag:</b> 05:00 ohne Begleitschutz oder 05:09 mit den acht J-10C? Ziele, Zahl, Ladung bestätigen.</li>"
+            "<li>Feuerregel (»nur Selbstverteidigung«, außer dem Schlag) — bleibt sie?</li>"
+            "<li>KJ-500-Station, U-Boote, Meldung an Indien; wie oft angehalten werden soll.</li></ul>")
+
+
+def lagebild(seite, spieler, staat, formular, li, dran):
+    eigen = SICHT[seite]
+    mel = MELDUNG_IND if seite == "IND" else []
+    feuer = ("Ihre Feuerregel: »nur Selbstverteidigung« (außer dem befohlenen Flugplatzschlag). Niemand griff an; Ihre Einheiten "
+             "schossen nicht." if seite == "CHN" else
+             "Ihre Feuerregel: »nur Selbstverteidigung«. Niemand griff an; Ihre Einheiten schossen nicht.")
+    mel_html = ("<section class='karte-box'><h2>Meldung Chinas · " + str(len(mel)) + " Kontakte (Stand " + T_TXT + ", Time Late)</h2>"
+                + liste(mel) + "<p class='hinweis'>Chinesische Kontaktnummern. Warnung, keine Feuerleitung; als Meldung Chinas "
+                "weitergegeben, nicht von der Spielleitung geprüft dargestellt.</p></section>") if mel else ""
+    return f"""<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lagebild {staat} {T}</title>{STIL}</head><body><div class="rahmen">
+<div class="leiste"><span><b>Vertraulich</b></span><span>Nur {spieler} · {staat}</span><span>ZI-2031-01 · {T}</span></div>
+<div><h1>Lagebild {staat} · {T_TXT}</h1><p class="hinweis" style="margin:.3rem 0 0">15.04.2031, Nacht (Dämmerung ab 04:42,
+Sonnenaufgang 05:32). Seegang 3. 3-Minuten-Züge; das Gefecht hält um {T_TXT} für neue Befehle.</p></div>
+<section class="karte-box"><h2>Was geschah 04:39–{T_TXT}</h2><ul>{li}
+<li>Keine Schäden, keine Verluste, keine Munition verbraucht. Keine Kernwaffen.</li></ul></section>
+<section class="karte-box"><h2>Eigene Ortung · {len(eigen)} Kontakt{'e' if len(eigen) != 1 else ''}</h2>{liste(eigen)}
+<p class="hinweis">{feuer}</p></section>
+{mel_html}
+<section class="karte-box"><h2>Was Sie jetzt entscheiden</h2>{dran}</section>
+<section class="karte-box"><h2>Eigene Kräfte</h2>{eigene(seite)}
+<p class="hinweis">Munition: voll, kein Verbrauch.</p></section>
+<section class="karte-box"><h2>Ihre Befehle ab {T_TXT}</h2>
+<p><a href="../rueckfragen/{formular}.html">{formular}.html</a> · Karte: <a href="karte_{seite}_t{T}.html">karte_{seite}_t{T}.html</a></p>
+<p class="hinweis">Bis Ihr Block eintrifft, gelten Ihre bisherigen Befehle weiter. Als Wunsch schreiben; das Ergebnis würfelt die Regel.</p></section>
+<p class="hinweis">SCHWARZE SEE · ZI-2031-01 · erzeugt mit zug6/zoomin/skripte/zi_ausgaben_resolver.py</p>
+</div></body></html>"""
+
+
+FORM_C = "Befehle_ZI_2031_01_Z4_ANDI_CHINA"
+FORM_I = "Befehle_ZI_2031_01_Z4_JAKOB_INDIEN"
+open(os.path.join(ZI, f"lagebild_CHN_t{T}.html"), "w").write(lagebild("CHN", "Andi", "China", FORM_C, CHN_LI, CHN_DRAN))
+open(os.path.join(ZI, f"lagebild_IND_t{T}.html"), "w").write(lagebild("IND", "Jakob", "Indien", FORM_I, IND_LI, IND_DRAN))
+
+# ================================================================== Formulare Zug 4 (RF-01)
+TEMPO_OPT = ["schnell auflösen — nur an Wendepunkten anhalten", "bei jedem neuen Kontakt anhalten"]
+TEMPO_HILFE = ("Wendepunkte: erster Schusswechsel mit eigenen Einheiten, Luft- oder Seezielschlag, eigene Verluste, "
+               "Landungsentscheidung, Rückzugsbedingung, Ende einer Phase. Dazwischen laufen Ihre stehenden Befehle und "
+               "Feuerregeln automatisch weiter, in Blöcken bis 60 Minuten.")
+
+
+def tempo(pre, beispiel):
+    return {"kopf": "0 · Ablauf", "fragen": [{"frage": "Wie oft soll das Gefecht für Ihre Befehle anhalten?", "felder": [
+        {"id": f"{pre}_tempo", "typ": "auswahl", "label": "Wie oft soll angehalten werden?", "optionen": TEMPO_OPT,
+         "vorbelegung": TEMPO_OPT[0], "hilfe": TEMPO_HILFE},
+        {"id": f"{pre}_stehend", "typ": "langtext", "label": "Stehende Befehle bis zum nächsten Halt", "platzhalter": beispiel}]}]}
+
+
+FEUER_I = ["Feuerregel unverändert (nur Selbstverteidigung)", "Feuer frei auf Luftfahrzeuge, die eigene Einheiten mit Feuerleitradar erfassen",
+           "Feuer frei auf erkannte taiwanische Kampfflugzeuge", "Feuer nur auf Befehl"]
+FEUER_C = ["Feuerregel unverändert (nur Selbstverteidigung, außer dem Flugplatzschlag)", "Feuer frei auf erkannte taiwanische Kampfflugzeuge",
+           "Feuer frei auf erkannte taiwanische Kriegsschiffe und Kampfflugzeuge", "Feuer nur auf Befehl"]
+EMCON = ["unverändert (Geleit aktiv, Hauptschiff passiv)", "Radar AUS – nur passiv (schweigen)", "Radar AN – alle Schiffe aktiv"]
+GEM = [f"Stand {T_TXT}. Taktische Züge zu 3 Minuten; Ihre Befehle gelten als stehende Befehle, bis Sie neue schicken.",
+       "Ohne Zahl oder Ladung wählt die Spielleitung nach festem Kriterium und schreibt es ins Journal.",
+       "Indien und China kämpfen in einem Lager; Beschuss untereinander ist ausgeschlossen. Keine Kernwaffen."]
+IND_F = {
+    "datei": FORM_I, "titel": f"Gefecht Taiwanstraße · Befehle ab {T_TXT}", "fraktion": "IND", "staat": "indien", "spieler": "Jakob",
+    "zug": 6, "leiste": ["Vertraulich", "Nur Jakob · Indien", f"Zoom-in ZI-2031-01 · Harpoon-Zug {ZUGN + 1} ff."],
+    "unter": "Schreiben Sie, was Ihr Verband tun soll — als Wunsch oder Befehl. Was dabei herauskommt, würfelt die Regel. Leere "
+             "Felder heißen: die bisherigen Befehle gelten weiter.",
+    "abschnitte": [
+        tempo("ind", "»Die MiG-29K sollen …, solange …; der Verband soll …«"),
+        {"kopf": "1 · Abfang der MiG-29K", "fragen": [
+            {"frage": f"Ihre vier MiG-29K stehen in Feld {feld(*pm)}. Zwei Mirage-Rotten mit eingeschaltetem Bordradar fliegen je etwa "
+                      f"{d_s:.0f} nm neben ihnen; ein Warnruf fordert sie auf, sich zu identifizieren und abzudrehen. Feld 2220 liegt "
+                      f"noch etwa {d_2220:.0f} nm voraus über der Küste. Was sollen die MiG-29K tun?", "felder": [
+                {"id": "ind_z4_mig", "typ": "auswahl", "label": "Auftrag der vier MiG-29K",
+                 "optionen": ["weiter wie befohlen nach Feld 2220", "auf Abstand halten und die Mirage begleiten",
+                              "abdrehen und zum Verband zurück", "anderer Auftrag (Textfeld)"]},
+                {"id": "ind_z4_mig_text", "typ": "langtext", "label": "Einzelheiten (Feld, Höhe, Radar an/aus, Antwort auf den Warnruf) — optional",
+                 "platzhalter": "»Ich möchte, dass die MiG-29K … und auf der Notfrequenz antworten: …«"},
+                {"id": "ind_z4_feuerregel", "typ": "auswahl", "label": "Feuerregel ab jetzt", "optionen": FEUER_I}]}]},
+        {"kopf": "2 · Taiwans Zerstörer und Frühwarner", "fragen": [
+            {"frage": "Taiwan antwortete auf Ihren Funkspruch: die Zerstörer drehen nicht ab. Ein Frühwarnflugzeug steigt bei Hualien auf.",
+             "felder": [{"id": "ind_z4_zerstoerer", "typ": "langtext", "label": "Umgang mit Zerstörern und Frühwarner (optional)",
+                         "platzhalter": "»Ich möchte …«"}]}]},
+        {"kopf": "3 · Verband, U-Boot, Hubschrauber", "fragen": [
+            {"frage": "Verband 21 kn zum Treffpunkt; Ka-31 kreist 5 nm voraus mit Radar an; Kalvari ohne neuen Befehl.", "felder": [
+                {"id": "ind_z4_kurs", "typ": "langtext", "label": "Kurs, Fahrt, Ziel-Feld (optional)", "platzhalter": "»Weiter mit 21 kn …«"},
+                {"id": "ind_z4_emcon", "typ": "auswahl", "label": "Radar der Schiffe (EMCON)", "optionen": EMCON},
+                {"id": "ind_z4_uboot", "typ": "langtext", "label": "Kalvari (optional)", "platzhalter": "»Die Kalvari soll …«"},
+                {"id": "ind_z4_luft", "typ": "langtext", "label": "Weitere Starts, Ka-31, MH-60R (optional)",
+                 "platzhalter": "»Ich möchte 4 weitere MiG-29K mit Ladung L… als Luftschirm über dem Verband …«"}]}]},
+        {"kopf": "4 · Verbündeter", "fragen": [
+            {"frage": "China meldet Ihnen seine Kontakte. Was Sie China melden, gibt die Spielleitung als Ihre Meldung weiter — zugeschrieben.",
+             "felder": [{"id": "ind_z4_meldung", "typ": "langtext", "label": "Meldung an China (optional)", "platzhalter": "»Wir melden: …«"}]}]},
+    ],
+    "kenntnis": GEM,
+    "fuss": f"SCHWARZE SEE · Zoom-in ZI-2031-01 · Befehle ab Harpoon-Zug {ZUGN + 1} · Formular RF-01 · Antwort läuft durch den Befehlsprüfer.",
+}
+CHN_F = {
+    "datei": FORM_C, "titel": f"Gefecht Taiwanstraße · Befehle ab {T_TXT}", "fraktion": "CHN", "staat": "china", "spieler": "Andi",
+    "zug": 6, "leiste": ["Vertraulich", "Nur Andi · China", f"Zoom-in ZI-2031-01 · Harpoon-Zug {ZUGN + 1} ff."],
+    "unter": "Schreiben Sie, was Ihr Verband tun soll — als Wunsch oder Befehl. Was dabei herauskommt, würfelt die Regel. Leere "
+             "Felder heißen: die bisherigen Befehle gelten weiter.",
+    "abschnitte": [
+        tempo("chn", "»Der Verband soll …; der KJ-500 soll …, bis …«"),
+        {"kopf": "1 · Luftschlag auf die Flugplätze", "fragen": [
+            {"frage": f"Angesetzt: {j16_txt}. Die acht J-10C für den Begleitschutz sind erst 05:09 startbereit. Die Mittel gegen "
+                      "Taiwans Flugabwehr wählt die Spielleitung bei Ansatz nach festem Kriterium.", "felder": [
+                {"id": "chn_z4_schlag", "typ": "auswahl", "label": "Zeitpunkt des Schlags",
+                 "optionen": ["05:00 ohne Begleitschutz", "05:09 mit den acht J-10C", "zurückstellen", "anders (Textfeld)"]},
+                {"id": "chn_z4_schlag_text", "typ": "langtext", "label": "Änderungen: Zahl, Ladung, Ziele, Flugabwehr-Unterdrückung (optional)",
+                 "platzhalter": "»Ich möchte …«"}]}]},
+        {"kopf": "2 · Luftlage", "fragen": [
+            {"frage": "Zwei Rotten über Taiwan haben ihre Bordradare eingeschaltet und schließen an eine unidentifizierte Gruppe heran; "
+                      "neue Rotten steigen auf. Keiner der Kontakte ist erkannt.", "felder": [
+                {"id": "chn_z4_feuerregel", "typ": "auswahl", "label": "Feuerregel ab jetzt", "optionen": FEUER_C},
+                {"id": "chn_z4_kontakte", "typ": "langtext", "label": "Verhalten gegenüber den Kontakten (optional)", "platzhalter": "»Ich möchte …«"}]}]},
+        {"kopf": "3 · Verband, U-Boote, Frühwarner", "fragen": [
+            {"frage": "Verband 18 kn zum Treffpunkt; KJ-500 im Steigflug zur Station Feld 1423.", "felder": [
+                {"id": "chn_z4_kurs", "typ": "langtext", "label": "Kurs, Fahrt, Ziel-Feld (optional)", "platzhalter": "»Weiter mit 18 kn …«"},
+                {"id": "chn_z4_emcon", "typ": "auswahl", "label": "Radar (EMCON)", "optionen": EMCON},
+                {"id": "chn_z4_uboot", "typ": "langtext", "label": "U-Boote (optional)", "platzhalter": "»Die U-Boote sollen …«"},
+                {"id": "chn_z4_fruehwarnung", "typ": "langtext", "label": "Frühwarner und weitere Starts (optional)",
+                 "platzhalter": "»Der KJ-500 soll …«"}]}]},
+        {"kopf": "4 · Verbündeter", "fragen": [
+            {"frage": "Ihre Kontakte gehen als Meldung an Indien. Von Indien liegt keine Meldung vor.", "felder": [
+                {"id": "chn_z4_meldung", "typ": "langtext", "label": "Meldung an Indien (optional)", "platzhalter": "»Wir melden: …«"}]}]},
+    ],
+    "kenntnis": GEM + ["Auflage: Rückzug ab 30 % Verlust (nach Gewicht der Einheiten). Stand: kein Verlust."],
+    "fuss": f"SCHWARZE SEE · Zoom-in ZI-2031-01 · Befehle ab Harpoon-Zug {ZUGN + 1} · Formular RF-01 · Antwort läuft durch den Befehlsprüfer.",
+}
+for b in (IND_F, CHN_F):
+    print("Formular:", RF.schreibe(b, os.path.join(REPO, "zug6", "rueckfragen", b["datei"] + ".html")))
+
+# ================================================================== Taiwan-Sicht (vault)
+FREMD = [u["id"] for u in S["red"]["units"]]
+eigene_tw = []
+for u in S["blue"]["units"]:
+    x = {k: v for k, v in u.items() if k not in ("quellen",)}
+    x["feld"] = feld(*P(u))
+    eigene_tw.append(x)
+landziele_tw = [{k: v for k, v in l.items() if k not in ("gm_only",)} for l in S["master_plot"]["landziele"] if l.get("seite") == "TWN"]
+SANITAER = {"KJ-500 radar (APS-145 [S])": "KJ-500 radar", "Z-18F radar": "E-801 Oko"}   # Excon-Ersatz [S] nicht zeigen
+kontakte_tw = []
+for c in S["blue"]["contacts"]:
+    k = {kk: vv for kk, vv in c.items() if kk not in ("gm_ref", "seite", "erfasst_von", "position_nmi", "feld", "peilungen",
+                                                      "kreuzpeilung", "fehlerradius_nmi", "bericht", "fc_traeger")}
+    z = U[c["gm_ref"]]
+    ev = [b for b in (c.get("erfasst_von") or []) if b in U and U[b].get("seite") == "TWN"]
+    radar = c.get("zug") == ZUGN and "radar" in (c.get("sensoren") or [])
+    if radar:
+        k["feld"] = feld(*P(z))
+        k["position_nmi"] = {"x": round(P(z)[0], 1), "y": round(P(z)[1], 1)}
+        if (c.get("track_turns") or 0) >= 1 and z["type"] in ("AIR", "HELO"):
+            k["kurs_deg"], k["fahrt_kts"] = round(z["course_deg"]), int(round(z["speed_kts"] / 10.0) * 10)
+    elif ev:
+        k["peilungen"] = [{"von": b, "peilung_deg": round(peil(P(U[b]), P(z))), "genauigkeit_deg": 15.0} for b in ev[:6]]
+        ws = sorted(p["peilung_deg"] for p in k["peilungen"])
+        if len(ws) >= 2 and ws[-1] - ws[0] >= 30:
+            k["kreuzpeilung"] = True
+            k["feld"] = feld(*P(z))
+    k["erfasst_von"] = ev
+    for feld_ in ("sensor", "emitter"):
+        if feld_ in k:
+            t_ = json.dumps(k[feld_], ensure_ascii=False)
+            for alt_, neu_ in SANITAER.items():
+                t_ = t_.replace(alt_, neu_)
+            k[feld_] = json.loads(t_)
+    kontakte_tw.append(k)
+SICHT_TW = {
+    "gegenwerk": {"art": "sicht", "modul": "GG-01", "fassung": "1.5", "spiel": "harpoon", "seite": "TWN", "zug": ZUGN + 1,
+                  "lager": "TAIWAN", "verbuendete": [], "gegner": ["CHN", "IND"],
+                  "hinweis": "Seitensicht: nur, was Taiwan weiß (references/regeln.md §4, §14). Fremde Einheiten nur als eigene "
+                             "Kontakte; fremde Ungeortete fehlen. Excon-Journal getrennt in vault/hpn/work/."},
+    "lage": {
+        "scenario": "ZI-2031-01 Taiwanstraße", "turn_type": "TACTICAL (3-min-Züge seit 0430)", "turn_number": ZUGN, "game_time": T,
+        "naechster_zug": f"Harpoon-Zug {ZUGN + 1} ({T}–{T[:2]}{int(T[2:]) + 3:02d})",
+        "environment": {k: v for k, v in S["environment"].items() if not k.startswith("_")},
+        "eigene_seite": {"units": eigene_tw, "landziele": landziele_tw},
+        "befehlsstand": [
+            "Plot 0439 ausgeführt: Mirage-Rotten CAP und ALARM fangen #9 von Süden und Norden ab, Radar an, Warnruf gesendet; "
+            "E-2K 0440 mit 2 F-16 Begleitschutz von Hualien gestartet (Steigflug, Radar an); 2 Mirage (Hsinchu) nach Feld 2018 und "
+            "2 F-CK-1 (Taichung) nach Feld 2118 gestartet; F-16-Alarmrotte mit voller Fahrt nach Feld 2119; 8 AH-64E vom Raum "
+            "Taoyuan landeinwärts verteilt (noch in der Luft); S-70 von Kang Ding fliegt nach Feld 2420.",
+            "Antwort von TWN-DDG-1 auf der Notfrequenz im Wortlaut gesendet; der Ruf der fremden Stelle wurde empfangen und gepeilt "
+            "(deckt sich mit den bekannten Peilungen #7/#8).",
+            "Stehende Befehle: »Luftangriff« seit 0436 ausgeführt. Bedingung »Suchradar TWN-FF-1/-2 an bei #9 unter 15 nm«: im "
+            f"Plot 0442 erfüllt (#9 {d_ff:.0f} nm vor TWN-FF-1) — Ausführung im Plot dieses Zuges (Lesart C 6). Auslöser A/B/C "
+            "nicht erfüllt (kein Kontakt als Landungsverband klassifiziert, keine Lösung Good auf ein Seeziel, kein Flugkörper).",
+            "Kennungsregel Luft für #9: Warnruf gesendet; #9 ist als Luftkontakt (Radar, Gruppe) erfasst, nicht als "
+            "Militärluftfahrzeug klassifiziert.",
+            "MS-110: Bedingung (2 Züge ohne Luftkontakt unter 40 nm) nicht erfüllt.",
+        ],
+        "kontakte": kontakte_tw,
+        "marker": {"missiles_in_flight": [], "torpedoes_in_flight": []},
+        "verluste": {"eigene": "keine", "gegner_bekannt": "keine"},
+        "ziele": [z for z in S.get("ziele", []) if "TWN" in (z.get("bekannt_fuer") or [])],
+        "karte": {"quelle": "karte_ka01/seekarte_ZI-2031-01.json"},
+        "anforderungen_zulassung": {"zugelassen": False},
+    },
+}
+txt = json.dumps(SICHT_TW, ensure_ascii=False, indent=1)
+lecks = [f for f in FREMD if f in txt]
+assert not lecks, f"Isolationsbruch: {lecks}"
+for wort in ("Ro-Ro", "RORO", "Type 075", "Type 071", "Type 072", "Vikrant", "Kalvari", "MiG", "Ka-31", "Type 039", "Type 093",
+             "APS-145 [", "Z-18F", "IND-", "CHN-"):
+    assert wort not in txt, f"Isolationsbruch: {wort}"
+assert "[S]" not in json.dumps(kontakte_tw, ensure_ascii=False), "Excon-Ersatz in Kontakten"
+open(os.path.join(V, f"twn_sicht_t{T}.json"), "w").write(txt)
+
+json.dump({"T": T, "zug": ZUGN, "wuerfe": N_W, "w_von": W_VON, "w_bis": W_BIS, "mechaniken": mech_zahl,
+           "sicht_ind": [(r["nr"], r["gm_ref"], r["beob"]) for r in SICHT["IND"]],
+           "sicht_chn": [(r["nr"], r["gm_ref"], r["beob"]) for r in SICHT["CHN"]]},
+          open(os.path.join(V, f"ausgaben_resolver_t{T}.json"), "w"), ensure_ascii=False, indent=1)
+print("geschrieben:", T, "Würfe", N_W, W_VON, W_BIS, mech_zahl)
+print("IND:", [(r["nr"], r["gm_ref"]) for r in SICHT["IND"]])
+print("CHN:", [(r["nr"], r["gm_ref"]) for r in SICHT["CHN"]])

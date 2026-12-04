@@ -72,3 +72,33 @@ Klassifikation taiwanischer Kriegsschiffe (Kidd-Klasse) über ihre Radare.
 Umgang mit den gepeilten Zerstörern; Meldung an China; Kalvari. China: Lage um zwei neue Luftgruppen über Taiwan und eine
 unidentifizierte Gruppe aus Süden; Luftschlag (Zahl/Ladung nach Kriterium bestätigen oder ändern); Frühwarner-Station. Taiwan (KI,
 Zug 5): nach `vault/twn_sicht_t0439.json`.
+
+## Harpoon-Zug 5 · 0439–0442 · Tactical (Schnellauflösung resolve_turn.py)
+
+**Verfahren.** Ab diesem Zug löst die Spielleitung mit dem Resolver des Skills auf (Z6-ZI-08/09): geseedete Würfe mit
+Journal je Wurf, Worksheets für jedes Urteil, Prüfung durch `replay` (bestanden, alle Würfe reproduziert). Der Gastgeber hat
+drei Präzedenzen für Landeinheiten bestätigt (Z6-ZI-10): Ortung von Landradaren durch ES wie bei Schiffen, Feuer einer
+Landbatterie als Handweg mit Wurfbeleg, Start aus einem Flugplatz als neue Einheit nach Bereitzeit.
+
+**Befehle.** Indien: MiG-29K weiter nach Feld 2220 (Radar aus, nur Selbstverteidigung), Ka-31 kreist voraus, Verband 21 kn;
+Funkspruch an Taiwans Zerstörer, abzudrehen. China: 18 kn; Frühwarner KJ-500 startet 04:40; acht J-10C werden für den
+Begleitschutz bewaffnet; China meldet Indien alle seine Kontakte. Taiwan (KI): zwei Mirage-Rotten fangen die indische Gruppe
+von Süden und Norden ab (Radar an, Warnruf), Frühwarner E-2K mit Begleitschutz startet 04:40, weitere Alarmrotten steigen auf,
+Kampfhubschrauber werden landeinwärts verteilt; Antwort auf den indischen Funkspruch.
+
+**Äußerungen.** Indien fordert Taiwans Zerstörer auf, abzudrehen. Taiwan lässt auf der Notfrequenz erklären, seine Zerstörer
+drehten nicht ab, jedes fremde Kriegsschiff und Luftfahrzeug solle sich identifizieren und Abstand halten; wer Waffen gegen
+Taiwan einsetze, werde bekämpft. Die abfangenden Mirage rufen die indische Gruppe auf, sich zu identifizieren und abzudrehen.
+
+**0442.** Die beiden Mirage-Rotten stehen beidseits der vier MiG-29K, Bordradare im Suchbetrieb, keine Feuerleitaufschaltung.
+Die MiG-29K sind noch etwa 17 nm vor ihrem Ziel über der Küste bei Guanyin. Taiwan hält die indische Gruppe auf Radar und hat
+mit den Bordradaren der Mirage erstmals Überwasserkontakte im Westen erfasst — ohne Kennung. Der Frühwarner Taiwans steigt bei
+Hualien, der chinesische bei Fuzhou. Indien peilt den taiwanischen Frühwarner; China sieht drei neue Luftgruppen über Taiwan
+und einen Hubschrauber vor Guanyin. Die chinesischen J-10C sind erst 05:09 startbereit, der Flugplatzschlag 05:00.
+
+**Kampf und Verluste:** keine. Keine Munition verbraucht. Keine Kernwaffen. China-Rückzugsauflage nicht berührt.
+
+**Halt 0442** — Entscheidungspunkt: Abfang. Indien: Weiterflug, Abdrehen oder Halten der MiG-29K nach Warnruf und mit zwei
+begleitenden Rotten; Feuerregel. China: Zeitpunkt des Flugplatzschlags (05:00 ohne oder 05:09 mit Begleitschutz). Taiwan (KI,
+neuer Befehlszyklus): Umgang mit der abgefangenen Gruppe und den neuen Überwasserkontakten, nach `vault/twn_sicht_t0442.json`.
+Formulare: `zug6/rueckfragen/Befehle_ZI_2031_01_Z4_JAKOB_INDIEN.html`, `…_Z4_ANDI_CHINA.html`.
