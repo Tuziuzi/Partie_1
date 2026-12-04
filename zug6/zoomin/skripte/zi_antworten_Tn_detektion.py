@@ -339,6 +339,16 @@ def antworten():
                       "regel_ref": f"{DET} » ## 1. Radar Detection; {DET} » ## 3. Radar Ducting; {DET} » ## 4. Electronic "
                                    f"Support (ES); {DET} » ## 9. Visual Detection; SKILL.md » ## 5. DETECTION SUMMARY",
                       "rechenweg": KOPF + " | ".join(rw), "wurf_beleg": wb})
+        elif "DET-33" in typ:
+            rw = []
+            for f in w["entwurf"]["faelle"]:
+                for o in f["optionen"]:
+                    if "Nacht" not in str(o.get("grund")):
+                        raise SystemExit(f"Sichtfall ohne Nachtgrund: {f['fall']} {o}")
+                    rw.append(f"{o['beob']} Sicht -> {f['ziel']} {Z.r(o['dist_nmi'], 1)} nm: Nacht, Tafel fehlt (OF-HPN-01 "
+                              "Nr. 22) -> keine Erfassung durch Sicht (Lesart wie Zug 5-28, Z6-ZI-11/-14)")
+            A.append({"id": w["id"], "deltas": [], "regel_ref": f"{DET} » ## 9. Visual Detection",
+                      "rechenweg": "; ".join(rw)})
         elif "DET-29" in typ:
             rw, wb = [], []
             for f in w["entwurf"]["faelle"]:
@@ -366,6 +376,12 @@ def antworten():
                             rw.append(f"{o['beob']}->Sehrohr/Mast {f['fall'].split(':')[1]}: {Z.r(o['dist_nmi'], 1)} nm, "
                                       f"Horizont {Z.r(hor, 1)} nm, Wurf {o['wurf']} gegen {thr} % (Sehrohr 25 %, ISAR 50 %) "
                                       "-> nein unter jeder Reichweitenspalte")
+                            continue
+                        st_max = max(float(rr.get("stealthy") or 0) for rr in o.get("radare") or [{}])
+                        if o["dist_nmi"] > st_max:
+                            rw.append(f"{o['beob']}->Sehrohr/Mast {f['fall'].split(':')[1]}: {Z.r(o['dist_nmi'], 1)} nm > "
+                                      f"Spalte Stealthy {st_max:g} nm; Spalte fuer Sehrohre nicht genannt -> Kriterium K-SR "
+                                      "(Z6-ZI-17) [S]: sicher nur in der Spalte Stealthy (OF-HPN-65) -> nein")
                             continue
                         raise SystemExit(f"Sehrohrfall haengt an der Reichweitenspalte: {f['fall']} {o}")
                     if o["wurf"] <= o["chance_max"]:

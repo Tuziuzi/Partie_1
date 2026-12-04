@@ -174,6 +174,13 @@ def antworten():
     for w in Z.ws_typ(praefix=f"WS-T{Z.N}-bewegung-"):
         if "MOV-01" in w["id"]:
             continue
+        if w["typ"] in ("aaw_bekaempfung",) or "-SFC-" in w["id"] or "-AIR-" in w["id"]:
+            import zi_antworten_kampf as K      # Kampf-Worksheets: eigene Kriterien (K-A), sonst Abbruch zur Handarbeit
+            A += K.antworten([w])
+            continue
+        if w["typ"] not in ("batterie_urteil", "ausdauer_daten", "seekarte_land", "aip_urteil", "bewegung_offen_daten",
+                            "bewegung_offen_urteil"):
+            raise SystemExit(f"Bewegungs-Worksheet ohne Antwortregel: {w['id']} ({w['typ']}) — von Hand")
         A.append(sonst(w))
     return A
 

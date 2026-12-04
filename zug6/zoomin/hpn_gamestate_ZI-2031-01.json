@@ -1,9 +1,9 @@
 {
- "_blatt": "Spielstand des Excon ZI-2031-01 — NUR SPIELLEITUNG. Format harpoon5-game-master:references/game-state.md §1/§2, Zusatzfelder §5 (GG-01). Keine Würfe bis zum ersten Befehl. — Stand nach Harpoon-Zug 25 (0542), wertefrei; Werte, Journal und Würfe nur in vault/.",
+ "_blatt": "Spielstand des Excon ZI-2031-01 — NUR SPIELLEITUNG. Format harpoon5-game-master:references/game-state.md §1/§2, Zusatzfelder §5 (GG-01). Keine Würfe bis zum ersten Befehl. — Stand nach Harpoon-Zug 29 (0554), wertefrei; Werte, Journal und Würfe nur in vault/.",
  "scenario": "ZI-2031-01 Taiwanstraße",
  "turn_type": "TACTICAL",
- "turn_number": 25,
- "game_time": "0542",
+ "turn_number": 29,
+ "game_time": "0554",
  "environment": {
   "sea_state": 3,
   "visibility_pct": 80,
@@ -108,12 +108,12 @@
     "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
-     "x": -36.32,
-     "y": -1.41
+     "x": -35.52,
+     "y": -4.84
     },
     "feld": "1619",
-    "course_deg": 192,
-    "speed_kts": 18,
+    "course_deg": 165.4,
+    "speed_kts": 18.0,
     "depth": "SURFACE",
     "altitude": null,
     "damage_pts_max": null,
@@ -169,12 +169,12 @@
     "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
-     "x": -32.86,
-     "y": 0.59
+     "x": -32.06,
+     "y": -2.84
     },
-    "feld": "1620",
-    "course_deg": 192,
-    "speed_kts": 18,
+    "feld": "1619",
+    "course_deg": 165.4,
+    "speed_kts": 18.0,
     "depth": "SURFACE",
     "altitude": null,
     "damage_pts_max": null,
@@ -230,12 +230,12 @@
     "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
-     "x": -39.78,
-     "y": -3.41
+     "x": -38.98,
+     "y": -6.84
     },
     "feld": "1619",
-    "course_deg": 192,
-    "speed_kts": 18,
+    "course_deg": 165.4,
+    "speed_kts": 18.0,
     "depth": "SURFACE",
     "altitude": null,
     "damage_pts_max": null,
@@ -287,12 +287,12 @@
     "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
-     "x": -42.13,
-     "y": -1.41
+     "x": -41.33,
+     "y": -4.84
     },
     "feld": "1519",
-    "course_deg": 192,
-    "speed_kts": 18,
+    "course_deg": 165.4,
+    "speed_kts": 18.0,
     "depth": "SURFACE",
     "altitude": null,
     "damage_pts_max": null,
@@ -344,12 +344,12 @@
     "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
-     "x": -48.13,
-     "y": -4.87
+     "x": -47.32,
+     "y": -8.33
     },
     "feld": "1519",
-    "course_deg": 192,
-    "speed_kts": 18,
+    "course_deg": 165.4,
+    "speed_kts": 18.0,
     "depth": "SURFACE",
     "altitude": null,
     "damage_pts_max": null,
@@ -404,12 +404,12 @@
     "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
-     "x": -48.13,
-     "y": 2.05
+     "x": -47.32,
+     "y": -1.41
     },
-    "feld": "1520",
-    "course_deg": 192,
-    "speed_kts": 18,
+    "feld": "1519",
+    "course_deg": 165.4,
+    "speed_kts": 18.0,
     "depth": "SURFACE",
     "altitude": null,
     "damage_pts_max": null,
@@ -461,20 +461,20 @@
     "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
-     "x": -46.13,
-     "y": -0.22
+     "x": -45.35,
+     "y": -3.65
     },
     "feld": "1519",
-    "course_deg": 192,
-    "speed_kts": 18,
+    "course_deg": 165.5,
+    "speed_kts": 17.9467,
     "depth": "SURFACE",
     "altitude": null,
     "damage_pts_max": null,
     "damage_pts_current": null,
     "speed_max_kts": null,
     "speed_current_max_kts": null,
-    "emcon": "PASSIVE",
-    "radar_on": false,
+    "emcon": "ACTIVE",
+    "radar_on": true,
     "sonar_mode": null,
     "status": "OK",
     "critical_hits": [],
@@ -519,20 +519,20 @@
     "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
-     "x": -46.13,
-     "y": -2.61
+     "x": -45.33,
+     "y": -6.04
     },
     "feld": "1519",
-    "course_deg": 192,
-    "speed_kts": 18,
+    "course_deg": 165.4,
+    "speed_kts": 18.0,
     "depth": "SURFACE",
     "altitude": null,
     "damage_pts_max": null,
     "damage_pts_current": null,
     "speed_max_kts": null,
     "speed_current_max_kts": null,
-    "emcon": "PASSIVE",
-    "radar_on": false,
+    "emcon": "ACTIVE",
+    "radar_on": true,
     "sonar_mode": null,
     "status": "OK",
     "critical_hits": [],
@@ -572,8 +572,8 @@
     "ausfuehrung": "039B [S] — Z6-ZI-01 nennt 2x Type 039A/B; Ausfuehrung bestaetigt der Spieler (Formular Z1v2)",
     "size_class": null,
     "position_nmi": {
-     "x": -9.54,
-     "y": 27.1
+     "x": -8.62,
+     "y": 26.73
     },
     "feld": "1922",
     "course_deg": 112,
@@ -625,8 +625,8 @@
     "ausfuehrung": "039B [S] wie CHN-SS-1",
     "size_class": null,
     "position_nmi": {
-     "x": -24.9,
-     "y": 13.33
+     "x": -23.91,
+     "y": 13.21
     },
     "feld": "1721",
     "course_deg": 97,
@@ -677,8 +677,8 @@
     "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
-     "x": -31.21,
-     "y": 33.17
+     "x": -30.27,
+     "y": 32.83
     },
     "feld": "1623",
     "course_deg": 110,
@@ -953,10 +953,10 @@
     "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
-     "x": -50.38,
-     "y": -12.63
+     "x": -47.97,
+     "y": -9.19
     },
-    "feld": "1418",
+    "feld": "1519",
     "course_deg": 35,
     "speed_kts": 21,
     "depth": "SURFACE",
@@ -1011,8 +1011,8 @@
     "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
-     "x": -47.88,
-     "y": -8.3
+     "x": -45.47,
+     "y": -4.86
     },
     "feld": "1519",
     "course_deg": 35,
@@ -1073,8 +1073,8 @@
     "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
-     "x": -52.88,
-     "y": -16.96
+     "x": -50.47,
+     "y": -13.52
     },
     "feld": "1418",
     "course_deg": 35,
@@ -1127,8 +1127,8 @@
     "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
-     "x": -52.7,
-     "y": -35.8
+     "x": -51.17,
+     "y": -36.27
     },
     "feld": "1416",
     "course_deg": 107,
@@ -1247,15 +1247,15 @@
     "klasse_real": "Type 072A/072B [Yuting II]",
     "beleg": "Z6-ZI-06: 15 Type 072 (Klassenbestand) statt 40 aus Z6-ZI-04 Nr. 2",
     "position_nmi": {
-     "x": -48.63,
-     "y": 0.78
+     "x": -47.82,
+     "y": -2.68
     },
-    "feld": "1520",
-    "course_deg": 192,
-    "speed_kts": 18,
+    "feld": "1519",
+    "course_deg": 165.4,
+    "speed_kts": 18.0,
     "depth": "SURFACE",
-    "emcon": "PASSIVE",
-    "radar_on": false,
+    "emcon": "ACTIVE",
+    "radar_on": true,
     "status": "OK",
     "ladung": {
      "CHN": 1750,
@@ -1276,15 +1276,15 @@
     "klasse_real": "zivile Ro-Ro-Fähre (requiriert)",
     "beleg": "Z6-ZI-06 »zivile Ro-Ro-Faehren als langsame, ungepanzerte Transporter fuer den Rest« [S]",
     "position_nmi": {
-     "x": -51.13,
-     "y": 1.28
+     "x": -50.35,
+     "y": -2.15
     },
-    "feld": "1420",
-    "course_deg": 192,
-    "speed_kts": 18,
+    "feld": "1419",
+    "course_deg": 165.5,
+    "speed_kts": 17.9467,
     "depth": "SURFACE",
-    "emcon": "PASSIVE",
-    "radar_on": false,
+    "emcon": "ACTIVE",
+    "radar_on": true,
     "status": "OK",
     "ladung": {
      "CHN": 6250
@@ -1302,12 +1302,12 @@
     "anzahl": 4,
     "gruppe_von": "IND-AIR-MIG29K",
     "position_nmi": {
-     "x": 25.0,
-     "y": 5.0
+     "x": -47.97,
+     "y": -9.19
     },
-    "feld": "2220",
+    "feld": "1519",
     "kurs_deg": 67,
-    "altitude": "MEDIUM",
+    "altitude": "SSkim/NOE",
     "radar_on": false,
     "status": "IN DER LUFT",
     "auftrag": "Abfangkurs Feld 2220, Feuer nur Selbstverteidigung, Radar aus, Führung über Link II",
@@ -1318,8 +1318,8 @@
     },
     "_werte": "vault/hpn_gamestate_werte.json",
     "am_ziel": false,
-    "course_deg": 66.8,
-    "speed_kts": 460.0,
+    "course_deg": 267.4,
+    "speed_kts": 0.0,
     "depth": null,
     "emcon": "PASSIVE"
    },
@@ -1332,8 +1332,8 @@
     "anzahl": 1,
     "gruppe_von": "IND-AEW-KA31",
     "position_nmi": {
-     "x": -47.51,
-     "y": -8.54
+     "x": -45.1,
+     "y": -5.1
     },
     "feld": "1519",
     "kurs_deg": 35,
@@ -1390,11 +1390,11 @@
     "auftrag": "Seezielschlag gegen taiwanische Zerstoerer (Kee-Lung-Klasse), YJ-83K",
     "_werte": "vault/hpn/hpn_gamestate.json",
     "position_nmi": {
-     "x": -21.43,
-     "y": 46.29
+     "x": -21.39,
+     "y": 46.4
     },
     "feld": "1724",
-    "course_deg": 109.9,
+    "course_deg": 289.9,
     "speed_kts": 490.0,
     "depth": null,
     "altitude": "MEDIUM",
@@ -1414,11 +1414,11 @@
     "auftrag": "Jagdschutz des Seezielschlags (mit CHN-AIR-J10C-SZS, Fahrt der Schlaggruppe)",
     "_werte": "vault/hpn/hpn_gamestate.json",
     "position_nmi": {
-     "x": -21.43,
-     "y": 46.29
+     "x": -21.39,
+     "y": 46.4
     },
     "feld": "1724",
-    "course_deg": 109.9,
+    "course_deg": 289.9,
     "speed_kts": 490.0,
     "depth": null,
     "altitude": "MEDIUM",
@@ -1438,14 +1438,158 @@
     "auftrag": "Seezielschlag ohne Vorwarnung gegen beide Kee-Lung-Zerstoerer, Kh-31A",
     "_werte": "vault/hpn/hpn_gamestate.json",
     "position_nmi": {
-     "x": -18.24,
-     "y": -5.5
+     "x": 19.02,
+     "y": 22.0
     },
-    "feld": "1819",
-    "course_deg": 75.2,
+    "feld": "2122",
+    "course_deg": 245.0,
     "speed_kts": 460.0,
     "depth": null,
     "altitude": "MEDIUM",
+    "emcon": "PASSIVE",
+    "radar_on": false
+   },
+   {
+    "id": "CHN-AIR-J16-SEAD",
+    "name": "4 × CHN-AIR-J16 (Unterdrueckung der Flugabwehr (YJ-91 je TK-III-Batterie 1 Flugzeug))",
+    "side": "RED",
+    "seite": "CHN",
+    "type": "AIR",
+    "anzahl": 4,
+    "gruppe_von": "CHN-AIR-J16",
+    "status": "IN DER LUFT",
+    "start": "0543:30",
+    "auftrag": "Unterdrueckung der Flugabwehr (YJ-91 je TK-III-Batterie 1 Flugzeug)",
+    "_werte": "vault/hpn/hpn_gamestate.json",
+    "position_nmi": {
+     "x": 2.63,
+     "y": 22.78
+    },
+    "feld": "2022",
+    "course_deg": 119.4,
+    "speed_kts": 485.0,
+    "depth": null,
+    "altitude": "MEDIUM",
+    "emcon": "PASSIVE",
+    "radar_on": false
+   },
+   {
+    "id": "CHN-AIR-J16-FPS-HSI",
+    "name": "4 × CHN-AIR-J16 (Flugplatzschlag Hsinchu)",
+    "side": "RED",
+    "seite": "CHN",
+    "type": "AIR",
+    "anzahl": 4,
+    "gruppe_von": "CHN-AIR-J16",
+    "status": "IN DER LUFT",
+    "start": "0545:30",
+    "auftrag": "Flugplatzschlag Hsinchu",
+    "_werte": "vault/hpn/hpn_gamestate.json",
+    "position_nmi": {
+     "x": -18.6,
+     "y": 20.38
+    },
+    "feld": "1822",
+    "course_deg": 129.9,
+    "speed_kts": 485.0,
+    "depth": null,
+    "altitude": "MEDIUM",
+    "emcon": "PASSIVE",
+    "radar_on": false
+   },
+   {
+    "id": "CHN-AIR-J16-FPS-TAI",
+    "name": "4 × CHN-AIR-J16 (Flugplatzschlag Taichung (Ching Chuan Kang))",
+    "side": "RED",
+    "seite": "CHN",
+    "type": "AIR",
+    "anzahl": 4,
+    "gruppe_von": "CHN-AIR-J16",
+    "status": "IN DER LUFT",
+    "start": "0547:30",
+    "auftrag": "Flugplatzschlag Taichung (Ching Chuan Kang)",
+    "_werte": "vault/hpn/hpn_gamestate.json",
+    "position_nmi": {
+     "x": -42.83,
+     "y": 20.3
+    },
+    "feld": "1522",
+    "course_deg": 147.2,
+    "speed_kts": 485.0,
+    "depth": null,
+    "altitude": "MEDIUM",
+    "emcon": "PASSIVE",
+    "radar_on": false
+   },
+   {
+    "id": "CHN-AIR-J10C-BGS",
+    "name": "8 × CHN-AIR-J10C (Begleitschutz Flugplatzschlag)",
+    "side": "RED",
+    "seite": "CHN",
+    "type": "AIR",
+    "anzahl": 8,
+    "gruppe_von": "CHN-AIR-J10C",
+    "status": "IN DER LUFT",
+    "start": "0547:30",
+    "auftrag": "Begleitschutz Flugplatzschlag",
+    "_werte": "vault/hpn/hpn_gamestate.json",
+    "position_nmi": {
+     "x": -37.2,
+     "y": 35.93
+    },
+    "feld": "1623",
+    "course_deg": 129.9,
+    "speed_kts": 490.0,
+    "depth": null,
+    "altitude": "MEDIUM",
+    "emcon": "PASSIVE",
+    "radar_on": false
+   },
+   {
+    "id": "CHN-AIR-J16-FPS-HUA",
+    "name": "4 × CHN-AIR-J16 (Flugplatzschlag Hualien)",
+    "side": "RED",
+    "seite": "CHN",
+    "type": "AIR",
+    "anzahl": 4,
+    "gruppe_von": "CHN-AIR-J16",
+    "status": "IN DER LUFT",
+    "start": "0549:30",
+    "auftrag": "Flugplatzschlag Hualien",
+    "_werte": "vault/hpn/hpn_gamestate.json",
+    "position_nmi": {
+     "x": -45.18,
+     "y": 39.14
+    },
+    "feld": "1523",
+    "course_deg": 134.1,
+    "speed_kts": 485.0,
+    "depth": null,
+    "altitude": "MEDIUM",
+    "emcon": "PASSIVE",
+    "radar_on": false
+   },
+   {
+    "id": "CHN-AIR-J16-SZS",
+    "name": "8 × CHN-AIR-J16 (Seezielschlag gegen die taiwanischen Zerstoerer (YJ-83K), gleichmaessig verteilt)",
+    "side": "RED",
+    "seite": "CHN",
+    "type": "AIR",
+    "anzahl": 8,
+    "gruppe_von": "CHN-AIR-J16",
+    "status": "IN DER LUFT",
+    "start": "0553:30",
+    "auftrag": "Seezielschlag gegen die taiwanischen Zerstoerer (YJ-83K), gleichmaessig verteilt",
+    "_werte": "vault/hpn/hpn_gamestate.json",
+    "position_nmi": {
+     "x": -67.5,
+     "y": 63.09
+    },
+    "feld": "1326",
+    "course_deg": 109.7,
+    "speed_kts": 485.0,
+    "depth": null,
+    "altitude": "LOW",
     "emcon": "PASSIVE",
     "radar_on": false
    }
@@ -2019,7 +2163,7 @@
     "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
-     "x": 62.92,
+     "x": 64.92,
      "y": 15.86
     },
     "feld": "2621",
@@ -2079,7 +2223,7 @@
     "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
-     "x": 61.39,
+     "x": 63.39,
      "y": 11.93
     },
     "feld": "2621",
@@ -2136,20 +2280,20 @@
     "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
-     "x": 48.82,
-     "y": 19.64
+     "x": 49.06,
+     "y": 18.1
     },
     "feld": "2421",
-    "course_deg": 48,
-    "speed_kts": 8,
+    "course_deg": 165.1389,
+    "speed_kts": 17.164,
     "depth": "SURFACE",
     "altitude": null,
     "damage_pts_max": null,
     "damage_pts_current": null,
     "speed_max_kts": null,
     "speed_current_max_kts": null,
-    "emcon": "PASSIVE",
-    "radar_on": false,
+    "emcon": "ACTIVE",
+    "radar_on": true,
     "sonar_mode": "passiv",
     "status": "OK",
     "critical_hits": [],
@@ -2196,20 +2340,20 @@
     "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
-     "x": 44.61,
-     "y": 17.04
+     "x": 44.84,
+     "y": 15.51
     },
     "feld": "2421",
-    "course_deg": 48.0,
-    "speed_kts": 8.0,
+    "course_deg": 165.1389,
+    "speed_kts": 17.164,
     "depth": "SURFACE",
     "altitude": null,
     "damage_pts_max": null,
     "damage_pts_current": null,
     "speed_max_kts": null,
     "speed_current_max_kts": null,
-    "emcon": "PASSIVE",
-    "radar_on": false,
+    "emcon": "ACTIVE",
+    "radar_on": true,
     "sonar_mode": "passiv",
     "status": "OK",
     "critical_hits": [],
@@ -2253,11 +2397,11 @@
     "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
-     "x": 30.07,
-     "y": 9.78
+     "x": 29.04,
+     "y": 8.71
     },
-    "feld": "2320",
-    "course_deg": 60.0,
+    "feld": "2220",
+    "course_deg": 240.0,
     "speed_kts": 12.0,
     "depth": "SURFACE",
     "altitude": null,
@@ -2313,11 +2457,11 @@
     "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
-     "x": 27.77,
-     "y": 6.43
+     "x": 26.74,
+     "y": 5.35
     },
     "feld": "2220",
-    "course_deg": 60.0,
+    "course_deg": 240.0,
     "speed_kts": 12.0,
     "depth": "SURFACE",
     "altitude": null,
@@ -2365,13 +2509,13 @@
     "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
-     "x": -1.32,
-     "y": 12.19
+     "x": -1.63,
+     "y": 11.86
     },
     "feld": "1921",
-    "course_deg": 0,
-    "speed_kts": 4,
-    "depth": "Shallow",
+    "course_deg": 210.0,
+    "speed_kts": 4.0,
+    "depth": "Periscope/Snorkeling",
     "altitude": null,
     "damage_pts_max": null,
     "damage_pts_current": null,
@@ -2418,7 +2562,7 @@
     "ausfuehrung": null,
     "size_class": null,
     "position_nmi": {
-     "x": 47.25,
+     "x": 48.05,
      "y": 28.06
     },
     "feld": "2422",
@@ -2614,10 +2758,10 @@
     "anzahl": 2,
     "gruppe_von": "TWN-AIR-F16B70",
     "position_nmi": {
-     "x": 55.0,
-     "y": 29.0
+     "x": 45.0,
+     "y": 35.0
     },
-    "feld": "2522",
+    "feld": "2423",
     "kurs_deg": 45,
     "altitude": "MEDIUM",
     "radar_on": false,
@@ -2629,7 +2773,7 @@
      "y": 25
     },
     "am_ziel": true,
-    "course_deg": 0.0,
+    "course_deg": 301.0,
     "speed_kts": 490.0,
     "depth": null,
     "emcon": "PASSIVE"
@@ -2643,10 +2787,10 @@
     "anzahl": 2,
     "gruppe_von": "TWN-AIR-F16B70",
     "position_nmi": {
-     "x": 21.87,
-     "y": 12.36
+     "x": 25.0,
+     "y": 25.0
     },
-    "feld": "2221",
+    "feld": "2222",
     "kurs_deg": 334,
     "altitude": "MEDIUM",
     "radar_on": true,
@@ -2658,7 +2802,7 @@
      "y": 5
     },
     "am_ziel": true,
-    "course_deg": 337.0,
+    "course_deg": 114.7,
     "speed_kts": 490.0,
     "depth": null,
     "emcon": "ACTIVE"
@@ -2672,13 +2816,13 @@
     "anzahl": 2,
     "gruppe_von": "TWN-AIR-M2000",
     "position_nmi": {
-     "x": 25.78,
-     "y": 3.16
+     "x": 2.61,
+     "y": -50.05
     },
-    "feld": "2220",
+    "feld": "2014",
     "kurs_deg": 225,
-    "altitude": "MEDIUM",
-    "radar_on": true,
+    "altitude": "SSkim/NOE",
+    "radar_on": false,
     "status": "IN DER LUFT",
     "auftrag": "QRA-CAP über Feld 2119/2220",
     "start": "0420",
@@ -2687,10 +2831,10 @@
      "y": -15
     },
     "am_ziel": true,
-    "course_deg": 240.7,
-    "speed_kts": 516.0,
+    "course_deg": 203.5,
+    "speed_kts": 0.0,
     "depth": null,
-    "emcon": "ACTIVE"
+    "emcon": "PASSIVE"
    },
    {
     "id": "TWN-HEL-S70-DDG1",
@@ -2702,7 +2846,7 @@
     "gruppe_von": "TWN-DDG-1",
     "position_nmi": {
      "x": 65.0,
-     "y": 32.8
+     "y": 35.0
     },
     "feld": "2623",
     "kurs_deg": 320,
@@ -2730,10 +2874,10 @@
     "anzahl": 1,
     "gruppe_von": "TWN-FFG-1",
     "position_nmi": {
-     "x": 33.39,
-     "y": 19.42
+     "x": 44.13,
+     "y": -3.16
     },
-    "feld": "2321",
+    "feld": "2419",
     "kurs_deg": 241,
     "altitude": "LOW",
     "radar_on": false,
@@ -2745,8 +2889,8 @@
      "y": 15
     },
     "am_ziel": true,
-    "course_deg": 340.0,
-    "speed_kts": 0.0,
+    "course_deg": 154.6,
+    "speed_kts": 125.0,
     "depth": null,
     "emcon": "PASSIVE"
    },
@@ -2941,12 +3085,12 @@
     "gruppe_von": "TWN-AIR-F16B70",
     "position_nmi": {
      "x": 15.0,
-     "y": -5.0
+     "y": 25.0
     },
-    "feld": "2119",
+    "feld": "2122",
     "kurs_deg": 334,
     "altitude": "MEDIUM",
-    "radar_on": false,
+    "radar_on": true,
     "status": "IN DER LUFT",
     "auftrag": "Alarmrotte, Luftschirm über Feld 2220, Radar aus",
     "start": "0436",
@@ -2956,10 +3100,10 @@
     },
     "_werte": "vault/hpn_gamestate_werte.json",
     "am_ziel": false,
-    "course_deg": 320.2,
+    "course_deg": 0.0,
     "speed_kts": 490.0,
     "depth": null,
-    "emcon": "PASSIVE"
+    "emcon": "ACTIVE"
    },
    {
     "id": "TWN-AIR-M2K-ALARM",
@@ -2970,13 +3114,13 @@
     "anzahl": 2,
     "gruppe_von": "TWN-AIR-M2000",
     "position_nmi": {
-     "x": 24.22,
-     "y": 6.84
+     "x": 1.37,
+     "y": -47.3
     },
-    "feld": "2220",
+    "feld": "2015",
     "kurs_deg": 328,
     "altitude": "MEDIUM",
-    "radar_on": true,
+    "radar_on": false,
     "status": "IN DER LUFT",
     "auftrag": "Alarmrotte, Luftschirm über Feld 2119, Radar aus",
     "start": "0436",
@@ -2986,10 +3130,10 @@
     },
     "_werte": "vault/hpn_gamestate_werte.json",
     "am_ziel": true,
-    "course_deg": 243.5,
+    "course_deg": 155.6,
     "speed_kts": 516.0,
     "depth": null,
-    "emcon": "ACTIVE"
+    "emcon": "PASSIVE"
    },
    {
     "id": "TWN-AEW-E2K-1",
@@ -3052,11 +3196,11 @@
     "auftrag": "Alarmstart, Feld 2018, Radar aus, ESM an",
     "_werte": "vault/hpn/hpn_gamestate.json",
     "position_nmi": {
-     "x": -17.73,
-     "y": -7.41
+     "x": 15.0,
+     "y": -5.0
     },
-    "feld": "1819",
-    "course_deg": 288.5,
+    "feld": "2119",
+    "course_deg": 108.2,
     "speed_kts": 516.0,
     "depth": null,
     "altitude": "MEDIUM",
@@ -3077,10 +3221,10 @@
     "_werte": "vault/hpn/hpn_gamestate.json",
     "position_nmi": {
      "x": 15.0,
-     "y": -15.0
+     "y": 5.0
     },
-    "feld": "2118",
-    "course_deg": 19.4,
+    "feld": "2120",
+    "course_deg": 0.0,
     "speed_kts": 520.0,
     "depth": null,
     "altitude": "MEDIUM",
@@ -3108,6 +3252,30 @@
     "speed_kts": 0.0,
     "depth": null,
     "altitude": "SSkim/NOE",
+    "emcon": "PASSIVE",
+    "radar_on": false
+   },
+   {
+    "id": "TWN-AIR-FCK1-R2",
+    "name": "2 × TWN-AIR-FCK1 (Riegel Sued Feld 2119 halten, Radar aus, ESM an (TWN Befehl 9))",
+    "side": "BLUE",
+    "seite": "TWN",
+    "type": "AIR",
+    "anzahl": 2,
+    "gruppe_von": "TWN-AIR-FCK1",
+    "status": "IN DER LUFT",
+    "start": "0544:30",
+    "auftrag": "Riegel Sued Feld 2119 halten, Radar aus, ESM an (TWN Befehl 9)",
+    "_werte": "vault/hpn/hpn_gamestate.json",
+    "position_nmi": {
+     "x": 15.0,
+     "y": -5.0
+    },
+    "feld": "2119",
+    "course_deg": 15.4,
+    "speed_kts": 520.0,
+    "depth": null,
+    "altitude": "MEDIUM",
     "emcon": "PASSIVE",
     "radar_on": false
    }
@@ -3719,7 +3887,7 @@
  "dice_log": [
   {
    "datei": "vault/wuerfe_ZI.json und vault/hpn/work/journal_T*.jsonl (gitignoriert)",
-   "anzahl": 16022
+   "anzahl": 20108
   }
  ],
  "turn_log": [
@@ -3757,9 +3925,9 @@
   }
  ],
  "halt": {
-  "zeit": "0542",
-  "grund": "Ende des 60-Minuten-Blocks (Z6-ZI-12) ohne Schusswechsel; Seezielschläge Indiens und Chinas in der Luft, noch außerhalb der Waffenreichweite; RULES-GAP Zielübergabe/Feuerleitung der J-10C (Tisch)",
-  "naechster_zug": "Harpoon-Zug 26 (0542–0545), Seed 20310326"
+  "zeit": "0554",
+  "grund": "Erster aufgelöster Wendepunkt der Befehlsrunde 5: Seezielschläge Chinas und Indiens auf die taiwanischen Zerstörer mit Ergebnis (Z6-ZI-17)",
+  "naechster_zug": "Harpoon-Zug 30 (0554–0557), Seed 20310330"
  },
  "stehende_befehle_status": {
   "TWN_luftangriff": "ausgeloest"

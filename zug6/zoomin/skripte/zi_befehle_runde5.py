@@ -228,6 +228,78 @@ def main(n):
         else:
             fl.append(f"K-F1: CHN-AIR-J10C-SZS — kein Feuer: Ziele mit Loesung {len(ziele)}, Abstand nach der Bewegung "
                       f"{dmax:.1f} nm (Platzierung RF erst bis 65 nm), Bestand {rest}")
+    # ---------------------------------------------------------------- Feuer IND MiG-29K (K-F2)
+    m = U.get("IND-AIR-MIG29K-SZS")
+    ife, ipl, ifl = [], [], []
+    if m and not (m.get("_excon") or {}).get("gefeuert"):
+        w = m["weapons"].get("W01_Kh_31A") or {}
+        rest = int(w.get("remaining") or 0)
+        sol = ((m.get("fire_control") or {}).get("solutions") or {})
+        ziele = [c for c in st["red"]["contacts"] if c.get("gm_ref") in ("TWN-DDG-1", "TWN-DDG-2")
+                 and (sol.get(c["kontakt"]) or {}).get("loesung") not in (None, "NA")]
+        ziele = list({c["gm_ref"]: c for c in ziele}.values())
+        wp = G.feld_mitte("2423")
+        if (m.get("_excon") or {}).get("wp_2423") or G.dist(m["position_nmi"], wp) <= 23.0:
+            ende = G.versetzt(m["position_nmi"], G.kurs(m["position_nmi"], U["TWN-DDG-1"]["position_nmi"]), 23.0)
+        else:
+            ende = G.versetzt(m["position_nmi"], G.kurs(m["position_nmi"], wp), min(23.0, G.dist(m["position_nmi"], wp)))
+        dmax = max([G.dist(ende, U[c["gm_ref"]]["position_nmi"]) for c in ziele] or [999])
+        if len(ziele) == 2 and dmax <= 37.0 and rest >= 2:
+            je = rest // 2
+            for c in sorted(ziele, key=lambda c: c["kontakt"]):
+                fid = f"MIG-{c['kontakt'].lstrip('#')}"
+                ife.append({"id": fid, "art": "ssm", "einheit": "IND-AIR-MIG29K-SZS", "waffe": "W01_Kh_31A",
+                            "ziel": c["kontakt"], "anzahl": je, "phase": "geplantes_feuer"})
+                ipl.append({"id": fid, "einheit": "IND-AIR-MIG29K-SZS", "kontakt": c["kontakt"], "waffe": "W01_Kh_31A",
+                            "waffenart": "ssm", "fc_art": "rf", "tafel": "rf_passiv"})
+            ifl.append(f"K-F2: IND-AIR-MIG29K-SZS — eigene passive Loesung (ES) auf {[c['kontakt'] for c in ziele]}, "
+                       f"Lage nach der Bewegung {ende}, groesster Abstand {dmax:.1f} nm <= 37 (Kh-31A 5,4-37,8 nm) -> {rest} "
+                       f"Kh-31A, je {je} auf jedes Ziel (gleichmaessig [S])")
+        else:
+            ifl.append(f"K-F2: IND-AIR-MIG29K-SZS — kein Feuer: Ziele mit eigener Loesung {len(ziele)}, Abstand nach der "
+                       f"Bewegung {dmax:.1f} nm, Bestand {rest}")
+    if ife:
+        o["befehle"]["IND"]["seekampf"] = ife
+        o["befehle"]["IND"]["platzierung"] = ipl
+    o["befehle"]["IND"]["feuer_lesart"] = "; ".join(ifl) or "kein Feuerfall"
+    # ---------------------------------------------------------------- TWN Flugabwehr gegen Flugkoerper (K-A, S2/S9/S22)
+    # Flugkoerper im Anflug gelten immer als feindlich (S8); »Je Ziel zwei Flugkoerper« (S9); S22 (2) Fla frei gegen
+    # Flugkoerper fuer alle Verbaende. SAM-Befehl je (Schiff, Flugkoerper), wenn die Bahn des Flugkoerpers in diesem Zug
+    # in die SAM-Reichweite des Schiffs kommt (naechster Abstand Bahnstueck <= Hoechstreichweite); Phase bewegung (AAW-
+    # Verfahren mit dem Weg des Bogey, combat-surface.md » 1.). Ausfuehrung, Kanaele und Treffer im Worksheet.
+    tw, twl = [], []
+    SAM = {"TWN-DDG-1": ("W05_RIM_66L_SM2MR_Blk_IIIA", 90.0), "TWN-DDG-2": ("W05_RIM_66L_SM2MR_Blk_IIIA", 90.0),
+           "TWN-FFG-1": ("W01_RIM_66E_SM1MR_Blk_VI", 25.0), "TWN-FFG-2": ("W01_RIM_66E_SM1MR_Blk_VI", 25.0)}
+    for m in st["master_plot"].get("missiles_in_flight") or []:
+        if m.get("seite") not in ("CHN", "IND") or m.get("flugstatus") != "unterwegs":
+            continue
+        zid = (m.get("ziel") or {}).get("einheit")
+        if zid not in U:
+            continue
+        a = m["position_nmi"]
+        weg = float(m["fahrt_kts"]) / 20.0
+        dz = G.dist(a, U[zid]["position_nmi"])
+        b = G.versetzt(a, G.kurs(a, U[zid]["position_nmi"]), min(weg, dz))
+        for sid, (wk, rng) in SAM.items():
+            if sid != zid:      # S9 »ein Ziel ein Schuetze«: Zuweisung an das angegriffene Schiff (Kriterium K-A)
+                continue
+            s = U[sid]
+            if s.get("status") in ("SUNK",) or int((s["weapons"].get(wk) or {}).get("remaining") or 0) < 2:
+                continue
+            p = s["position_nmi"]
+            # naechster Abstand Punkt-Strecke
+            dx, dy = b["x"] - a["x"], b["y"] - a["y"]
+            L2 = dx * dx + dy * dy or 1e-9
+            t = max(0.0, min(1.0, ((p["x"] - a["x"]) * dx + (p["y"] - a["y"]) * dy) / L2))
+            nah = math.hypot(a["x"] + t * dx - p["x"], a["y"] + t * dy - p["y"])
+            if nah <= rng:
+                tw.append({"id": f"AAW-{sid[4:]}-{m['id'][3:]}", "art": "sam", "einheit": sid, "waffe": wk,
+                           "ziel": m["id"], "salve": 2, "phase": "bewegung"})
+        twl.append(f"{m['id']} -> {zid}: Bahnstueck {a} -> {b}")
+    if tw:
+        o["befehle"]["TWN"]["seekampf"] = tw
+        o["befehle"]["TWN"]["feuer_lesart"] = (f"K-A (S2, S8 »Flugkoerper im Anflug gelten immer als feindlich«, S9 »ein Ziel ein Schuetze« = angegriffenes Schiff, »Je Ziel "
+                                               f"zwei Flugkoerper«, S22): {len(tw)} SAM-Faelle; " + "; ".join(twl[:4]) + " …")
     if fe:
         o["befehle"]["CHN"]["seekampf"] = fe
         o["befehle"]["CHN"]["platzierung"] = pl
@@ -237,6 +309,7 @@ def main(n):
     print("geschrieben", pth)
     print(o["befehle"]["TWN"]["bewegung_lesart"])
     print(o["befehle"]["CHN"]["feuer_lesart"])
+    print(o["befehle"]["IND"]["feuer_lesart"])
 
 
 if __name__ == "__main__":

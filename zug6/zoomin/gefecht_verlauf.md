@@ -126,3 +126,30 @@ erfasste die neuen Gruppen, setzte eine Rotte mit Warnruf auf die indische Grupp
 der indischen MiG-29K (Treibstoff), Ansatz des chinesischen Flugplatzschlags; Tischfragen zu Feuerleitung und Datenlink der
 chinesischen Jäger. Berichte `bericht_IND_t0542.md`, `bericht_CHN_t0542.md`; Formulare Befehlsrunde 5
 `zug6/rueckfragen/Befehle_ZI_2031_01_R5_JAKOB_INDIEN.html`, `…_R5_ANDI_CHINA.html`. Taiwan: neuer KI-Befehlszyklus.
+
+## Befehlsrunde 5 · Harpoon-Züge 26–29 · 05:42–05:54 · »schnell auflösen« bis zum ersten Wendepunkt
+
+**Verfahren.** Beide Spieler wählten »schnell auflösen«. Befehle Runde 5 als stehende Befehle, Taiwan nach seinem neuen
+Befehlssatz von 05:42 (GG-01). Jeder Zug mit dem Resolver gefahren und durch `replay` bestätigt. Tischentscheidung vor Zug
+27: Die J-10C dürfen auf die Radarlage des chinesischen Frühwarners feuern (Datenlink, für alle Seiten gleich). Wo das
+Regelwerk Tafeln nicht enthält (Flugabwehr gegen Flugkörper, Nahbereichswaffen, Trefferchance der Seezielflugkörper), hat
+die Spielleitung feste, im Journal stehende Ersatzkriterien angewandt; sie gehen als Regellücken an den Tisch.
+
+**Verlauf.** Indiens vier MiG-29K flogen von Guanyin zum Träger zurück und landeten. Die indische Seezielgruppe flog
+nördlich um Taiwan über See. China setzte den Flugplatzschlag an: zuerst vier J-16 gegen die Flugabwehrstellungen, dann
+drei Schlaggruppen auf Hsinchu, Taichung und Hualien mit Begleitschutz, danach acht J-16 mit Seezielflugkörpern. 05:45–05:48
+starteten die chinesischen J-10C aus rund 40 nm ihre Seezielflugkörper auf die beiden taiwanischen Zerstörer östlich Keelung
+und drehten ab; 05:48–05:51 starteten die indischen MiG-29K aus rund 30 nm ihre Flugkörper auf dieselben Ziele und drehten
+ebenfalls ab. Die Zerstörer wehrten sich mit Flugabwehrraketen und schossen mehrere Flugkörper ab; ihre Nahbereichswaffen
+trafen nicht. Zwischen 05:51 und 05:54 wurden beide Zerstörer vielfach getroffen und sanken. Der chinesische Verband läuft
+auf den Treffpunkt zu, alle Schiffe mit Radar an. Taiwans Jäger begleiteten die abdrehenden Gruppen bis vor die Küste und
+nahmen ihre Räume wieder ein; eine weitere F-CK-1-Rotte startete.
+
+**Kampf und Verluste:** Taiwan verlor beide Zerstörer der Kee-Lung-Klasse (Verband OST). Indien und China: keine Verluste,
+keine Schäden. Keine Luftkämpfe, kein Abschuss von Luftfahrzeugen. Keine Kernwaffen. Rückzugsauflage Chinas nicht berührt.
+
+**Halt 05:54** — erster aufgelöster Wendepunkt (Seezielschlag mit Ergebnis, eigene Verluste Taiwans). Offen: Auftrag der
+chinesischen J-16 mit Seezielflugkörpern (Ziel nicht mehr vorhanden), Fortgang des Flugplatzschlags (Wirkung der GB-6 ist
+Tischfrage), Kurs des chinesischen Verbands (Rückfrage zur Lesung des Kursbefehls), Rückflug der indischen Seezielgruppe.
+Berichte, Lagebilder und Karten `*_t0554.*`; Formulare Befehlsrunde 6 `zug6/rueckfragen/Befehle_ZI_2031_01_R6_JAKOB_INDIEN.html`,
+`…_R6_ANDI_CHINA.html`. Taiwan: neuer KI-Befehlszyklus nach `vault/twn_sicht_t0554.json`.

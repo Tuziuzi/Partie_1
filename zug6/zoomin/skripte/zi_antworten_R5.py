@@ -270,7 +270,16 @@ def sst07():
         u = AU.get(uid)
         if not lebt(uid):
             return
+        abgedreht = False
         if ziel_ref and lebt(ziel_ref):
+            zk = float(AU[ziel_ref].get("course_deg") or 0)
+            west = abs(((zk - 270) + 180) % 360 - 180) <= 60
+            abgedreht = west and Z.kueste_naechst(AU[ziel_ref]["position_nmi"])[1] > 25.0
+        if ziel_ref and lebt(ziel_ref) and abgedreht:
+            z = G.feld_mitte(halt_feld)
+            tx = (f"{txt}: Ziel nach Westen abgedreht und mehr als 25 nm vor der Kueste (S8: Begleitung bis 25 nm) -> "
+                  f"Feld {halt_feld} halten")
+        elif ziel_ref and lebt(ziel_ref):
             q = vorhersage(ziel_ref)
             z = querab(q, float(AU[ziel_ref]["course_deg"]), seite, abst)
             if zu_nah_verband(z) or zu_nah_verband(q, 25.0):
@@ -383,6 +392,14 @@ def sst07():
     sd, srw = twn_starts()
     d += sd
     rw += srw
+    # Datum CIWS (OF-HPN-114: CIWS erkennt das Modul an weapons.<w>.ciws = true oder »CIWS« im Namen): Mk15 Phalanx
+    # ist laut Blatt eine automatische Nahbereichsanlage (»rating=...A«) -> ciws = true.
+    for uid in ("TWN-DDG-1", "TWN-DDG-2", "TWN-FFG-1", "TWN-FFG-2"):
+        for k, wv in (AU[uid].get("weapons") or {}).items():
+            if "Phalanx" in str(wv.get("name")) and wv.get("ciws") is not True:
+                d.append({"pfad": P(uid, f"weapons.{k}.ciws"), "neu": True})
+                d.append({"pfad": P(uid, f"weapons.{k}.kaliber_mm"), "neu": 20})
+                rw.append(f"Datum {uid} {k}: Mk15 Phalanx = CIWS (Blatt »R Mk15 Phalanx«, Rating A) -> ciws true (OF-HPN-114).")
     for uid in NRT_EINHEITEN:
         if uid.startswith("TWN"):
             d += tdl_delta(uid)
@@ -401,6 +418,15 @@ def h1():
         return []
     w = w[0]
     d, rw = [], []
+    fk_starter = {m.get("start_einheit") for m in AS["master_plot"].get("missiles_in_flight") or []}
+    for uid in ("CHN-AIR-J10C-SZS", "IND-AIR-MIG29K-SZS"):
+        if uid in fk_starter and not (AU[uid].get("_excon") or {}).get("gefeuert"):
+            d.append({"pfad": P(uid, "_excon.gefeuert"), "neu": True})
+            AU[uid].setdefault("_excon", {})["gefeuert"] = True
+            if uid == "CHN-AIR-J10C-SZS":
+                d.append({"pfad": P("CHN-AIR-J20-JS", "_excon.rueckflug"), "neu": True})
+                AU["CHN-AIR-J20-JS"].setdefault("_excon", {})["rueckflug"] = True
+            rw.append(f"{uid}: Waffen verschossen (Flugkoerper im Flug) -> Rueckflug (Auftrag erfuellt; Jagdschutz folgt).")
     # IND MiG-ABF zurueck und landen (K-L)
     if lebt("IND-AIR-MIG29K-ABF"):
         cv = AU["IND-CV-1"]
@@ -414,7 +440,13 @@ def h1():
         ex = u.get("_excon") or {}
         wp_ok = ex.get("wp_2423") or G.dist(u["position_nmi"], WP_N) <= 23.0
         ziel = AU["TWN-DDG-1"]["position_nmi"]
-        if not wp_ok:
+        if ex.get("gefeuert"):
+            cv = AU["IND-CV-1"]
+            z = G.versetzt(cv["position_nmi"], float(cv["course_deg"]), float(cv["speed_kts"]) / 20.0)
+            d += Z.plan("IND-AIR-MIG29K-SZS", z, 460.0, "landen", txt="nach dem Waffeneinsatz Rueckflug zum Traeger")
+            rw.append(f"IND-AIR-MIG29K-SZS: Waffen verschossen -> Rueckflug zum Traeger {z} (noerdlicher Weg zurueck "
+                      "ueber See nicht befohlen; Kurs direkt, ueber See bis zur Kueste geprueft im Plot).")
+        elif not wp_ok:
             d += Z.plan("IND-AIR-MIG29K-SZS", WP_N, 460.0, "halten", txt="K-W Wegpunkt Feldmitte 2423 (noerdlich um Taiwan)")
             rw.append(f"IND-AIR-MIG29K-SZS: K-W Wegpunkt Feldmitte 2423 {WP_N} ({r(G.dist(u['position_nmi'], WP_N), 1)} nm), "
                       "ueber See, 460 kn, Radar aus.")
@@ -478,15 +510,6 @@ def h1():
               f"Treffpunkt {TREFF}, IND-CV-1 {r(G.dist(cv['position_nmi'], TREFF), 1)} nm -> Kurs {r(k)}°, {v:g} kn "
               "(Sollwerte; Formation behaelt die Abstaende).")
     # CHN Luft
-    fk_starter = {m.get("start_einheit") for m in AS["master_plot"].get("missiles_in_flight") or []}
-    for uid in ("CHN-AIR-J10C-SZS", "IND-AIR-MIG29K-SZS"):
-        if uid in fk_starter and not (AU[uid].get("_excon") or {}).get("gefeuert"):
-            d.append({"pfad": P(uid, "_excon.gefeuert"), "neu": True})
-            AU[uid].setdefault("_excon", {})["gefeuert"] = True
-            if uid == "CHN-AIR-J10C-SZS":
-                d.append({"pfad": P("CHN-AIR-J20-JS", "_excon.rueckflug"), "neu": True})
-                AU["CHN-AIR-J20-JS"].setdefault("_excon", {})["rueckflug"] = True
-            rw.append(f"{uid}: Waffen verschossen (Flugkoerper im Flug) -> Rueckflug (Auftrag erfuellt; Jagdschutz folgt).")
     for uid in ("CHN-AIR-J10C-SZS", "CHN-AIR-J20-JS"):
         if lebt(uid):
             u = AU[uid]
