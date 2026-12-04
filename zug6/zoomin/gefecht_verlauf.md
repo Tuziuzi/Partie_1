@@ -102,3 +102,27 @@ und einen Hubschrauber vor Guanyin. Die chinesischen J-10C sind erst 05:09 start
 begleitenden Rotten; Feuerregel. China: Zeitpunkt des Flugplatzschlags (05:00 ohne oder 05:09 mit Begleitschutz). Taiwan (KI,
 neuer Befehlszyklus): Umgang mit der abgefangenen Gruppe und den neuen Überwasserkontakten, nach `vault/twn_sicht_t0442.json`.
 Formulare: `zug6/rueckfragen/Befehle_ZI_2031_01_Z4_JAKOB_INDIEN.html`, `…_Z4_ANDI_CHINA.html`.
+
+## Befehlsrunde 4 · Harpoon-Züge 6–25 · 04:42–05:42 · »schnell auflösen« (ein Block)
+
+**Verfahren.** Beide Spieler wählten »schnell auflösen«; die Befehle der Runde 4 liefen als stehende Befehle, Taiwan nach
+seinen Daueraufträgen. Jeder Zug mit dem Resolver gefahren (geseedet, Journal je Wurf, Worksheets per Skript nach festen
+Kriterien), jeder Zug durch `replay` bestätigt. Vor dem ersten möglichen Feuer wurden die fehlenden Bewaffnungen der
+taiwanischen Jäger und die Kampfsystem-Generationen der Schiffe aus dem Werteblock nachgetragen; was dort fehlt, ging als
+Lücke an den Tisch.
+
+**Verlauf.** Die vier indischen MiG-29K erreichten 04:44 die Mitte von Feld 2220 über See vor Guanyin und kreisten dort,
+begleitet von zwei taiwanischen Rotten mit Bordradar; ein zweiter Warnruf ging 04:42 hinaus. Taiwan wertete die Gruppe
+weiter als nicht feindlich (nicht abgedreht, aber die Küste nicht überflogen, keine Kennung). Taiwans Hubschrauber landeten
+oder wichen der Bahn aus, sein U-Boot hob zweimal kurz die Masten. Der chinesische Frühwarner bezog seine Station und
+erfasste die beiden taiwanischen Zerstörer sowie die Radare der Flugabwehrstellungen. Ab 04:42 wurden in Indien zwölf MiG-29K
+und in China Seeziel- und Anti-Radar-Bewaffnungen geladen. 05:32 bis 05:37 starteten ein indischer und ein chinesischer
+Seezielschlag (mit Jagdschutz) gegen die Zerstörer; um 05:42 stehen beide noch außerhalb der Waffenreichweite. Taiwan
+erfasste die neuen Gruppen, setzte eine Rotte mit Warnruf auf die indische Gruppe an und rief zwei Alarmrotten zum Start.
+
+**Kampf und Verluste:** keine. Kein Schuss, keine Munition verbraucht. Keine Kernwaffen. Rückzugsauflage Chinas nicht berührt.
+
+**Halt 05:42** — Ende des 60-Minuten-Blocks (kein Schusswechsel). Offen: Weg und Feuer der beiden Seezielschläge, Rückflug
+der indischen MiG-29K (Treibstoff), Ansatz des chinesischen Flugplatzschlags; Tischfragen zu Feuerleitung und Datenlink der
+chinesischen Jäger. Berichte `bericht_IND_t0542.md`, `bericht_CHN_t0542.md`; Formulare Befehlsrunde 5
+`zug6/rueckfragen/Befehle_ZI_2031_01_R5_JAKOB_INDIEN.html`, `…_R5_ANDI_CHINA.html`. Taiwan: neuer KI-Befehlszyklus.

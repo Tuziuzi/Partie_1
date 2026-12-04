@@ -165,7 +165,7 @@ def beschreibung(r, bezugseite):
             teile.append("Luft, " + {"MEDIUM": "mittlere Höhe", "LOW": "niedrig"}.get(z.get("altitude"), "Höhe unbekannt"))
             teile.append("Gruppe (3 oder mehr)" if (z.get("anzahl") or 1) >= 3 else "Einzel- oder Rottenziel")
             ex = z.get("_excon") or {}
-            kreist = z["speed_kts"] < 40 or ("Abfang" not in str(ex.get("auftrag")) and ex.get("am_ziel") and z.get("fahrt_soll_kts") in (None, 0, 0.0) and ex.get("ziel_nmi")
+            kreist = z["speed_kts"] < 40 or (((ex.get("plan") or {}).get("nach_ziel") in ("halten", "begleiten") or "Abfang" not in str(ex.get("auftrag"))) and ex.get("am_ziel") and z.get("fahrt_soll_kts") in (None, 0, 0.0) and ex.get("ziel_nmi")
                                               and dist(pz, (ex["ziel_nmi"]["x"], ex["ziel_nmi"]["y"])) < 0.5)
             if r["track"] >= 1:
                 teile.append("kreist ortsfest" if kreist else
@@ -322,8 +322,10 @@ def karte_seite(seite, spieler, staat):
 </div></body></html>"""
 
 
-for seite, spieler, staat in (("IND", "Jakob", "Indien"), ("CHN", "Andi", "China")):
-    open(os.path.join(ZI, f"karte_{seite}_t{T}.html"), "w").write(karte_seite(seite, spieler, staat))
+KARTE = False   # Z6-ZI-15: Karte nur bei grossen Wendepunkten (Schlag mit Treffern, Verluste, Landung) — hier keiner
+if KARTE:
+    for seite, spieler, staat in (("IND", "Jakob", "Indien"), ("CHN", "Andi", "China")):
+        open(os.path.join(ZI, f"karte_{seite}_t{T}.html"), "w").write(karte_seite(seite, spieler, staat))
 
 # ================================================================== Lagebilder
 AE = {a["von"]: a for a in EX.get("aeusserungen", [])}
@@ -457,8 +459,45 @@ um {T_TXT} für die Befehlsrunde 5.</p></div>
 # ================================================================== Formulare Befehlsrunde 5 (RF-01)
 FORM_C = "Befehle_ZI_2031_01_R5_ANDI_CHINA"
 FORM_I = "Befehle_ZI_2031_01_R5_JAKOB_INDIEN"
-open(os.path.join(ZI, f"lagebild_CHN_t{T}.html"), "w").write(lagebild("CHN", "Andi", "China", FORM_C, CHN_LI, CHN_DRAN))
-open(os.path.join(ZI, f"lagebild_IND_t{T}.html"), "w").write(lagebild("IND", "Jakob", "Indien", FORM_I, IND_LI, IND_DRAN))
+import re as _re
+
+
+def _txt(h):
+    h = _re.sub(r"</li>", "\n", h)
+    h = _re.sub(r"<li>", "- ", h)
+    h = _re.sub(r"<[^>]+>", "", h)
+    return html.unescape(h).strip()
+
+
+def bericht(seite, spieler, staat, formular, li, dran):
+    """Knapper Textbericht je Spieler (Gastgeber-Entscheid Z6-ZI-15; ersetzt Lagebild-HTML und Karte ohne grossen Wendepunkt)."""
+    mel = MELDUNG_IND if seite == "IND" else []
+    z = [f"# Bericht {staat} · ZI-2031-01 · Spielzeit {T_TXT}", "",
+         f"Vertraulich — nur {spieler} ({staat}). Befehlsrunde 5. 15.04.2031, Morgen, Seegang 3, 3-Minuten-Züge; nach 60 Minuten "
+         f"»schnell auflösen« hält das Gefecht um {T_TXT}.", "", "## Ereignisse 04:42–" + T_TXT, _txt(li), "",
+         "## Verluste", "Keine Schäden, keine Verluste, keine Munition verbraucht, kein Schuss gefallen. Keine Kernwaffen.", "",
+         f"## Eigene Ortung ({len(SICHT[seite])} Kontakte)"]
+    z += [f"- {r['nr']} (seit {r['erst']}): {r['txt']}" for r in SICHT[seite]]
+    if mel:
+        z += ["", f"## Meldung Chinas (Time Late, Stand {T_TXT}; Warnung, keine Feuerleitung, zugeschrieben)"]
+        z += [f"- {r['nr']}: {r['txt']}" for r in mel]
+    z += ["", "## Eigene Kräfte"]
+    for u in S["red"]["units"]:
+        if u.get("seite") != seite:
+            continue
+        n = kurzname(u["id"])
+        lage = "getaucht" if str(u.get("depth") or "SURFACE") not in ("SURFACE", "None") and u["type"] not in ("AIR", "HELO") else ""
+        z.append(f"- {n}: Feld {feld(*P(u))}, Kurs {u['course_deg']:03.0f}°" + (f", {lage}" if lage else "")
+                 + (", Radar an" if u.get("radar_on") else ", passiv") + ", unbeschädigt")
+    z += ["", "## Was Sie entscheiden", _txt(dran), "",
+          f"Formular: zug6/rueckfragen/{formular}.html — als Wunsch schreiben; das Ergebnis würfelt die Regel. Bis Ihr Block "
+          "eintrifft, gelten Ihre bisherigen Befehle weiter.", "",
+          "_SCHWARZE SEE · ZI-2031-01 · erzeugt mit zug6/zoomin/skripte/zi_ausgaben_block.py_"]
+    return "\n".join(z) + "\n"
+
+
+open(os.path.join(ZI, f"bericht_CHN_t{T}.md"), "w").write(bericht("CHN", "Andi", "China", FORM_C, CHN_LI, CHN_DRAN))
+open(os.path.join(ZI, f"bericht_IND_t{T}.md"), "w").write(bericht("IND", "Jakob", "Indien", FORM_I, IND_LI, IND_DRAN))
 TEMPO_OPT = ["schnell auflösen — nur an Wendepunkten anhalten", "bei jedem neuen Kontakt anhalten"]
 TEMPO_HILFE = ("Wendepunkte: erster Schusswechsel mit eigenen Einheiten, Luft- oder Seezielschlag (erst wenn aufgelöst), eigene "
                "Verluste, Landungsentscheidung, Rückzugsbedingung, Ende einer Phase. Dazwischen laufen Ihre stehenden Befehle und "
