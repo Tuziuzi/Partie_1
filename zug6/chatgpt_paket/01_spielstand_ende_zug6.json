@@ -1,0 +1,1119 @@
+{
+ "_paket": "SCHWARZE SEE — Übergabe an ChatGPT, Spielstand Ende Zug 6 (2031), gefiltert: nur friedlich/abstrakt",
+ "_grundlage": "Tischentscheidung Z6-066; erzeugt von zug6/skripte/chatgpt_paket.py",
+ "_weggelassen": "Kernwaffen, Flotten/Schiffsentwürfe/Waffen, Rüstungs-Buchwerte, verdeckte Operationen und Nachrichtendienste, Würfe/Seeds früherer Züge, Detailgefechte und Taktik, KI-Steuerung, Befehlstexte, Spielernamen",
+ "_nicht_gebucht": "Wo der Stand nichts führt, steht »nicht gebucht«.",
+ "stand": {
+  "zug_abgeschlossen": 6,
+  "datum_im_spiel": "2031-12-31",
+  "naechster_zug": 7,
+  "naechstes_jahr": 2032,
+  "seeds_zug7": {
+   "zug_seed": 20320101,
+   "stufen": {
+    "validierung": 20320102,
+    "aufloesung": 20320103,
+    "sensorfilter": 20320104,
+    "regime_bias": 20320105,
+    "rendering": 20320106,
+    "kipppunkte": 20320107,
+    "coup": 20320108,
+    "attribution": 20320109,
+    "schicksal": 20320110,
+    "regime_bias_usa": 20320200,
+    "regime_bias_china": 20320201,
+    "regime_bias_eu": 20320202,
+    "regime_bias_indien": 20320203,
+    "regime_bias_russland": 20320204,
+    "regime_bias_rest": 20320205,
+    "regime_bias_taiwan": 20320206
+   }
+  }
+ },
+ "welt": {
+  "jahr_stand": "Ende 2031 (Zug 6)",
+  "co2_ppm": 436.0,
+  "erwaermung_C": 1.4131,
+  "biosphaere_0_100": 97.71,
+  "hinweis": "Der Klimastand ist zuletzt mit der Energiedomäne 2029 fortgeschrieben; Energiedomäne 2030 und 2031: nicht gebucht.",
+  "aera": "I",
+  "jahre_je_zug": 1,
+  "verlauf": [
+   {
+    "jahr": 2026,
+    "co2_ppm": 426.07,
+    "erwaermung_C": 1.3421,
+    "biosphaere": 99.47,
+    "energie_score": {
+     "USA": 54.8,
+     "CHN": 46,
+     "EU": 67.6,
+     "IND": 44.6,
+     "REST": 52.2
+    }
+   },
+   {
+    "jahr": 2027,
+    "co2_ppm": 429.37,
+    "erwaermung_C": 1.3656,
+    "biosphaere": 98.92,
+    "energie_score": {
+     "USA": 56,
+     "CHN": 46.7,
+     "EU": 68.3,
+     "IND": 45.8,
+     "REST": 53.5
+    }
+   },
+   {
+    "jahr": 2028,
+    "co2_ppm": 432.7,
+    "erwaermung_C": 1.3893,
+    "biosphaere": 98.34,
+    "energie_score": {
+     "USA": 57.2,
+     "CHN": 47.3,
+     "EU": 69.1,
+     "IND": 46.8,
+     "REST": 54.8
+    }
+   },
+   {
+    "jahr": 2029,
+    "co2_ppm": 436.05,
+    "erwaermung_C": 1.4131,
+    "biosphaere": 97.71,
+    "energie_score": {
+     "USA": 58.4,
+     "CHN": 48.1,
+     "EU": 69.8,
+     "IND": 47.9,
+     "REST": 56
+    }
+   }
+  ],
+  "erwaermung_spanne_C": {
+   "min": 1.3758,
+   "zentral": 1.4131,
+   "max": 1.4504
+  },
+  "energie_score_hinweis": "EH-01-Score je Block (höher = günstigere Energielage); REST-Zeile = übrige Welt."
+ },
+ "raumfahrt_wertung": {
+  "zonen_2031": {
+   "earthSurface": null,
+   "LEO": null,
+   "MEO": null,
+   "HEO": null,
+   "SSO": null,
+   "GEO_GSO": null,
+   "lunaNRHO": null,
+   "lunarSurface": null
+  },
+  "serien": {
+   "USA": 0,
+   "CHN": 0,
+   "EU": 0,
+   "IND": 0,
+   "RUS": 0,
+   "REST": 0,
+   "TWN": 0
+  },
+  "kriege_gewonnen": {
+   "USA": 0,
+   "CHN": 1,
+   "EU": 0,
+   "IND": 0,
+   "RUS": 0,
+   "REST": 0,
+   "TWN": 0
+  },
+  "offen": "RG Z5-006 (siehe 04_offene_punkte_zug7.md)"
+ },
+ "vertraege": [
+  {
+   "id": "HV-2026-01",
+   "partner": [
+    "EU",
+    "IND"
+   ],
+   "art": "Freihandelsabkommen",
+   "status": "ZUSTANDE GEKOMMEN",
+   "inhalt": "Zollabbau, EU-Normen fuer Importe",
+   "seit": "2026"
+  },
+  {
+   "id": "HV-2026-02",
+   "partner": [
+    "CHN",
+    "IND"
+   ],
+   "art": "Wirtschaftsabkommen ohne Technologieteil",
+   "status": "ZUSTANDE GEKOMMEN, EINGESCHRAENKT",
+   "inhalt": "Warenhandel und Investitionen ja; Technologietransfer ausdruecklich ausgeschlossen",
+   "seit": "2026"
+  },
+  {
+   "id": "HV-2026-03",
+   "partner": [
+    "IND",
+    "USA"
+   ],
+   "art": "einseitige Anpassung",
+   "status": "WIRKSAM",
+   "inhalt": "Handelspolitische Anpassung an US-Forderungen ohne Gegenleistung",
+   "seit": "2026"
+  },
+  {
+   "id": "HV-2026-04",
+   "partner": [
+    "CHN",
+    "USA"
+   ],
+   "art": "bilaterale Gespraeche",
+   "status": "AUFGENOMMEN",
+   "inhalt": "freundschaftlicher Austausch, EU bewusst ausgeschlossen",
+   "seit": "2026"
+  },
+  {
+   "id": "HV-2026-05",
+   "partner": [
+    "CHN",
+    "RUS"
+   ],
+   "art": "Wirtschafts- und Ruestungshilfe",
+   "status": "WIRKSAM",
+   "inhalt": "nicht gebucht",
+   "seit": "2026"
+  },
+  {
+   "id": "Pakt-2028",
+   "partner": [
+    "CHN",
+    "IND"
+   ],
+   "art": "Verteidigungsbündnis mit Beistandsklausel (Beijing-Delhi-Pakt)",
+   "status": "ZUSTANDE GEKOMMEN",
+   "seit": "2028 (Zug 3)",
+   "inhalt": "förmliche Beistandsklausel; beidseitig beantragt (Journal GM-Z3-02)"
+  }
+ ],
+ "memoranden": [
+  {
+   "zug": 1,
+   "jahr": 2026,
+   "wortlaut": "Keiner schiesst Militaer- oder Dual-use-Gueter ins All.",
+   "unterzeichner": [
+    "IND",
+    "CHN",
+    "EU"
+   ],
+   "hinweis": "Wortlaut verbietet den START, nicht Entwicklung oder Foerderung."
+  }
+ ],
+ "sanktionen_und_handelsmassnahmen": [
+  {
+   "von": "IND",
+   "gegen": "EU",
+   "art": "UN-Sanktion umfassend",
+   "seit": "2031 (Zug 6)",
+   "pfad_zuege": 8,
+   "jahr_im_pfad_2031": 1,
+   "wirkung_2031_pp": -5.0,
+   "wirkungsart": "niveau-impuls",
+   "beleg": "Z6-053 Nr. 5: einmal zugelassen, kein Veto, keine Verhängerkosten"
+  },
+  {
+   "von": "CHN",
+   "gegen": "EU",
+   "art": "Einzelsanktion",
+   "seit": "2031 (Zug 6)",
+   "wirkung_niveau_pct": -0.39,
+   "wirkungsart": "Niveau, einmalig"
+  },
+  {
+   "von": "EU",
+   "gegen": "CHN",
+   "art": "Strafzölle auf E-Autos (unilaterale Handelsmaßnahme)",
+   "seit": "2026 (Zug 1), wirksam ab BIP 2027",
+   "dauer_jahre": 7,
+   "jahr_2031": "5 von 7",
+   "wirkung_2031_pp": -0.245,
+   "erosion": "Ersatzhandel baut die Wirkung ab (Restwirkung 2031 0,35)"
+  },
+  {
+   "von": "EU",
+   "gegen": "CHN",
+   "art": "Ausschluss eines Netzausrüsters (Einzelsanktion)",
+   "seit": "2026 (Zug 1)",
+   "wirkung_niveau_pct": -0.39,
+   "wirkungsart": "Niveau, einmalig"
+  },
+  {
+   "von": "IND",
+   "gegen": "EU",
+   "art": "unilaterale Sanktionen",
+   "seit": "2027 (Zug 2)",
+   "jahr_2031": "5 von 7",
+   "wirkung_2031_pp": -0.315,
+   "beleg": "HE-13: als unilaterale Maßnahme eingestuft (UN-Ratsweg 2027 nicht gangbar)"
+  },
+  {
+   "von": "IND",
+   "gegen": "EU",
+   "art": "Teilentkopplung (Restterm)",
+   "seit": "2027 (Zug 2)",
+   "wirkung_2031_pp": -0.05
+  },
+  {
+   "von": "CHN",
+   "gegen": "EU",
+   "art": "Totalabbruch des Handels (Wirtschaftswaffe Stufe I1)",
+   "seit": "2026 (Zug 1)",
+   "zuenderkosten_china_pp": {
+    "2026": -8.0,
+    "2027": -4.0,
+    "niveau_dauerhaft": -3.0
+   },
+   "zielschaden_eu_pp": {
+    "2026": -1.45
+   },
+   "stand_2031": "EU erholt sich: +0.149 Pp im Jahr 2031"
+  },
+  {
+   "von": "Folge, kein Verhänger gebucht",
+   "gegen": "CHN",
+   "art": "Kapitalmarktausschluss nach Chinas Finanzschlag 2027",
+   "seit": "2027 (Zug 2)",
+   "dauer_zuege": 10,
+   "ende_frühestens": "Zug 11"
+  }
+ ],
+ "kriegsregister_abstrakt": [
+  {
+   "id": "KR-2031-TWS",
+   "schauplatz": "Taiwanstraße / erste Inselkette",
+   "parteien": {
+    "IND": "angreifer",
+    "CHN": "angreifer",
+    "TWN": "verteidiger"
+   },
+   "stufe": "W2",
+   "beginn": "Zug 6 (2031)",
+   "verfall": "Zug 8",
+   "gefallene_2031": {
+    "IND": 14102,
+    "CHN": 18390,
+    "TWN": 6608
+   },
+   "detailgefecht": {
+    "id": "ZI-2031-01",
+    "status": "läuft; Ergebnis kommt als ZOOM-IN-ERGEBNIS"
+   },
+   "kernwaffeneinsatz": "keiner"
+  }
+ ],
+ "fraktionen": {
+  "USA": {
+   "name": "USA",
+   "kennung_deltav": "USA",
+   "kennung_erde01": "usa",
+   "fuehrung": "Spielleitung (NPC)",
+   "regime": "Demokratie, reich",
+   "regimewechsel_demokratie_zu_autokratie": false,
+   "verbotsbrueche_gesamt": 0,
+   "bevoelkerung_mio": 345.0,
+   "wohlstandsindex": 3.7316,
+   "bip_bio_usd_2031": "nicht gebucht",
+   "bip_verlauf": "nicht gebucht",
+   "innenregler": {
+    "repression": 0.05,
+    "sicherheit": 0.55,
+    "korruption_K": 0.18,
+    "terrorlage_T": 0.2375,
+    "terror_2031": "V1",
+    "terror_2031_beschreibung": "Nadelstich — Sachschaden, keine Toten. DER NORMALFALL."
+   },
+   "raumfahrtquote_bip": 0.0025,
+   "ruestungsquote_stufe": "NORMATIV",
+   "forschung": {
+    "abgeschlossen_L1": [],
+    "abgeschlossen_L2": [],
+    "abgeschlossen_L3": [],
+    "laufend": "keine",
+    "ration_2030": "verfallen",
+    "vorhaben_2031": [],
+    "faellige_zahlungen": []
+   },
+   "industrie_werft_t_jahr": 200.0,
+   "industrie_lager_t": 500.0,
+   "startkapazitaet_t_jahr": 2000.0,
+   "startraum_2032_t": 2000.0,
+   "klima_anpassung": "keine",
+   "abhaengigkeit": {
+    "rolle": "patron",
+    "patron": null
+   },
+   "haltung_npc": {
+    "attitude": -2,
+    "persoenlichkeit": "statusQuo"
+   },
+   "handelsvertraege": [
+    "HV-2026-03",
+    "HV-2026-04"
+   ],
+   "sanktionen_aktiv": [],
+   "bodenstaerke_abstrakt": {
+    "stufen_ende_2031": {
+     "heer": 159,
+     "luft": 177,
+     "sam": 157,
+     "see": 185
+    },
+    "stufen_vor_krieg_2031": "nicht gebucht",
+    "qualitaet": {
+     "heer": "legacy",
+     "luft": "legacy",
+     "sam": "modern",
+     "see": "legacy"
+    },
+    "wiederaufbau_offen": []
+   },
+   "raumfahrt_wertung": {
+    "serie": 0,
+    "kriege_gewonnen": 0
+   }
+  },
+  "CHN": {
+   "name": "China",
+   "kennung_deltav": "CHN",
+   "kennung_erde01": "china",
+   "fuehrung": "Spieler",
+   "regime": "Einparteienstaat",
+   "regimewechsel_demokratie_zu_autokratie": false,
+   "verbotsbrueche_gesamt": 0,
+   "bevoelkerung_mio": 1416.0,
+   "wohlstandsindex": 1.6215,
+   "bip_bio_usd_2031": 18.484,
+   "bip_verlauf": [
+    {
+     "jahr": 2026,
+     "art": "Startbestand 2026",
+     "bip_bio_usd": 19.5
+    },
+    {
+     "zug": 1,
+     "jahr": 2026,
+     "stand_vorjahr": 19.5,
+     "niveaukorrektur_auf_vorjahr": 0.0,
+     "korrektur_art": [],
+     "jahresbuchung": -1.7551,
+     "bip_ende_jahr": 17.7449
+    },
+    {
+     "zug": 2,
+     "jahr": 2027,
+     "stand_vorjahr": 17.7449,
+     "niveaukorrektur_auf_vorjahr": 0.0,
+     "korrektur_art": [],
+     "jahresbuchung": -1.739,
+     "bip_ende_jahr": 16.0059
+    },
+    {
+     "zug": 3,
+     "jahr": 2028,
+     "stand_vorjahr": 16.0059,
+     "niveaukorrektur_auf_vorjahr": 0.0,
+     "korrektur_art": [],
+     "jahresbuchung": -0.6242,
+     "bip_ende_jahr": 15.3817
+    },
+    {
+     "zug": 4,
+     "jahr": 2029,
+     "stand_vorjahr": 15.3817,
+     "niveaukorrektur_auf_vorjahr": 0.0,
+     "korrektur_art": [],
+     "jahresbuchung": -0.323,
+     "bip_ende_jahr": 15.0587
+    },
+    {
+     "zug": 5,
+     "jahr": 2030,
+     "stand_vorjahr": 15.0587,
+     "niveaukorrektur_auf_vorjahr": 2.1477,
+     "korrektur_art": [
+      "HE-24 E-1 Basiswachstumspfad rueckwirkend ab 2026"
+     ],
+     "jahresbuchung": 0.7142,
+     "bip_ende_jahr": 17.9206
+    },
+    {
+     "zug": 6,
+     "jahr": 2031,
+     "stand_vorjahr": 17.9206,
+     "niveaukorrektur_auf_vorjahr": 0.2539,
+     "korrektur_art": [
+      "A-6.2 Niveauabschlag als Einmalbuchung"
+     ],
+     "jahresbuchung": 0.3095,
+     "bip_ende_jahr": 18.484
+    }
+   ],
+   "innenregler": {
+    "repression": 1.0,
+    "sicherheit": 0.0,
+    "korruption_K": 0.5,
+    "terrorlage_T": 0.0,
+    "terror_2031": "kein Vorfall",
+    "terror_2031_beschreibung": null
+   },
+   "raumfahrtquote_bip": 0.0025,
+   "ruestungsquote_stufe": "ANGESPANNT ab Zug 7 (Bestellzug 6, 4,0 %)",
+   "forschung": {
+    "abgeschlossen_L1": [
+     "Nuklearthermischer Festkernantrieb (NTR)"
+    ],
+    "abgeschlossen_L2": [],
+    "abgeschlossen_L3": [],
+    "laufend": "keine",
+    "ration_2030": "gewürfelt (2031 nachgeholt)",
+    "vorhaben_2031": [
+     {
+      "name": "Nuklearthermischer Festkernantrieb (NTR)",
+      "stufe": "L1",
+      "kategorie": "Antrieb",
+      "ausgang": "erforscht"
+     },
+     {
+      "name": "Plasma-Recycling (Plasmabasierte Element-Trennung von Abfall)",
+      "stufe": "L1",
+      "kategorie": "Produktivität",
+      "ausgang": "zurückgezogen"
+     },
+     {
+      "name": "Atomgenaue KI-gesteuerte Neusynthese",
+      "stufe": "L1",
+      "kategorie": "Produktivität",
+      "ausgang": "zurückgezogen"
+     }
+    ],
+    "faellige_zahlungen": []
+   },
+   "industrie_werft_t_jahr": 40.0,
+   "industrie_lager_t": 44.0,
+   "startkapazitaet_t_jahr": 400.0,
+   "startraum_2032_t": 400.0,
+   "klima_anpassung": {
+    "aktiv": true,
+    "seit_zug": 5,
+    "quelle": "Kuestenschutz L1 (CHN Siegpraemie, IND Lizenz)",
+    "wirkung": "Grenzschaden halbiert (G-2 / QG-13)"
+   },
+   "abhaengigkeit": {
+    "rolle": "patron",
+    "patron": null
+   },
+   "haltung_npc": null,
+   "handelsvertraege": [
+    "HV-2026-02",
+    "HV-2026-04",
+    "HV-2026-05",
+    "Pakt-2028"
+   ],
+   "sanktionen_aktiv": [
+    "Einzelsanktion (CHN → EU)",
+    "Strafzölle auf E-Autos (unilaterale Handelsmaßnahme) (EU → CHN)",
+    "Ausschluss eines Netzausrüsters (Einzelsanktion) (EU → CHN)",
+    "Totalabbruch des Handels (Wirtschaftswaffe Stufe I1) (CHN → EU)",
+    "Kapitalmarktausschluss nach Chinas Finanzschlag 2027 (Folge, kein Verhänger gebucht → CHN)"
+   ],
+   "bodenstaerke_abstrakt": {
+    "stufen_ende_2031": {
+     "heer": 101,
+     "luft": 101,
+     "sam": 116,
+     "see": 109
+    },
+    "stufen_vor_krieg_2031": {
+     "heer": 105,
+     "luft": 105,
+     "sam": 116,
+     "see": 114
+    },
+    "qualitaet": {
+     "heer": "future",
+     "luft": "future",
+     "sam": "future",
+     "see": "future"
+    },
+    "wiederaufbau_offen": [
+     {
+      "teilstreitkraft": "heer",
+      "anteil_offen": 0.03809524,
+      "zuege_offen": 10
+     },
+     {
+      "teilstreitkraft": "luft",
+      "anteil_offen": 0.03809524,
+      "zuege_offen": 10
+     },
+     {
+      "teilstreitkraft": "see",
+      "anteil_offen": 0.04385965,
+      "zuege_offen": 10
+     }
+    ]
+   },
+   "raumfahrt_wertung": {
+    "serie": 0,
+    "kriege_gewonnen": 1
+   }
+  },
+  "EU": {
+   "name": "EU",
+   "kennung_deltav": "EU",
+   "kennung_erde01": "eu",
+   "fuehrung": "Spieler, zurzeit von der Spielleitung vertreten",
+   "regime": "Demokratie, reich",
+   "regimewechsel_demokratie_zu_autokratie": false,
+   "verbotsbrueche_gesamt": 0,
+   "bevoelkerung_mio": 449.0,
+   "wohlstandsindex": 1.6437,
+   "bip_bio_usd_2031": 22.138,
+   "bip_verlauf": [
+    {
+     "jahr": 2026,
+     "art": "Startbestand 2026",
+     "bip_bio_usd": 20.3
+    },
+    {
+     "zug": 1,
+     "jahr": 2026,
+     "stand_vorjahr": 20.3,
+     "niveaukorrektur_auf_vorjahr": 0.0,
+     "korrektur_art": [],
+     "jahresbuchung": -0.2944,
+     "bip_ende_jahr": 20.0056
+    },
+    {
+     "zug": 2,
+     "jahr": 2027,
+     "stand_vorjahr": 20.0056,
+     "niveaukorrektur_auf_vorjahr": 0.0,
+     "korrektur_art": [],
+     "jahresbuchung": -0.4261,
+     "bip_ende_jahr": 19.5795
+    },
+    {
+     "zug": 3,
+     "jahr": 2028,
+     "stand_vorjahr": 19.5795,
+     "niveaukorrektur_auf_vorjahr": 0.0,
+     "korrektur_art": [],
+     "jahresbuchung": -0.2526,
+     "bip_ende_jahr": 19.3269
+    },
+    {
+     "zug": 4,
+     "jahr": 2029,
+     "stand_vorjahr": 19.3269,
+     "niveaukorrektur_auf_vorjahr": 0.0,
+     "korrektur_art": [],
+     "jahresbuchung": -0.2107,
+     "bip_ende_jahr": 19.1162
+    },
+    {
+     "zug": 5,
+     "jahr": 2030,
+     "stand_vorjahr": 19.1162,
+     "niveaukorrektur_auf_vorjahr": 0.7072,
+     "korrektur_art": [
+      "HE-24 E-1 Basiswachstumspfad rueckwirkend ab 2026"
+     ],
+     "jahresbuchung": 0.1271,
+     "bip_ende_jahr": 19.9505
+    },
+    {
+     "zug": 6,
+     "jahr": 2031,
+     "stand_vorjahr": 19.9505,
+     "niveaukorrektur_auf_vorjahr": 3.0524,
+     "korrektur_art": [
+      "A-6.2 Niveauabschlag als Einmalbuchung"
+     ],
+     "jahresbuchung": -0.8649,
+     "bip_ende_jahr": 22.138
+    }
+   ],
+   "innenregler": {
+    "repression": 0.2,
+    "sicherheit": 0.6,
+    "korruption_K": 0.18,
+    "terrorlage_T": 0.2676,
+    "terror_2031": "kein Vorfall",
+    "terror_2031_beschreibung": null
+   },
+   "raumfahrtquote_bip": 0.0005,
+   "ruestungsquote_stufe": "NORMATIV",
+   "forschung": {
+    "abgeschlossen_L1": [],
+    "abgeschlossen_L2": [],
+    "abgeschlossen_L3": [],
+    "laufend": "keine",
+    "ration_2030": "gewürfelt (2031 nachgeholt)",
+    "vorhaben_2031": [
+     {
+      "name": "Yoda-Inspektoren (Inspektorsatellit)",
+      "stufe": "—",
+      "kategorie": "Sensorik",
+      "ausgang": "als Werftauftrag zurückgewiesen"
+     },
+     {
+      "name": "Faseroptische Seekabel- und Pipelineüberwachung",
+      "stufe": "L1",
+      "kategorie": "Sensorik",
+      "ausgang": "Wurf gescheitert"
+     }
+    ],
+    "faellige_zahlungen": []
+   },
+   "industrie_werft_t_jahr": 5.0,
+   "industrie_lager_t": 11.0,
+   "startkapazitaet_t_jahr": 45.0,
+   "startraum_2032_t": 45.0,
+   "klima_anpassung": "keine",
+   "abhaengigkeit": {
+    "rolle": "vasall",
+    "patron": "USA"
+   },
+   "haltung_npc": null,
+   "handelsvertraege": [
+    "HV-2026-01"
+   ],
+   "sanktionen_aktiv": [
+    "UN-Sanktion umfassend (IND → EU)",
+    "Einzelsanktion (CHN → EU)",
+    "Strafzölle auf E-Autos (unilaterale Handelsmaßnahme) (EU → CHN)",
+    "Ausschluss eines Netzausrüsters (Einzelsanktion) (EU → CHN)",
+    "unilaterale Sanktionen (IND → EU)",
+    "Teilentkopplung (Restterm) (IND → EU)",
+    "Totalabbruch des Handels (Wirtschaftswaffe Stufe I1) (CHN → EU)"
+   ],
+   "bodenstaerke_abstrakt": {
+    "stufen_ende_2031": {
+     "heer": 93,
+     "luft": 97,
+     "sam": 86,
+     "see": 94
+    },
+    "stufen_vor_krieg_2031": "nicht gebucht",
+    "qualitaet": {
+     "heer": "legacy",
+     "luft": "legacy",
+     "sam": "legacy",
+     "see": "legacy"
+    },
+    "wiederaufbau_offen": []
+   },
+   "raumfahrt_wertung": {
+    "serie": 0,
+    "kriege_gewonnen": 0
+   }
+  },
+  "IND": {
+   "name": "Indien",
+   "kennung_deltav": "IND",
+   "kennung_erde01": "indien",
+   "fuehrung": "Spieler",
+   "regime": "Demokratie, arm",
+   "regimewechsel_demokratie_zu_autokratie": false,
+   "verbotsbrueche_gesamt": 1,
+   "bevoelkerung_mio": 1450.0,
+   "wohlstandsindex": 0.3959,
+   "bip_bio_usd_2031": 5.5495,
+   "bip_verlauf": [
+    {
+     "jahr": 2026,
+     "art": "Startbestand 2026",
+     "bip_bio_usd": 4.3
+    },
+    {
+     "zug": 1,
+     "jahr": 2026,
+     "stand_vorjahr": 4.3,
+     "niveaukorrektur_auf_vorjahr": 0.0,
+     "korrektur_art": [],
+     "jahresbuchung": 0,
+     "bip_ende_jahr": 4.3
+    },
+    {
+     "zug": 2,
+     "jahr": 2027,
+     "stand_vorjahr": 4.3,
+     "niveaukorrektur_auf_vorjahr": 0.0,
+     "korrektur_art": [],
+     "jahresbuchung": -0.1161,
+     "bip_ende_jahr": 4.1839
+    },
+    {
+     "zug": 3,
+     "jahr": 2028,
+     "stand_vorjahr": 4.1839,
+     "niveaukorrektur_auf_vorjahr": 0.0,
+     "korrektur_art": [],
+     "jahresbuchung": -0.0556,
+     "bip_ende_jahr": 4.1283
+    },
+    {
+     "zug": 4,
+     "jahr": 2029,
+     "stand_vorjahr": 4.1283,
+     "niveaukorrektur_auf_vorjahr": 0.0,
+     "korrektur_art": [],
+     "jahresbuchung": -0.0413,
+     "bip_ende_jahr": 4.087
+    },
+    {
+     "zug": 5,
+     "jahr": 2030,
+     "stand_vorjahr": 4.087,
+     "niveaukorrektur_auf_vorjahr": 0.8654,
+     "korrektur_art": [
+      "HE-24 E-1 Basiswachstumspfad rueckwirkend ab 2026"
+     ],
+     "jahresbuchung": 0.3219,
+     "bip_ende_jahr": 5.2743
+    },
+    {
+     "zug": 6,
+     "jahr": 2031,
+     "stand_vorjahr": 5.2743,
+     "niveaukorrektur_auf_vorjahr": 0.0,
+     "korrektur_art": [
+      "A-6.2 Niveauabschlag als Einmalbuchung"
+     ],
+     "jahresbuchung": 0.2752,
+     "bip_ende_jahr": 5.5495
+    }
+   ],
+   "innenregler": {
+    "repression": 0.6,
+    "sicherheit": 0.0,
+    "korruption_K": 0.45,
+    "terrorlage_T": 0.4403,
+    "terror_2031": "V2",
+    "terror_2031_beschreibung": "Anschlag — Tote zweistellig"
+   },
+   "raumfahrtquote_bip": 0.0029,
+   "ruestungsquote_stufe": "NORMATIV",
+   "forschung": {
+    "abgeschlossen_L1": [
+     "Starship-Trägerklasse (SK-1 Trägerstufe +1)"
+    ],
+    "abgeschlossen_L2": [],
+    "abgeschlossen_L3": [],
+    "laufend": "keine",
+    "ration_2030": "gewürfelt (2031 nachgeholt)",
+    "vorhaben_2031": [
+     {
+      "name": "Starship-Trägerklasse (SK-1 Trägerstufe +1)",
+      "stufe": "L1",
+      "kategorie": "Träger",
+      "ausgang": "erforscht"
+     }
+    ],
+    "faellige_zahlungen": [
+     {
+      "vorhaben": "Starship-Trägerklasse (SK-1 Trägerstufe +1)",
+      "t": 1.0,
+      "konto": "Werftleistung (Industrie) des Jahres",
+      "faellig": "Zug 7 (2032)",
+      "status": "offen"
+     }
+    ]
+   },
+   "industrie_werft_t_jahr": 4.0,
+   "industrie_lager_t": 10.0,
+   "startkapazitaet_t_jahr": 40.0,
+   "startraum_2032_t": 40.0,
+   "klima_anpassung": {
+    "aktiv": true,
+    "seit_zug": 5,
+    "quelle": "Kuestenschutz L1 (CHN Siegpraemie, IND Lizenz)",
+    "wirkung": "Grenzschaden halbiert (G-2 / QG-13)"
+   },
+   "abhaengigkeit": {
+    "rolle": "vasall",
+    "patron": "CHN"
+   },
+   "haltung_npc": null,
+   "handelsvertraege": [
+    "HV-2026-01",
+    "HV-2026-02",
+    "HV-2026-03",
+    "Pakt-2028"
+   ],
+   "sanktionen_aktiv": [
+    "UN-Sanktion umfassend (IND → EU)",
+    "unilaterale Sanktionen (IND → EU)",
+    "Teilentkopplung (Restterm) (IND → EU)"
+   ],
+   "bodenstaerke_abstrakt": {
+    "stufen_ende_2031": {
+     "heer": 61,
+     "luft": 52,
+     "sam": 51,
+     "see": 50
+    },
+    "stufen_vor_krieg_2031": {
+     "heer": 64,
+     "luft": 54,
+     "sam": 51,
+     "see": 50
+    },
+    "qualitaet": {
+     "heer": "future",
+     "luft": "legacy",
+     "sam": "legacy",
+     "see": "legacy"
+    },
+    "wiederaufbau_offen": [
+     {
+      "teilstreitkraft": "heer",
+      "anteil_offen": 0.046875,
+      "zuege_offen": 10
+     },
+     {
+      "teilstreitkraft": "luft",
+      "anteil_offen": 0.03703704,
+      "zuege_offen": 10
+     }
+    ]
+   },
+   "raumfahrt_wertung": {
+    "serie": 0,
+    "kriege_gewonnen": 0
+   }
+  },
+  "RUS": {
+   "name": "Russland",
+   "kennung_deltav": "RUS",
+   "kennung_erde01": "russland",
+   "fuehrung": "Spielleitung (NPC)",
+   "regime": "personalistisch",
+   "regimewechsel_demokratie_zu_autokratie": false,
+   "verbotsbrueche_gesamt": 0,
+   "bevoelkerung_mio": 144.0,
+   "wohlstandsindex": 2.8472,
+   "bip_bio_usd_2031": "nicht gebucht",
+   "bip_verlauf": "nicht gebucht",
+   "innenregler": {
+    "repression": 0.5,
+    "sicherheit": 0.3,
+    "korruption_K": 0.72,
+    "terrorlage_T": 0.1,
+    "terror_2031": "kein Vorfall",
+    "terror_2031_beschreibung": null
+   },
+   "raumfahrtquote_bip": 0.0015,
+   "ruestungsquote_stufe": "KRIEGSWIRTSCHAFT",
+   "forschung": {
+    "abgeschlossen_L1": [],
+    "abgeschlossen_L2": [],
+    "abgeschlossen_L3": [],
+    "laufend": "keine",
+    "ration_2030": "verfallen",
+    "vorhaben_2031": [],
+    "faellige_zahlungen": []
+   },
+   "industrie_werft_t_jahr": 10.0,
+   "industrie_lager_t": 25.0,
+   "startkapazitaet_t_jahr": 100.0,
+   "startraum_2032_t": 100.0,
+   "klima_anpassung": "keine",
+   "abhaengigkeit": {
+    "rolle": "vasall",
+    "patron": "CHN"
+   },
+   "haltung_npc": {
+    "attitude": 3,
+    "persoenlichkeit": "statusQuo"
+   },
+   "handelsvertraege": [
+    "HV-2026-05"
+   ],
+   "sanktionen_aktiv": [],
+   "bodenstaerke_abstrakt": {
+    "stufen_ende_2031": {
+     "heer": 79,
+     "luft": 67,
+     "sam": 90,
+     "see": 57
+    },
+    "stufen_vor_krieg_2031": "nicht gebucht",
+    "qualitaet": {
+     "heer": "future",
+     "luft": "legacy",
+     "sam": "legacy",
+     "see": "legacy"
+    },
+    "wiederaufbau_offen": []
+   },
+   "raumfahrt_wertung": {
+    "serie": 0,
+    "kriege_gewonnen": 0
+   }
+  },
+  "REST": {
+   "name": "REST (übrige Welt)",
+   "kennung_deltav": "REST",
+   "kennung_erde01": "rest",
+   "fuehrung": "Spielleitung (NPC)",
+   "regime": "hybrid",
+   "regimewechsel_demokratie_zu_autokratie": false,
+   "verbotsbrueche_gesamt": 0,
+   "bevoelkerung_mio": 4373.0,
+   "wohlstandsindex": 0.6585,
+   "bip_bio_usd_2031": "nicht gebucht",
+   "bip_verlauf": "nicht gebucht",
+   "innenregler": {
+    "repression": 0.38,
+    "sicherheit": "nicht gebucht",
+    "korruption_K": 0.55,
+    "terrorlage_T": 0.1952,
+    "terror_2031": "kein Vorfall",
+    "terror_2031_beschreibung": null
+   },
+   "raumfahrtquote_bip": 0.0002,
+   "ruestungsquote_stufe": "NORMATIV",
+   "forschung": {
+    "abgeschlossen_L1": [],
+    "abgeschlossen_L2": [],
+    "abgeschlossen_L3": [],
+    "laufend": "keine",
+    "ration_2030": "verfallen",
+    "vorhaben_2031": [],
+    "faellige_zahlungen": []
+   },
+   "industrie_werft_t_jahr": 0,
+   "industrie_lager_t": 0,
+   "startkapazitaet_t_jahr": 64.5,
+   "startraum_2032_t": 64.5,
+   "klima_anpassung": "keine",
+   "abhaengigkeit": {
+    "rolle": "ungebunden",
+    "patron": null
+   },
+   "haltung_npc": {
+    "attitude": -2,
+    "persoenlichkeit": "statusQuo"
+   },
+   "handelsvertraege": [],
+   "sanktionen_aktiv": [],
+   "bodenstaerke_abstrakt": {
+    "stufen_ende_2031": {
+     "heer": 94,
+     "luft": 94,
+     "sam": 95,
+     "see": 94
+    },
+    "stufen_vor_krieg_2031": "nicht gebucht",
+    "qualitaet": "nicht gebucht",
+    "wiederaufbau_offen": []
+   },
+   "raumfahrt_wertung": {
+    "serie": 0,
+    "kriege_gewonnen": 0
+   }
+  },
+  "TWN": {
+   "name": "Taiwan",
+   "kennung_deltav": "TWN",
+   "kennung_erde01": "taiwan",
+   "fuehrung": "Spielleitung (NPC)",
+   "regime": "Demokratie, reich",
+   "regimewechsel_demokratie_zu_autokratie": false,
+   "verbotsbrueche_gesamt": 0,
+   "bevoelkerung_mio": 23.0,
+   "wohlstandsindex": "nicht gebucht",
+   "bip_bio_usd_2031": "nicht gebucht",
+   "bip_verlauf": "nicht gebucht",
+   "innenregler": {
+    "repression": 0.08,
+    "sicherheit": "nicht gebucht",
+    "korruption_K": 0.18,
+    "terrorlage_T": "nicht gebucht",
+    "terror_2031": "nicht gebucht",
+    "terror_2031_beschreibung": null
+   },
+   "raumfahrtquote_bip": "nicht gebucht",
+   "ruestungsquote_stufe": "NORMATIV",
+   "forschung": {
+    "abgeschlossen_L1": [],
+    "abgeschlossen_L2": [],
+    "abgeschlossen_L3": [],
+    "laufend": "keine",
+    "ration_2030": "keine Ration (erst ab 2035)",
+    "vorhaben_2031": [],
+    "faellige_zahlungen": []
+   },
+   "industrie_werft_t_jahr": 0,
+   "industrie_lager_t": 0,
+   "startkapazitaet_t_jahr": 0,
+   "startraum_2032_t": 0.0,
+   "klima_anpassung": "keine",
+   "abhaengigkeit": {
+    "rolle": "ungebunden",
+    "patron": null
+   },
+   "haltung_npc": {
+    "attitude": -2,
+    "persoenlichkeit": "statusQuo"
+   },
+   "handelsvertraege": [],
+   "sanktionen_aktiv": [],
+   "bodenstaerke_abstrakt": {
+    "stufen_ende_2031": {
+     "heer": 1,
+     "luft": 1,
+     "sam": 5,
+     "see": 2
+    },
+    "stufen_vor_krieg_2031": {
+     "heer": 6,
+     "luft": 6,
+     "sam": 5,
+     "see": 6
+    },
+    "qualitaet": "nicht gebucht",
+    "wiederaufbau_offen": [
+     {
+      "teilstreitkraft": "heer",
+      "anteil_offen": 0.16666667,
+      "zuege_offen": 10
+     },
+     {
+      "teilstreitkraft": "luft",
+      "anteil_offen": 0.16666667,
+      "zuege_offen": 10
+     },
+     {
+      "teilstreitkraft": "see",
+      "anteil_offen": 0.16666667,
+      "zuege_offen": 10
+     }
+    ]
+   },
+   "raumfahrt_wertung": {
+    "serie": 0,
+    "kriege_gewonnen": 0
+   }
+  }
+ },
+ "regeln_kurz": {
+  "forschung": "L1 einmalig 2030, Luecke 2031-2034, ab 2035 jaehrlich; L2 ab 2046; L3/AG ab 2058 oder nach S-01 Stufe C (research.md §1.2)",
+  "forschung_budget": "Budget ist kein Forschungshebel; einfache Probe 1W6, Erfolg ab 4.",
+  "bodenstaerke": "groundForces-Stufen je Teilstreitkraft (heer, luft, sam, see); bei Spielbeginn 600 je Teilstreitkraft über alle Fraktionen, seither durch Kriegsverluste gemindert."
+ }
+}
