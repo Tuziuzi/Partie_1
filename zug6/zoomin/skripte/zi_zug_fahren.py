@@ -19,7 +19,8 @@ HPN = os.path.normpath(os.path.join(HIER, "..", "vault", "hpn"))
 WORK = os.path.join(HPN, "work")
 BUNDLE = "/root/.claude/skills/synced/2c0e114f-f980-4879-be59-84347099c9f5_db129feb-ec7e-452e-ac0f-412f398c1773"
 RT = os.path.join(BUNDLE, "harpoon5-game-master", "scripts", "resolve_turn.py")
-PHASE_MOD = {"plotpruefung": "plot", "bewegung": "bewegung", "detektion": "detektion"}
+PHASE_MOD = {"plotpruefung": "plot", "bewegung": "bewegung", "detektion": "detektion", "geplantes_feuer": "feuer",
+             "reaktionsfeuer": "feuer"}
 
 
 def sh(args, cwd=HPN, ok=(0,)):
@@ -52,6 +53,9 @@ def antworten(n):
     phasen = []
     for w in of:
         ph = w["id"].split("-")[2]
+        if ph in ("geplantes_feuer", "reaktionsfeuer") and w["typ"] not in ("aam_reichweite", "aam_angriff",
+                                                                        "schaden_luftfahrzeug"):
+            raise SystemExit(f"Worksheet ohne Antwortregel: {w['id']} ({w['typ']}) — von Hand")
         if ph not in PHASE_MOD:
             raise SystemExit(f"Worksheet ohne Antwortregel: {w['id']} ({w['typ']}) — von Hand")
         if ph not in phasen:
@@ -63,7 +67,7 @@ def antworten(n):
 def main(n):
     lp = os.path.join(WORK, f"lauf_T{n}.json")
     if not os.path.exists(lp):
-        gen = "zi_befehle_runde5.py" if n >= 26 else "zi_befehle_runde4.py"
+        gen = "zi_befehle_runde6.py" if n >= 30 else ("zi_befehle_runde5.py" if n >= 26 else "zi_befehle_runde4.py")
         print(sh([sys.executable, os.path.join(HIER, gen), str(n)], cwd=HIER).strip())
         out = sh([sys.executable, RT, "run", "hpn_gamestate.json", f"work/orders_T{n}.json", "--seed", str(20310300 + n)])
     else:

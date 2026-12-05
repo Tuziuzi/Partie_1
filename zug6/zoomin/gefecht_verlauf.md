@@ -153,3 +153,32 @@ chinesischen J-16 mit Seezielflugkörpern (Ziel nicht mehr vorhanden), Fortgang 
 Tischfrage), Kurs des chinesischen Verbands (Rückfrage zur Lesung des Kursbefehls), Rückflug der indischen Seezielgruppe.
 Berichte, Lagebilder und Karten `*_t0554.*`; Formulare Befehlsrunde 6 `zug6/rueckfragen/Befehle_ZI_2031_01_R6_JAKOB_INDIEN.html`,
 `…_R6_ANDI_CHINA.html`. Taiwan: neuer KI-Befehlszyklus nach `vault/twn_sicht_t0554.json`.
+
+## Befehlsrunde 6 · Harpoon-Zug 30 · 05:54–05:57 · »schnell auflösen« bis zum ersten Wendepunkt
+
+**Verfahren.** Beide Spieler wählten wieder »schnell auflösen«. Indien: Luftschutz der MiG-29K über dem eigenen Verband;
+China: Flugplatzschlag weiter wie angesetzt, die J-16 mit Seezielflugkörpern auf die Schiffe vor Tamsui, der Frühwarner
+etwas näher, wenn keine Gefahr besteht; die chinesischen U-Boote dürfen nach Rückfrage auch Hilfs- und Versorgungsschiffe
+der Marine angreifen. Taiwan nach einem neuen KI-Befehlssatz von 05:54. Vor dem Zug wurden Datenfelder für den Luftkampf
+offengelegt gepflegt. Der Zug wurde mit dem Resolver gefahren und durch `replay` bestätigt; zwei Läufe wurden wegen eigener
+Antwortfehler der Spielleitung mit gleichem Seed verworfen und archiviert. Wo Tafeln fehlen (Luft-Luft-Trefferchance,
+Gegenmittel, Bodenziele, Flugabwehr der Landstellungen), galten feste, im Journal stehende Ersatzkriterien.
+
+**Verlauf.** Taiwans Jäger riefen die anfliegenden Gruppen auf der Notfrequenz an und forderten sie zum Abdrehen auf; die
+Gruppen hielten Kurs. Um 05:57 eröffneten drei taiwanische Rotten mit Radar das Feuer auf die Gruppe gegen die
+Flugabwehrstellungen, auf den chinesischen Begleitschutz und auf die Schlaggruppe gegen Hsinchu. Im selben Augenblick
+starteten die vier chinesischen J-16 ihre Anti-Radar-Flugkörper auf die vier sendenden Tien-Kung-Stellungen um Taoyuan,
+Linkou, Taipeh und Keelung. Die Stellungen wehrten sich, soweit die Zeit reichte; drei Stellungen wurden getroffen und
+fielen aus, die Stellung Keelung blieb unversehrt. Der chinesische Begleitschutz fand sein erkanntes Ziel in Heckjagd
+außerhalb der wirksamen Reichweite und schoss nicht. Die indischen MiG-29K flogen zurück über den eigenen Verband, ohne
+Waffeneinsatz.
+
+**Kampf und Verluste:** China verlor acht Flugzeuge (die ganze Gruppe gegen die Flugabwehr, zwei Maschinen der Schlaggruppe
+Hsinchu, zwei des Begleitschutzes). Taiwan verlor die Funktion dreier Tien-Kung-Stellungen. Indien: keine Verluste. Keine
+Kernwaffen. Rückzugsauflage Chinas nicht berührt (nur Luftfahrzeuge verloren).
+
+**Halt 05:57** — erster aufgelöster Wendepunkt der Befehlsrunde 6 (Luftkampf, eigene Verluste Chinas, Schlag auf die
+Flugabwehr). Offen: Fortgang des Flugplatzschlags (die Bomben der Schlaggruppen sind noch nicht abgeworfen), Auftrag des
+Begleitschutzes, Luftschutz der indischen MiG-29K, Weg beider Verbände vom Treffpunkt zur Landezone. Berichte, Lagebilder
+und Karten `*_t0557.*`; Formulare Befehlsrunde 7 `zug6/rueckfragen/Befehle_ZI_2031_01_R7_JAKOB_INDIEN.html`,
+`…_R7_ANDI_CHINA.html`. Taiwan: neuer KI-Befehlszyklus nach `vault/twn_sicht_t0557.json`.

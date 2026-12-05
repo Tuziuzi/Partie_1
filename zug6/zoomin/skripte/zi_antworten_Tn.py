@@ -773,6 +773,9 @@ def h1_plot():
 
 
 def plot():
+    if N >= 30:                      # Befehlsrunde 6 (Z6-ZI-19/-20/-21): eigene Plotantworten
+        import zi_antworten_R6 as R6
+        return R6.plot()
     if N >= 26:                      # Befehlsrunde 5 (Z6-ZI-16/-17): eigene Plotantworten
         import zi_antworten_R5 as R5
         return R5.plot()

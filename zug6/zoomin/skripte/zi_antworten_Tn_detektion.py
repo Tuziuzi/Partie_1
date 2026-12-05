@@ -328,6 +328,9 @@ def zig_text():
     return V, Nn
 
 
+_SEAD = {}
+
+
 def antworten():
     A = []
     for w in Z.ws_typ(praefix=f"WS-T{Z.N}-detektion-"):
@@ -501,6 +504,8 @@ def antworten():
                                    "(Bildpunkte der OSM-Rasternaeherung, zi_geo.py) ueber Wasser; das Feld traegt den Code "
                                    "LAND nur nach dem Landanteil (KA-01-Marke »[S] Feldwerte aus Proben; der GM "
                                    "entscheidet«). Lage bleibt, keine Aenderung."})
+        elif w["typ"] == "handweg" and Z.N >= 30 and _SEAD.setdefault(w["id"], __import__("zi_antworten_R6_sead").antwort(w)):
+            A.append(_SEAD[w["id"]])
         elif w["typ"] == "handweg":
             A.append({"id": w["id"], "deltas": [], "regel_ref": "SKILL.md » ### 3.3 Transitioning",
                       "rechenweg": "ZUG-04: Kampfhandlung nicht abgeklungen (#9 unidentifiziert vor der Kueste, von zwei "
